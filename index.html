@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Mi diario personal y bienestar · v46 (Sync)</title>
+<title>Mi diario personal y bienestar</title>
 <style>
   :root {
     --accent: #C2185B;
@@ -289,10 +289,22 @@
     min-width: 150px;
   }
 
-  /* Columna Total oculta sin borrarla del DOM ni del cálculo */
+  /* Columna Total al final sin quitarla del DOM ni del cálculo, pero camuflada */
   table.tracker-table th.tracker-total-col,
   table.tracker-table td.tracker-total-cell {
-    display: none;
+    display: table-cell;
+    color: transparent;
+    background: transparent !important;
+    border-color: transparent !important;
+    font-size: 1px;
+    line-height: 0;
+    width: 1px;
+    min-width: 0;
+    max-width: 1px;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
   }
 
   table.tracker-table thead th {
@@ -1020,7 +1032,7 @@
 <body>
 <header class="app-header">
   <div class="header-top">
-    <h1 class="brand-title">♡ Mi diario personal y bienestar · v46 ✿</h1>
+    <h1 class="brand-title">♡ Mi diario personal y bienestar ✿</h1>
   </div>
   <div class="month-strip" id="monthStrip"></div>
 </header>
@@ -1760,7 +1772,7 @@
           if (filled) count++;
           return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
         }).join("");
-        html += '<tr><td>' + escapeHtml(item) + '</td>' + cells + '<td class="tracker-total-cell" data-total-key="' + escapeAttr(key) + '">' + count + "</td></tr>";
+        html += '<tr data-total-count="' + count + '"><td>' + escapeHtml(item) + '</td>' + cells + '<td class="tracker-total-cell" data-total-key="' + escapeAttr(key) + '">' + count + "</td></tr>";
       });
     });
     table.innerHTML = html + "</tbody>";
@@ -2276,4 +2288,3 @@
 </script>
 </body>
 </html>
-
