@@ -414,6 +414,13 @@
     background: #FFFFFF;
   }
   .measures-cols-head span:not(:first-child) { text-align: center; }
+  .measures-cols-head input {
+    padding: 3px 4px !important;
+    font-size: 0.68rem !important;
+    text-align: center;
+    font-weight: 700;
+    min-width: 0;
+  }
   .measure-row {
     display: grid;
     grid-template-columns: 1.35fr 0.85fr 0.95fr;
@@ -898,26 +905,6 @@
     margin-top: 1px;
     font-weight: 600;
   }
-  .cal-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    background: rgba(42, 25, 34, 0.35);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .cal-modal-backdrop.open { display: flex; }
-  .cal-modal-card {
-    width: 100%;
-    max-width: 390px;
-    background: #FFFFFF;
-    border: 2px solid var(--accent-border);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  }
   .cc-date-pair {
     display: flex;
     align-items: center;
@@ -1114,8 +1101,8 @@
             <div class="measures-banner">MEDIDAS CORPORALES</div>
             <div class="measures-cols-head">
               <span></span>
-              <span><input type="text" id="measureDatePrevBody" placeholder="Toma antigua" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
-              <span><input type="text" id="measureDateCurrBody" placeholder="Toma actual" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+              <span><input type="text" id="measureDatePrevBody" placeholder="Antes" /></span>
+              <span><input type="text" id="measureDateCurrBody" placeholder="Ahora" /></span>
             </div>
             <div id="bodyMeasuresList"></div>
           </div>
@@ -1123,15 +1110,15 @@
             <div class="measures-banner">MEDIDAS PRENDAS</div>
             <div class="measures-cols-head">
               <span></span>
-              <span><input type="text" id="measureDatePrevGarment" placeholder="Toma antigua" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
-              <span><input type="text" id="measureDateCurrGarment" placeholder="Toma actual" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+              <span><input type="text" id="measureDatePrevGarment" placeholder="Antes" /></span>
+              <span><input type="text" id="measureDateCurrGarment" placeholder="Ahora" /></span>
             </div>
             <div id="garmentMeasuresList"></div>
             <div class="measures-banner" style="margin-top:auto;">MEDIDAS CALZADO</div>
             <div class="measures-cols-head">
               <span></span>
-              <span><input type="text" id="measureDatePrevFootwear" placeholder="Toma antigua" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
-              <span><input type="text" id="measureDateCurrFootwear" placeholder="Toma actual" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+              <span><input type="text" id="measureDatePrevFootwear" placeholder="Antes" /></span>
+              <span><input type="text" id="measureDateCurrFootwear" placeholder="Ahora" /></span>
             </div>
             <div id="footwearMeasuresList"></div>
           </div>
@@ -1207,32 +1194,6 @@
   <button type="button" class="nav-btn" data-tab="historial">Historial</button>
 </nav>
 
-<div class="cal-modal-backdrop" id="calNoteModal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
-  <div class="cal-modal-card">
-    <div class="card-head" style="margin-bottom:8px;">
-      <h3 class="card-title" id="calModalTitle">Editar fecha</h3>
-      <button type="button" class="btn sm secondary" id="calModalClose">×</button>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px;padding:8px 10px;border:1px solid var(--accent-border);border-radius:12px;background:#FFFFFF;">
-      <input type="color" id="newCustomColorHex" value="#E91E63" title="Elegir color" style="width:40px;height:32px;padding:0;border:1px solid var(--accent-border);border-radius:8px;background:transparent;cursor:pointer;" />
-      <input type="text" id="newCustomColorName" placeholder="Nueva etiqueta / color..." style="flex:1;padding:6px 9px;font-size:0.82rem;" />
-      <button type="button" class="btn sm secondary" id="calModalAddColor">+ Color</button>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-      <label style="font-size:0.82rem;font-weight:700;color:var(--ink);">Campos / eventos del día</label>
-      <button type="button" class="btn sm secondary" id="calModalAddEntry">+ Agregar campo</button>
-    </div>
-    <div id="calModalEntries" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;padding-right:2px;"></div>
-    <div class="row-inline" style="margin-top:12px;justify-content:space-between;">
-      <button type="button" class="btn sm danger" id="calModalDelete">Borrar todo</button>
-      <div class="row-inline">
-        <button type="button" class="btn sm secondary" id="calModalCancel">Cancelar</button>
-        <button type="button" class="btn sm" id="calModalSave">Guardar</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
 (function() {
   "use strict";
@@ -1282,28 +1243,33 @@
   const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
 
   const BODY_MEASURE_FIELDS = [
-    { key: "peso", label: "Peso", unit: "kg" },
-    { key: "cuello", label: "Cuello", unit: "cm" },
-    { key: "hombros", label: "Hombros", unit: "cm" },
+    { key: "hombro", label: "Hombro", unit: "cm" },
     { key: "busto", label: "Busto", unit: "cm" },
-    { key: "bajo_busto", label: "Bajo busto", unit: "cm" },
+    { key: "busto_bajo", label: "Busto Bajo", unit: "cm" },
+    { key: "largo_brazo", label: "Largo Brazo", unit: "cm" },
+    { key: "ancho_brazo", label: "Ancho Brazo", unit: "cm" },
+    { key: "muneca", label: "Muñeca", unit: "cm" },
     { key: "cintura", label: "Cintura", unit: "cm" },
-    { key: "abdomen", label: "Abdomen", unit: "cm" },
     { key: "cadera", label: "Cadera", unit: "cm" },
-    { key: "brazo", label: "Brazo", unit: "cm" },
+    { key: "largo_pierna", label: "Largo Pierna", unit: "cm" },
+    { key: "entre_pierna", label: "Entre Pierna", unit: "cm" },
     { key: "muslo", label: "Muslo", unit: "cm" },
-    { key: "pantorrilla", label: "Pantorrilla", unit: "cm" },
-    { key: "largo_pierna", label: "Largo pierna", unit: "cm" }
+    { key: "cabeza", label: "Cabeza", unit: "cm" }
   ];
   const GARMENT_MEASURE_FIELDS = [
-    { key: "polera", label: "Polera / Top", unit: "" },
-    { key: "chaqueta", label: "Chaqueta", unit: "" },
-    { key: "pantalon", label: "Pantalón", unit: "" },
-    { key: "vestido", label: "Vestido", unit: "" }
+    { key: "largo_vestido", label: "Largo Vestido", unit: "cm" },
+    { key: "largo_polera", label: "Largo Polera", unit: "cm" },
+    { key: "largo_falda", label: "Largo Falda", unit: "cm" },
+    { key: "largo_short", label: "Largo Short", unit: "cm" },
+    { key: "largo_pantalones", label: "Largo Pantalones", unit: "cm" },
+    { key: "largo_total", label: "Largo Total", unit: "cm" },
+    { key: "sosten", label: "Sosten", unit: "cm" },
+    { key: "calzones", label: "Calzones", unit: "cm" },
+    { key: "calcetines", label: "Calcetines", unit: "cm" }
   ];
   const FOOTWEAR_MEASURE_FIELDS = [
-    { key: "talla_cl", label: "Talla CL / EU", unit: "" },
-    { key: "largo_pie", label: "Largo pie", unit: "cm" }
+    { key: "ancho", label: "Ancho", unit: "cm" },
+    { key: "largo", label: "Largo", unit: "cm" }
   ];
 
   function normalizeMoods(day) {
@@ -1354,7 +1320,7 @@
       if (!raw) return createDefaultState();
       const parsed = JSON.parse(raw);
       const base = createDefaultState();
-      const annualParsed = parsed.annual || {};
+      const annualParsed = (parsed && parsed.annual && typeof parsed.annual === "object") ? parsed.annual : {};
       const bloomArr = Array.isArray(annualParsed.bloom2027)
         ? Array.from({ length: 13 }, (_, i) => annualParsed.bloom2027[i] || "")
         : Array.from({ length: 13 }, (_, i) => (Array.isArray(annualParsed.goals) && annualParsed.goals[i]) || "");
@@ -1362,7 +1328,7 @@
         ? Array.from({ length: bloomArr.length }, (_, i) => !!annualParsed.bloom2027Done[i])
         : Array.from({ length: bloomArr.length }, () => false);
       const normalizedDays = {};
-      if (parsed.days && typeof parsed.days === "object") {
+      if (parsed && parsed.days && typeof parsed.days === "object") {
         Object.entries(parsed.days).forEach(([k, v]) => {
           const moods = normalizeMoods(v);
           normalizedDays[k] = {
@@ -1378,27 +1344,27 @@
         ...base,
         ...parsed,
         days: Object.keys(normalizedDays).length ? normalizedDays : base.days,
-        months: parsed.months && typeof parsed.months === "object" ? parsed.months : {},
-        customTrackers: Array.isArray(parsed.customTrackers) ? parsed.customTrackers : [],
-        customCategoryItems: parsed.customCategoryItems && typeof parsed.customCategoryItems === "object" ? parsed.customCategoryItems : {},
-        customMoods: Array.isArray(parsed.customMoods) ? parsed.customMoods : [],
-        customConsumosItems: parsed.customConsumosItems && typeof parsed.customConsumosItems === "object" ? parsed.customConsumosItems : {},
-        deletedConsumosItems: parsed.deletedConsumosItems && typeof parsed.deletedConsumosItems === "object" ? parsed.deletedConsumosItems : {},
-        deletedCategoryItems: parsed.deletedCategoryItems && typeof parsed.deletedCategoryItems === "object" ? parsed.deletedCategoryItems : {},
+        months: parsed && parsed.months && typeof parsed.months === "object" ? parsed.months : {},
+        customTrackers: Array.isArray(parsed && parsed.customTrackers) ? parsed.customTrackers : [],
+        customCategoryItems: parsed && parsed.customCategoryItems && typeof parsed.customCategoryItems === "object" ? parsed.customCategoryItems : {},
+        customMoods: Array.isArray(parsed && parsed.customMoods) ? parsed.customMoods : [],
+        customConsumosItems: parsed && parsed.customConsumosItems && typeof parsed.customConsumosItems === "object" ? parsed.customConsumosItems : {},
+        deletedConsumosItems: parsed && parsed.deletedConsumosItems && typeof parsed.deletedConsumosItems === "object" ? parsed.deletedConsumosItems : {},
+        deletedCategoryItems: parsed && parsed.deletedCategoryItems && typeof parsed.deletedCategoryItems === "object" ? parsed.deletedCategoryItems : {},
         customMeasures: {
-          body: Array.isArray(parsed.customMeasures && parsed.customMeasures.body) ? parsed.customMeasures.body : [],
-          garment: Array.isArray(parsed.customMeasures && parsed.customMeasures.garment) ? parsed.customMeasures.garment : [],
-          footwear: Array.isArray(parsed.customMeasures && parsed.customMeasures.footwear) ? parsed.customMeasures.footwear : []
+          body: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.body) ? parsed.customMeasures.body : [],
+          garment: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.garment) ? parsed.customMeasures.garment : [],
+          footwear: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.footwear) ? parsed.customMeasures.footwear : []
         },
-        customCapricornio: Array.isArray(parsed.customCapricornio) ? parsed.customCapricornio : [],
-        customColors: Array.isArray(parsed.customColors) ? parsed.customColors : [],
+        customCapricornio: Array.isArray(parsed && parsed.customCapricornio) ? parsed.customCapricornio : [],
+        customColors: Array.isArray(parsed && parsed.customColors) ? parsed.customColors : [],
         annual: {
           ...base.annual,
           ...annualParsed,
           measures: {
-            body: (annualParsed.measures && annualParsed.measures.body) || {},
-            garment: (annualParsed.measures && annualParsed.measures.garment) || {},
-            footwear: (annualParsed.measures && annualParsed.measures.footwear) || {}
+            body: (annualParsed.measures && typeof annualParsed.measures.body === "object" && annualParsed.measures.body) || {},
+            garment: (annualParsed.measures && typeof annualParsed.measures.garment === "object" && annualParsed.measures.garment) || {},
+            footwear: (annualParsed.measures && typeof annualParsed.measures.footwear === "object" && annualParsed.measures.footwear) || {}
           },
           bloom2027: bloomArr,
           bloom2027Done: bloomDoneArr,
@@ -1453,25 +1419,24 @@
   }
 
   function ensureMonthData(key) {
-    if (!state.months[key]) {
-      state.months[key] = {
-        hearts: {},
-        hair: { length: "", growth: "" },
-        calendar: {},
-        calendarNotes: {},
-        capricornio: {},
-        customCategoryItems: {},
-        deletedCategoryItems: {}
-      };
+    if (!state.months || typeof state.months !== "object") state.months = {};
+    if (!state.months[key] || typeof state.months[key] !== "object") {
+      state.months[key] = {};
     }
     const md = state.months[key];
+    if (!md.hearts || typeof md.hearts !== "object") md.hearts = {};
+    if (!md.hair || typeof md.hair !== "object") md.hair = { length: "", growth: "" };
+    if (!md.calendar || typeof md.calendar !== "object") md.calendar = {};
+    if (!md.calendarNotes || typeof md.calendarNotes !== "object") md.calendarNotes = {};
+    if (!md.capricornio || typeof md.capricornio !== "object") md.capricornio = {};
     if (!md.customCategoryItems || typeof md.customCategoryItems !== "object") md.customCategoryItems = {};
     if (!md.deletedCategoryItems || typeof md.deletedCategoryItems !== "object") md.deletedCategoryItems = {};
     return md;
   }
 
   function ensureDayData(dateKey) {
-    if (!state.days[dateKey]) {
+    if (!state.days || typeof state.days !== "object") state.days = {};
+    if (!state.days[dateKey] || typeof state.days[dateKey] !== "object") {
       state.days[dateKey] = { mood: "", moods: [], steps: 0, notes: "", tasks: [] };
     }
     const d = state.days[dateKey];
@@ -1482,7 +1447,7 @@
   }
 
   function ensureMeasuresState() {
-    if (!state.annual) state.annual = {};
+    if (!state.annual || typeof state.annual !== "object") state.annual = {};
     if (!state.annual.measures || typeof state.annual.measures !== "object") {
       state.annual.measures = {};
     }
@@ -1490,6 +1455,20 @@
       if (!state.annual.measures[sec] || typeof state.annual.measures[sec] !== "object") {
         state.annual.measures[sec] = {};
       }
+    });
+    const legacyMap = {
+      body: { hombros: "hombro", bajo_busto: "busto_bajo", largo_pierna: "largo_pierna" },
+      garment: { polera: "largo_polera", vestido: "largo_vestido" },
+      footwear: { largo_pie: "largo" }
+    };
+    ["body", "garment", "footwear"].forEach(sec => {
+      const secObj = state.annual.measures[sec];
+      const map = legacyMap[sec] || {};
+      Object.entries(map).forEach(([oldKey, newKey]) => {
+        if (secObj[oldKey] && !secObj[newKey]) {
+          secObj[newKey] = { ...secObj[oldKey] };
+        }
+      });
     });
     return state.annual.measures;
   }
@@ -1788,7 +1767,7 @@
         const raw = notesMap[d];
         const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
         notesTotal += list.length;
-        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr(it.color || "#C2185B") + ';">' + escapeHtml(it.text || "") + "</span>").join("") + "</button>";
+        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || "#C2185B") + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
       }
       html += "</div></div>";
     });
@@ -1800,11 +1779,12 @@
   function renderCapricornioInto(containerId, badgeId) {
     const mKey = ymKey(state.activeYear, state.activeMonth);
     const monthData = ensureMonthData(mKey);
+    const cap = monthData.capricornio && typeof monthData.capricornio === "object" ? monthData.capricornio : {};
     const badge = document.getElementById(badgeId);
     if (badge) badge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
     const rows = document.getElementById(containerId);
     if (!rows) return;
-    rows.innerHTML = CAPRICORN_FIELDS.map(field => '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(monthData.capricornio[field] || "") + '" placeholder="············" /></div>').join("");
+    rows.innerHTML = CAPRICORN_FIELDS.map(field => '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(cap[field] || "") + '" placeholder="············" /></div>').join("");
   }
 
   function renderHistory() {
@@ -1962,7 +1942,7 @@
     }
   });
 
-  // --- SINCRONIZACIÓN FIREBASE RTDB (CON LIMPIEZA DE CLAVES INVÁLIDAS) ---
+  // --- SINCRONIZACIÓN FIREBASE RTDB ---
   function normalizeDbUrl(url) {
     const cleaned = String(url || "").trim().replace(/\/+$/, "");
     if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) return DEFAULT_FIREBASE_URL;
@@ -2058,6 +2038,7 @@
   async function pullFromCloud() {
     if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
+    let remote = null;
     try {
       const res = await fetch(endpoint, { cache: "no-store" });
       if (!res.ok) {
@@ -2066,7 +2047,14 @@
         showError("Firebase rechazó lectura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
         return;
       }
-      const remote = await res.json();
+      remote = await res.json();
+    } catch (err) {
+      setSyncUi("err", "Red/CORS");
+      showError("Error de red al leer Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
+      return;
+    }
+
+    try {
       if (remote && typeof remote === "object" && remote.state) {
         applyRemotePayload(remote);
         hideError();
@@ -2075,8 +2063,8 @@
         await pushToCloud();
       }
     } catch (err) {
-      setSyncUi("err", "Red/CORS");
-      showError("Error de red al leer Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
+      setSyncUi("err", "Datos");
+      showError("Error al aplicar datos remotos: " + (err && err.message ? err.message : String(err)));
     }
   }
 
@@ -2123,3 +2111,4 @@
 </script>
 </body>
 </html>
+
