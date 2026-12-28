@@ -1280,37 +1280,32 @@
     { id: "ciclo_lunar", name: "Ciclo Lunar", items: ["Luna Nueva", "Luna Creciente", "Luna Llena", "Luna Menguante"] }
   ];
   const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
+
   const BODY_MEASURE_FIELDS = [
-    { key: "hombro", label: "Hombro", unit: "cm" },
+    { key: "peso", label: "Peso", unit: "kg" },
+    { key: "cuello", label: "Cuello", unit: "cm" },
+    { key: "hombros", label: "Hombros", unit: "cm" },
     { key: "busto", label: "Busto", unit: "cm" },
-    { key: "busto_bajo", label: "Busto Bajo", unit: "cm" },
-    { key: "largo_brazo", label: "Largo Brazo", unit: "cm" },
-    { key: "ancho_brazo", label: "Ancho Brazo", unit: "cm" },
-    { key: "muneca", label: "Muñeca", unit: "cm" },
+    { key: "bajo_busto", label: "Bajo busto", unit: "cm" },
     { key: "cintura", label: "Cintura", unit: "cm" },
+    { key: "abdomen", label: "Abdomen", unit: "cm" },
     { key: "cadera", label: "Cadera", unit: "cm" },
-    { key: "largo_pierna", label: "Largo Pierna", unit: "cm" },
-    { key: "entre_pierna", label: "Entre Pierna", unit: "cm" },
+    { key: "brazo", label: "Brazo", unit: "cm" },
     { key: "muslo", label: "Muslo", unit: "cm" },
-    { key: "cabeza", label: "Cabeza", unit: "cm" }
+    { key: "pantorrilla", label: "Pantorrilla", unit: "cm" },
+    { key: "largo_pierna", label: "Largo pierna", unit: "cm" }
   ];
-
   const GARMENT_MEASURE_FIELDS = [
-    { key: "largo_vestido", label: "Largo Vestido", unit: "cm" },
-    { key: "largo_polera", label: "Largo Polera", unit: "cm" },
-    { key: "largo_falda", label: "Largo Falda", unit: "cm" },
-    { key: "largo_short", label: "Largo Short", unit: "cm" },
-    { key: "largo_pantalones", label: "Largo Pantalones", unit: "cm" },
-    { key: "largo_total", label: "Largo Total", unit: "cm" },
-    { key: "sosten", label: "Sosten", unit: "cm" },
-    { key: "calzones", label: "Calzones", unit: "cm" },
-    { key: "calcetines", label: "Calcetines", unit: "cm" }
+    { key: "polera", label: "Polera / Top", unit: "" },
+    { key: "chaqueta", label: "Chaqueta", unit: "" },
+    { key: "pantalon", label: "Pantalón", unit: "" },
+    { key: "vestido", label: "Vestido", unit: "" }
+  ];
+  const FOOTWEAR_MEASURE_FIELDS = [
+    { key: "talla_cl", label: "Talla CL / EU", unit: "" },
+    { key: "largo_pie", label: "Largo pie", unit: "cm" }
   ];
 
-  const FOOTWEAR_MEASURE_FIELDS = [
-    { key: "ancho", label: "Ancho", unit: "cm" },
-    { key: "largo", label: "Largo", unit: "cm" }
-  ];
   function normalizeMoods(day) {
     if (!day || typeof day !== "object") return [];
     if (Array.isArray(day.moods)) {
@@ -2128,4 +2123,3 @@
 </script>
 </body>
 </html>
-
