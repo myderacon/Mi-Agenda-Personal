@@ -60,8 +60,6 @@
     color: var(--accent-text);
   }
 
-
-
   .month-strip {
     display: flex;
     gap: 6px;
@@ -479,14 +477,6 @@
     cursor: default;
   }
 
-  .cal-day.tag-cumpleanos {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 1px var(--accent-border);
-  }
-  .cal-day.tag-feriados { background: #E3F2FD; border-color: #42A5F5; }
-  .cal-day.tag-otros { background: #FFF8E1; border-color: #FFA726; }
-
   .cal-tag-dot {
     font-size: 0.66rem;
     line-height: 1.2;
@@ -501,16 +491,6 @@
     text-align: center;
   }
 
-  .bday-form-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 0.8fr 1fr auto;
-    gap: 8px;
-    align-items: center;
-  }
-  @media (max-width: 640px) {
-    .bday-form-grid { grid-template-columns: 1fr 1fr; }
-  }
-
   .bday-item {
     display: flex;
     align-items: center;
@@ -523,7 +503,6 @@
     font-size: 0.84rem;
   }
 
-  /* 2da imagen: 2027 florecer */
   .bloom-card {
     border: 1.5px solid var(--accent-border);
     border-radius: 18px;
@@ -613,7 +592,6 @@
     word-break: break-word;
   }
 
-  /* 3ra imagen: Signo Zodiacal Capricornio */
   .cap-card {
     border: 1.5px solid var(--accent-border);
     border-radius: 16px;
@@ -637,22 +615,6 @@
     font-style: italic;
     font-size: 1.18rem;
     color: var(--accent-text);
-  }
-
-  .cap-body {
-    display: block;
-  }
-
-  .cap-stripe {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-weight: 700;
-    font-size: 0.76rem;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    border-right: 1px solid var(--accent-border);
   }
 
   .cap-rows {
@@ -682,8 +644,6 @@
     font-size: 0.84rem;
   }
 
-
-  /* Control de Consumos de Productos (mensual) */
   .consumos-card {
     position: relative;
     border: 1.5px solid var(--accent-border);
@@ -786,27 +746,6 @@
     background: #FFFFFF;
     outline: none;
   }
-  .reponer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .reponer-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    border-bottom: 1px dotted var(--accent-border);
-    padding: 4px 4px;
-  }
-  .reponer-item input {
-    border: none;
-    background: transparent;
-    padding: 3px 4px;
-    font-size: 0.8rem;
-    flex: 1;
-    min-width: 0;
-  }
   .compras-row {
     display: grid;
     grid-template-columns: 1fr 124px;
@@ -821,43 +760,6 @@
     padding: 4px 6px;
     font-size: 0.8rem;
     border-radius: 7px;
-  }
-  .compras-row input.comprado-input {
-    text-align: center;
-  }
-
-
-  .stamps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .stamp-card {
-    border: 1.5px dashed var(--accent-border);
-    border-radius: 14px;
-    background: #FFF9FB;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: center;
-  }
-  .stamp-img {
-    width: 100%;
-    height: 118px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-  }
-  .stamp-caption {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 4px 6px;
-    font-size: 0.76rem;
-    background: #FFFFFF;
   }
 
   .task-item {
@@ -976,17 +878,6 @@
     margin-top: 1px;
     font-weight: 600;
   }
-  .cal-day.tag-cumpleanos { background: #FCE4EC !important; border-color: #EC407A !important; }
-  .cal-day.tag-cumpleanos .cal-tag-dot { background: #C2185B; color: #FFFFFF; }
-  .cal-day.tag-feriados { background: #E3F2FD !important; border-color: #42A5F5 !important; }
-  .cal-day.tag-feriados .cal-tag-dot { background: #1565C0; color: #FFFFFF; }
-  .cal-day.tag-importante { background: #F3E5F5 !important; border-color: #AB47BC !important; }
-  .cal-day.tag-importante .cal-tag-dot { background: #6A1B9A; color: #FFFFFF; }
-  .cal-day.tag-salud { background: #E8F5E9 !important; border-color: #66BB6A !important; }
-  .cal-day.tag-salud .cal-tag-dot { background: #2E7D32; color: #FFFFFF; }
-  .cal-day.tag-otros { background: #FFF8E1 !important; border-color: #FFA726 !important; }
-  .cal-day.tag-otros .cal-tag-dot { background: #EF6C00; color: #FFFFFF; }
-
   .note-color-chip {
     display: inline-block;
     width: 10px;
@@ -1014,30 +905,6 @@
     border-radius: 18px;
     padding: 16px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  }
-  .tag-picker-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-    margin: 8px 0 12px;
-  }
-  .tag-choice {
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    padding: 7px 9px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    background: #FFFFFF;
-    color: var(--ink);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-align: left;
-  }
-  .tag-choice.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.14);
   }
   .cc-date-pair {
     display: flex;
@@ -1074,8 +941,6 @@
     background: #FFF9FB !important;
     text-align: center;
   }
-
-
   .inline-add-bar {
     display: flex;
     gap: 6px;
@@ -1089,8 +954,6 @@
     font-size: 0.78rem !important;
     border-radius: 8px !important;
   }
-
-
   .sync-bar {
     display: flex;
     align-items: center;
@@ -1127,7 +990,6 @@
   .sync-dot.ok { background: #2E7D32; }
   .sync-dot.busy { background: #EF6C00; }
   .sync-dot.err { background: #C62828; }
-
 </style>
 </head>
 <body>
@@ -1135,7 +997,6 @@
   <div class="header-top">
     <h1 class="brand-title">♡ Mi diario personal y bienestar ✿</h1>
   </div>
-
   <div class="month-strip" id="monthStrip"></div>
 </header>
 
@@ -1197,10 +1058,8 @@
           <input type="number" id="hairGrowthInput" step="0.1" placeholder="Ej. 1.2" />
         </div>
       </div>
-
     </div>
 
-    <!-- Signo Zodiacal Capricornio en Hoy -->
     <div class="card">
       <div class="cap-card">
         <div class="cap-header">
@@ -1213,9 +1072,6 @@
       </div>
     </div>
 
-
-
-    <!-- Control de Consumos de Productos (mensual) -->
     <div class="consumos-card">
       <div class="card-head" style="margin-bottom:4px;">
         <h2 class="consumos-title" style="margin:0;text-align:left;flex:1;">Control de Consumos de Productos</h2>
@@ -1235,7 +1091,6 @@
       </div>
     </div>
 
-    <!-- Notas en Diario y Hábitos -->
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">Notas</h2>
@@ -1248,8 +1103,6 @@
       <div id="tasksList"></div>
       <textarea id="dayNotesInput" rows="5" placeholder="Notas libres del día y del mes..." style="margin-top:10px;"></textarea>
     </div>
-
-
   </section>
 
   <!-- PESTAÑA 2: ANUAL -->
@@ -1385,11 +1238,15 @@
     </div>
   </div>
 </div>
+
 <script>
 (function() {
   "use strict";
 
   const STORAGE_KEY = "agenda_bienestar_v4";
+  const SYNC_CFG_KEY = "agenda_bienestar_sync_cfg_v1";
+  const DEFAULT_FIREBASE_URL = "https://mi-diario-personal-86401-default-rtdb.firebaseio.com";
+  const DEFAULT_ROOM_KEY = "Tam123";
 
   const MONTHS = [
     { name: "Enero", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
@@ -1407,14 +1264,12 @@
   ];
 
   const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
-
   const MIS_ACTIVIDADES = [
     "Salida", "Cine", "Mall", "Parque", "Gym", "Fiesta", "Bar", "Juntas",
     "Conciertos", "Cerro", "Camping", "Caminatas", "Playa", "Viaje", "Desayuno",
     "Almuerzo", "Once", "Cena", "Café", "Dulces", "Trámite", "Trabajo",
     "Horas Extra", "Vacaciones", "Médico", "Exámenes", "Compras", "Pedidos"
   ];
-
   const CATEGORIES = [
     { id: "actividades", name: "Mis Actividades", items: MIS_ACTIVIDADES },
     { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
@@ -1430,22 +1285,10 @@
     { id: "clima", name: "El Clima", items: ["Soleado", "Nublado", "Viento", "Lluvioso", "Trueno", "Relámpagos", "Granizos", "Arco Iris", "Nieve"] },
     { id: "ciclo_lunar", name: "Ciclo Lunar", items: ["Luna Nueva", "Luna Creciente", "Luna Llena", "Luna Menguante"] }
   ];
-
-  const BODY_MEASURES = [
-    "Hombro", "Busto", "Busto Bajo", "Largo Brazo", "Ancho Brazo", "Muñeca",
-    "Cintura", "Cadera", "Largo Pierna", "Entre Pierna", "Muslo", "Cabeza"
-  ];
-  const GARMENT_MEASURES = [
-    "Largo Vestido", "Largo Polera", "Largo Falda", "Largo Short",
-    "Largo Pantalones", "Largo Total", "Sosten", "Calzones", "Calcetines"
-  ];
+  const BODY_MEASURES = ["Hombro", "Busto", "Busto Bajo", "Largo Brazo", "Ancho Brazo", "Muñeca", "Cintura", "Cadera", "Largo Pierna", "Entre Pierna", "Muslo", "Cabeza"];
+  const GARMENT_MEASURES = ["Largo Vestido", "Largo Polera", "Largo Falda", "Largo Short", "Largo Pantalones", "Largo Total", "Sosten", "Calzones", "Calcetines"];
   const FOOTWEAR_MEASURES = ["Ancho", "Largo"];
-
-  const CAPRICORN_FIELDS = [
-    "Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano",
-    "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor",
-    "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"
-  ];
+  const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
 
   function createDefaultState() {
     return {
@@ -1455,9 +1298,7 @@
       activeTab: "hoy",
       activeSubtab: "medidas",
       activeFilter: "all",
-      days: {
-        "2026-12-27": { mood: "Tranquila", steps: 1459, notes: "", tasks: [] }
-      },
+      days: { "2026-12-27": { mood: "Tranquila", steps: 1459, notes: "", tasks: [] } },
       months: {},
       customTrackers: [],
       customCategoryItems: {},
@@ -1538,11 +1379,20 @@
     }
   }
 
+  let isApplyingRemote = false;
+  let syncSeq = 0;
+  let pushTimer = null;
+  let pollTimer = null;
+
   function saveState() {
+    state._updatedAt = Date.now() + (++syncSeq % 1000) * 0.001;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (err) {
       showError("No se pudo guardar en localStorage.");
+    }
+    if (!isApplyingRemote) {
+      scheduleCloudPush();
     }
   }
 
@@ -1586,9 +1436,7 @@
     if (!state.days[dateKey]) {
       state.days[dateKey] = { mood: "", steps: 0, notes: "", tasks: [] };
     }
-    if (!Array.isArray(state.days[dateKey].tasks)) {
-      state.days[dateKey].tasks = [];
-    }
+    if (!Array.isArray(state.days[dateKey].tasks)) state.days[dateKey].tasks = [];
     return state.days[dateKey];
   }
 
@@ -1598,26 +1446,10 @@
     const svg =
       "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>" +
         "<g fill='none' stroke='" + c + "' stroke-opacity='0.22' stroke-width='1.15'>" +
-          // Flor delicada con pétalos suaves (estilo foto de referencia)
-          "<circle cx='38' cy='28' r='5.5'/>" +
-          "<circle cx='38' cy='46' r='5.5'/>" +
-          "<circle cx='29' cy='37' r='5.5'/>" +
-          "<circle cx='47' cy='37' r='5.5'/>" +
+          "<circle cx='38' cy='28' r='5.5'/><circle cx='38' cy='46' r='5.5'/><circle cx='29' cy='37' r='5.5'/><circle cx='47' cy='37' r='5.5'/>" +
           "<circle cx='38' cy='37' r='3.5' fill='" + s + "' fill-opacity='0.85'/>" +
-          // Corazón suave
           "<path d='M118 106c-4.5-5.5-13-5.5-16.5 0-3.5 5.5 1 13 8.25 19.5 7.25-6.5 11.75-14 8.25-19.5z' fill='" + s + "' fill-opacity='0.75'/>" +
-          // Segunda flor pequeña
-          "<circle cx='122' cy='34' r='4'/>" +
-          "<circle cx='122' cy='46' r='4'/>" +
-          "<circle cx='116' cy='40' r='4'/>" +
-          "<circle cx='128' cy='40' r='4'/>" +
-          // Corazón mini
-          "<path d='M42 122c-2.5-3-7-3-9 0-2 3 0.5 7 4.5 10.5 4-3.5 6.5-7.5 4.5-10.5z' fill='" + s + "' fill-opacity='0.65'/>" +
         "</g>" +
-        "<circle cx='82' cy='24' r='1.7' fill='" + c + "' fill-opacity='0.24'/>" +
-        "<circle cx='144' cy='76' r='1.5' fill='" + c + "' fill-opacity='0.20'/>" +
-        "<circle cx='18' cy='86' r='1.5' fill='" + c + "' fill-opacity='0.20'/>" +
-        "<circle cx='84' cy='140' r='1.7' fill='" + c + "' fill-opacity='0.24'/>" +
       "</svg>";
     return "url(\"data:image/svg+xml," + svg.replace(/"/g, "'") + "\")";
   }
@@ -1635,8 +1467,6 @@
     if (badge) badge.textContent = m.name + " " + state.activeYear;
     const histBadge = document.getElementById("historyMonthBadge");
     if (histBadge) histBadge.textContent = m.name + " " + state.activeYear;
-    const yearLabel = document.getElementById("activeYearLabel");
-    if (yearLabel) yearLabel.textContent = String(state.activeYear);
   }
 
   function heartSvg(filled) {
@@ -1644,19 +1474,20 @@
     return '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + fill + '" stroke="var(--accent)" stroke-width="1.8"/></svg>';
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+  }
+  function escapeAttr(str) { return escapeHtml(str); }
+
   function renderAll() {
-    try {
-      applyPalette();
-      renderMonthStrip();
-      renderTabs();
-      renderHoy();
-      renderTrackers();
-      renderConsumosControl();
-      renderAnnual();
-      renderHistory();
-    } catch (err) {
-      showError("Ocurrió un problema al dibujar la vista: " + err.message);
-    }
+    applyPalette();
+    renderMonthStrip();
+    renderTabs();
+    renderHoy();
+    renderTrackers();
+    renderConsumosControl();
+    renderAnnual();
+    renderHistory();
   }
 
   function renderMonthStrip() {
@@ -1668,54 +1499,16 @@
   }
 
   function renderTabs() {
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
-    });
-    document.querySelectorAll(".tab-panel").forEach(panel => {
-      panel.classList.toggle("active", panel.id === "panel-" + state.activeTab);
-    });
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.activeTab));
+    document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === "panel-" + state.activeTab));
   }
 
-
   const CONSUMOS_SECTIONS = [
-    {
-      id: "higiene",
-      title: "Higiene y Baño",
-      items: [
-        "Shampoo", "Acondicionador", "Mascarilla", "Jabón Cuerpo", "Jabón Rostro",
-        "Esponja", "Pasta de Dientes", "Cepillo de Dientes", "Enjuague Bucal",
-        "Toallas Húmedas", "Papel Higiénico", "Papel Rostro", "Desodorante"
-      ]
-    },
-    {
-      id: "facial",
-      title: "Cuidado Facial",
-      items: [
-        "Desmaquillante", "Limpiador", "Tónico", "Serum", "Crema",
-        "Protector Solar", "Exfoliante", "Pétalos"
-      ]
-    },
-    {
-      id: "maquillaje_cabello",
-      title: "Maquillaje y Cabello",
-      items: [
-        "Máscara Pestañas", "Rubor", "Labial", "Termoprotector", "Crema",
-        "Aceite", "Otros"
-      ]
-    },
-    {
-      id: "cuerpo",
-      title: "Cuerpo",
-      items: [
-        "Crema", "C. Reafirmante", "Exfoliante", "Perfumes", "Otros"
-      ]
-    },
-    {
-      id: "cuidado_intimo", title: "Cuidado Íntimo",
-      items: [
-        "Protectores Diarios", "Toallas Higiénicas", "Otros"
-      ]
-    }
+    { id: "higiene", title: "Higiene y Baño", items: ["Shampoo", "Acondicionador", "Mascarilla", "Jabón Cuerpo", "Jabón Rostro", "Esponja", "Pasta de Dientes", "Cepillo de Dientes", "Enjuague Bucal", "Toallas Húmedas", "Papel Higiénico", "Papel Rostro", "Desodorante"] },
+    { id: "facial", title: "Cuidado Facial", items: ["Desmaquillante", "Limpiador", "Tónico", "Serum", "Crema", "Protector Solar", "Exfoliante", "Pétalos"] },
+    { id: "maquillaje_cabello", title: "Maquillaje y Cabello", items: ["Máscara Pestañas", "Rubor", "Labial", "Termoprotector", "Crema", "Aceite", "Otros"] },
+    { id: "cuerpo", title: "Cuerpo", items: ["Crema", "C. Reafirmante", "Exfoliante", "Perfumes", "Otros"] },
+    { id: "cuidado_intimo", title: "Cuidado Íntimo", items: ["Protectores Diarios", "Toallas Higiénicas", "Otros"] }
   ];
 
   function createDefaultConsumosMonth() {
@@ -1723,15 +1516,10 @@
     CONSUMOS_SECTIONS.forEach(sec => {
       const extraSec = (state.customConsumosItems && Array.isArray(state.customConsumosItems[sec.id])) ? state.customConsumosItems[sec.id] : [];
       [...sec.items, ...extraSec].forEach((item, idx) => {
-        const key = sec.id + "::" + idx + "::" + item;
-        rows[key] = { frecuencia: "", inicio: "", termino: "", duracion: "" };
+        rows[sec.id + "::" + idx + "::" + item] = { frecuencia: "", inicio: "", termino: "", duracion: "" };
       });
     });
-    return {
-      rows: rows,
-      reponer: Array.from({ length: 24 }, () => ({ checked: false, text: "" })),
-      compras: Array.from({ length: 12 }, () => ({ producto: "", comprado: "" }))
-    };
+    return { rows, reponer: Array.from({ length: 24 }, () => ({ checked: false, text: "" })), compras: Array.from({ length: 12 }, () => ({ producto: "", comprado: "" })) };
   }
 
   function ensureConsumosMonth(monthData) {
@@ -1742,100 +1530,15 @@
     }
     const cc = monthData.consumosControl;
     cc.rows = Object.assign({}, def.rows, cc.rows || {});
-    cc.reponer = Array.from({ length: 24 }, (_, i) => {
-      const item = (Array.isArray(cc.reponer) && cc.reponer[i]) || {};
-      return { checked: !!item.checked, text: item.text || "" };
-    });
-    const rawCompras = Array.isArray(cc.compras) && cc.compras.length ? cc.compras : Array.from({ length: 12 }, () => ({}));
-    cc.compras = rawCompras.map(item => ({ producto: (item && item.producto) || "", comprado: (item && item.comprado) || "" }));
+    cc.reponer = Array.from({ length: 24 }, (_, i) => ({ checked: !!(cc.reponer && cc.reponer[i] && cc.reponer[i].checked), text: (cc.reponer && cc.reponer[i] && cc.reponer[i].text) || "" }));
+    cc.compras = (Array.isArray(cc.compras) && cc.compras.length ? cc.compras : Array.from({ length: 12 }, () => ({}))).map(item => ({ producto: (item && item.producto) || "", comprado: (item && item.comprado) || "" }));
     return cc;
-  }
-
-
-  function parseDDMM(str) {
-    const parts = String(str || "").split("/");
-    const d = parseInt((parts[0] || "").trim(), 10);
-    const m = parseInt((parts[1] || "").trim(), 10);
-    if (!d || !m || d < 1 || d > 31 || m < 1 || m > 12) return null;
-    return { d, m };
-  }
-
-  function calcDurationDays(year, startStr, endStr) {
-    const s = parseDDMM(startStr);
-    const e = parseDDMM(endStr);
-    if (!s || !e) return null;
-    const startDate = new Date(year, s.m - 1, s.d);
-    let endYear = year;
-    if (e.m < s.m || (e.m === s.m && e.d < s.d)) endYear = year + 1;
-    const endDate = new Date(endYear, e.m - 1, e.d);
-    const diff = Math.round((endDate - startDate) / 86400000);
-    return diff >= 0 ? diff : null;
-  }
-
-  function prevMonthYM(year, monthIdx) {
-    if (monthIdx === 0) return { year: year - 1, month: 11 };
-    return { year, month: monthIdx - 1 };
-  }
-
-  function getCarryoverForConsumos(year, monthIdx, key) {
-    let curY = year;
-    let curM = monthIdx;
-    let accumulatedDays = 0;
-    let sourceRow = null;
-    let visited = 0;
-
-    while (visited < 12) {
-      const prev = prevMonthYM(curY, curM);
-      curY = prev.year;
-      curM = prev.month;
-      visited += 1;
-
-      const pKey = ymKey(curY, curM);
-      const pMonth = state.months[pKey];
-      if (!pMonth || !pMonth.consumosControl || !pMonth.consumosControl.rows) break;
-      const pRow = pMonth.consumosControl.rows[key];
-      if (!pRow) break;
-
-      const hasInicio = String(pRow.inicio || "").replace("/", "").trim() !== "";
-      const hasTermino = String(pRow.termino || "").replace("/", "").trim() !== "";
-      const hasFreq = String(pRow.frecuencia || "").trim() !== "";
-
-      if (!hasInicio && !hasTermino && !hasFreq) {
-        // Check if it was carried further back
-        continue;
-      }
-
-      if (hasTermino) {
-        // Ended in that previous month; compute its duration to add to cumulative if needed
-        const d = calcDurationDays(curY, pRow.inicio, pRow.termino);
-        if (d !== null) accumulatedDays += d;
-        break;
-      }
-
-      if (hasInicio) {
-        sourceRow = pRow;
-        const daysInPrev = new Date(curY, curM + 1, 0).getDate();
-        const s = parseDDMM(pRow.inicio);
-        if (s) {
-          accumulatedDays += Math.max(0, daysInPrev - s.d + 1);
-        }
-        // Keep walking backwards in case it started even earlier
-      }
-    }
-
-    if (!sourceRow) return null;
-    return {
-      frecuencia: sourceRow.frecuencia || "",
-      inicio: sourceRow.inicio || "",
-      accumulatedDays
-    };
   }
 
   function renderConsumosControl() {
     const mKey = ymKey(state.activeYear, state.activeMonth);
     const monthData = ensureMonthData(mKey);
     const cc = ensureConsumosMonth(monthData);
-
     const badge = document.getElementById("consumosMonthBadge");
     if (badge) badge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
 
@@ -1843,77 +1546,32 @@
     if (container) {
       let html = "";
       CONSUMOS_SECTIONS.forEach(sec => {
-        html += '<div class="consumos-section-title">' + escapeHtml(sec.title) + "</div>";
-        html += '<div class="consumos-wrap"><table class="consumos-table"><thead><tr>' +
-          '<th style="text-align:left;padding-left:8px;">Producto</th>' +
-          "<th>Frecuencia</th><th>Inicio</th><th>Término</th><th>Cuánto Duró?</th><th></th>" +
-          "</tr></thead><tbody>";
+        html += '<div class="consumos-section-title">' + escapeHtml(sec.title) + "</div><div class='consumos-wrap'><table class='consumos-table'><thead><tr><th style='text-align:left;padding-left:8px;'>Producto</th><th>Frecuencia</th><th>Inicio</th><th>Término</th><th>Cuánto Duró?</th><th></th></tr></thead><tbody>";
         const extraSec = (state.customConsumosItems && Array.isArray(state.customConsumosItems[sec.id])) ? state.customConsumosItems[sec.id] : [];
         const deletedSec = (state.deletedConsumosItems && Array.isArray(state.deletedConsumosItems[sec.id])) ? state.deletedConsumosItems[sec.id] : [];
         [...sec.items, ...extraSec].forEach((item, idx) => {
           const key = sec.id + "::" + idx + "::" + item;
           if (deletedSec.includes(key)) return;
-          const rawRow = cc.rows[key] || { frecuencia: "", inicio: "", termino: "", duracion: "" };
-          const carry = getCarryoverForConsumos(state.activeYear, state.activeMonth, key);
-          const row = {
-            frecuencia: rawRow.frecuencia || (carry ? carry.frecuencia : ""),
-            inicio: rawRow.inicio || (carry ? carry.inicio : ""),
-            termino: rawRow.termino || "",
-            duracion: rawRow.duracion || ""
-          };
-          const iniParts = String(row.inicio || "").split("/");
-          const termParts = String(row.termino || "").split("/");
-          const iniD = (iniParts[0] || "").trim();
-          const iniM = (iniParts[1] || "").trim();
-          const termD = (termParts[0] || "").trim();
-          const termM = (termParts[1] || "").trim();
-
-          let computedDur = row.duracion;
-          const calc = calcDurationDays(state.activeYear, row.inicio, row.termino);
-          if (calc !== null) {
-            const total = calc + (carry ? carry.accumulatedDays : 0);
-            computedDur = String(total);
-          } else if (!computedDur && carry && carry.accumulatedDays > 0) {
-            computedDur = String(carry.accumulatedDays);
-          }
-          html += '<tr>' +
-            '<td class="prod-name">' + escapeHtml(item) + "</td>" +
+          const row = cc.rows[key] || { frecuencia: "", inicio: "", termino: "", duracion: "" };
+          const [iniD = "", iniM = ""] = String(row.inicio || "").split("/");
+          const [termD = "", termM = ""] = String(row.termino || "").split("/");
+          html += '<tr><td class="prod-name">' + escapeHtml(item) + '</td>' +
             '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="frecuencia" value="' + escapeAttr(row.frecuencia) + '" placeholder="-" /></td>' +
-            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" data-cc-date-key="' + escapeAttr(key) + '" data-cc-date-field="inicio" data-cc-date-part="0" value="' + escapeAttr(iniD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" data-cc-date-key="' + escapeAttr(key) + '" data-cc-date-field="inicio" data-cc-date-part="1" value="' + escapeAttr(iniM) + '" placeholder="MM" /></div></td>' +
-            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" data-cc-date-key="' + escapeAttr(key) + '" data-cc-date-field="termino" data-cc-date-part="0" value="' + escapeAttr(termD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" data-cc-date-key="' + escapeAttr(key) + '" data-cc-date-field="termino" data-cc-date-part="1" value="' + escapeAttr(termM) + '" placeholder="MM" /></div></td>' +
-            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(computedDur) + '" placeholder="-" /></td>' +
-            '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '" title="Eliminar producto">×</button></td>' +
-            "</tr>";
+            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniM) + '" placeholder="MM" /></div></td>' +
+            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termM) + '" placeholder="MM" /></div></td>' +
+            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(row.duracion) + '" placeholder="-" /></td>' +
+            '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '">×</button></td></tr>';
         });
         html += "</tbody></table></div>";
-        html += '<div class="inline-add-bar">' +
-          '<input type="text" data-cc-add-input="' + escapeAttr(sec.id) + '" placeholder="Agregar producto en ' + escapeAttr(sec.title) + '..." style="flex:1;" />' +
-          '<button type="button" class="btn sm secondary" data-action="add-cc-item" data-sec="' + escapeAttr(sec.id) + '">+ Agregar</button>' +
-        "</div>";
       });
       container.innerHTML = html;
-    }
-
-    const repGrid = document.getElementById("reponerProntoGrid");
-    if (repGrid) {
-      repGrid.innerHTML = cc.reponer.map((item, idx) =>
-        '<div class="reponer-item">' +
-          '<button type="button" class="heart-btn" data-action="toggle-reponer" data-index="' + idx + '" aria-label="Marcar reponer">' + heartSvg(!!item.checked) + "</button>" +
-          '<input type="text" data-reponer-idx="' + idx + '" value="' + escapeAttr(item.text) + '" placeholder="Producto..." />' +
-        "</div>"
-      ).join("");
     }
 
     const compList = document.getElementById("comprasMesList");
     if (compList) {
       compList.innerHTML = cc.compras.map((item, idx) => {
-        const cParts = String(item.comprado || "").split("/");
-        const cD = (cParts[0] || "").trim();
-        const cM = (cParts[1] || "").trim();
-        return '<div class="compras-row">' +
-          '<input type="text" data-compra-idx="' + idx + '" data-compra-field="producto" value="' + escapeAttr(item.producto) + '" placeholder="Producto..." />' +
-          '<div class="compra-date-pair"><input type="text" maxlength="2" inputmode="numeric" data-compra-date-idx="' + idx + '" data-compra-date-part="0" value="' + escapeAttr(cD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" data-compra-date-idx="' + idx + '" data-compra-date-part="1" value="' + escapeAttr(cM) + '" placeholder="MM" /></div>' +
-        "</div>";
+        const [cD = "", cM = ""] = String(item.comprado || "").split("/");
+        return '<div class="compras-row"><input type="text" data-compra-idx="' + idx + '" data-compra-field="producto" value="' + escapeAttr(item.producto) + '" placeholder="Producto..." /><div class="compra-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cM) + '" placeholder="MM" /></div></div>';
       }).join("");
     }
   }
@@ -1926,392 +1584,80 @@
     const moodGrid = document.getElementById("moodGrid");
     const moodBadge = document.getElementById("moodValueBadge");
     if (moodBadge) moodBadge.textContent = day.mood || "Sin marcar";
-    const allMoods = [...DEFAULT_MOODS, ...(Array.isArray(state.customMoods) ? state.customMoods : [])];
+    const allMoods = [...DEFAULT_MOODS, ...(state.customMoods || [])];
     if (moodGrid) {
-      moodGrid.innerHTML = allMoods.map(m =>
-        '<button type="button" class="mood-btn ' + (day.mood === m ? "active" : "") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>"
-      ).join("");
+      moodGrid.innerHTML = allMoods.map(m => '<button type="button" class="mood-btn ' + (day.mood === m ? "active" : "") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>").join("");
     }
-    const notesHoyBadge = document.getElementById("notesHoyBadge");
-    if (notesHoyBadge) notesHoyBadge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
 
     const stepsInput = document.getElementById("stepsInput");
     if (stepsInput) stepsInput.value = day.steps ? String(day.steps) : "";
 
     const prefix = ymKey(state.activeYear, state.activeMonth);
-    const monthSteps = Object.entries(state.days)
-      .filter(([k]) => k.startsWith(prefix))
-      .reduce((acc, [, v]) => acc + (Number(v && v.steps) || 0), 0);
+    const monthSteps = Object.entries(state.days).filter(([k]) => k.startsWith(prefix)).reduce((acc, [, v]) => acc + (Number(v && v.steps) || 0), 0);
     const stepsBadge = document.getElementById("stepsTotalMonthBadge");
     if (stepsBadge) stepsBadge.textContent = monthSteps.toLocaleString("es-CL") + " pasos/mes";
 
     renderCapricornioInto("capricornioRowsHoy", "capHoyBadge");
 
     const tasksList = document.getElementById("tasksList");
-    const tasksBadge = document.getElementById("tasksCountBadge");
-    if (tasksBadge) tasksBadge.textContent = day.tasks.length + " tareas";
     if (tasksList) {
-      tasksList.innerHTML = day.tasks.map((t, i) =>
-        '<div class="task-item ' + (t.done ? "done" : "") + '">' +
-          '<span data-action="toggle-task" data-index="' + i + '" style="cursor:pointer;flex:1;">' + escapeHtml(t.text) + "</span>" +
-          '<button type="button" class="btn sm danger" data-action="delete-task" data-index="' + i + '">×</button>' +
-        "</div>"
-      ).join("");
+      tasksList.innerHTML = day.tasks.map((t, i) => '<div class="task-item ' + (t.done ? "done" : "") + '"><span data-action="toggle-task" data-index="' + i + '" style="cursor:pointer;flex:1;">' + escapeHtml(t.text) + '</span><button type="button" class="btn sm danger" data-action="delete-task" data-index="' + i + '">×</button></div>').join("");
     }
-
     const notesInput = document.getElementById("dayNotesInput");
     if (notesInput) notesInput.value = day.notes || "";
   }
 
   function renderTrackers() {
     const filterStrip = document.getElementById("trackerFilterStrip");
-    const allFilters = [{ id: "all", name: "Todos" }, ...CATEGORIES];
     if (filterStrip) {
-      filterStrip.innerHTML = allFilters.map(f =>
-        '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>"
-      ).join("");
+      filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...CATEGORIES].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
     }
-
     const mKey = ymKey(state.activeYear, state.activeMonth);
     const monthData = ensureMonthData(mKey);
     const daysInMonth = new Date(state.activeYear, state.activeMonth + 1, 0).getDate();
-    const colSpan = daysInMonth + 1;
     const table = document.getElementById("trackerTable");
     if (!table) return;
-
-    const trackerBadge = document.getElementById("trackerMonthBadge");
-    if (trackerBadge) trackerBadge.textContent = "Corazones · " + daysInMonth + " días";
-
-    const visibleCats = state.activeFilter === "all"
-      ? CATEGORIES
-      : CATEGORIES.filter(c => c.id === state.activeFilter);
-
-    let ths = "<th>Ítem</th>";
-    for (let d = 1; d <= daysInMonth; d++) ths += "<th>" + d + "</th>";
-    let html = "<thead><tr>" + ths + "</tr></thead><tbody>";
-
-    function ensureHeartsArr(key) {
-      const cur = monthData.hearts[key];
-      if (Array.isArray(cur)) return cur;
-      return [];
-    }
-
+    const visibleCats = state.activeFilter === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === state.activeFilter);
+    let html = "<thead><tr><th>Ítem</th>" + Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") + "</tr></thead><tbody>";
     visibleCats.forEach(cat => {
-      const extraItems = Array.isArray(monthData.customCategoryItems[cat.id]) ? monthData.customCategoryItems[cat.id] : [];
-      const deletedCat = Array.isArray(monthData.deletedCategoryItems[cat.id]) ? monthData.deletedCategoryItems[cat.id] : [];
-      const allItems = [...cat.items, ...extraItems].filter(it => !deletedCat.includes(it));
-      html += '<tr class="cat-header-row"><td colspan="' + colSpan + '">' + escapeHtml(cat.name) + "</td></tr>";
-      allItems.forEach(item => {
+      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
+      cat.items.forEach(item => {
         const key = cat.id + "::" + item;
-        const vals = ensureHeartsArr(key);
-        html += '<tr><td><div style="display:flex;align-items:center;justify-content:space-between;gap:4px;"><span>' + escapeHtml(item) + '</span><button type="button" class="del-row-btn" data-action="delete-cat-item" data-cat="' + escapeAttr(cat.id) + '" data-item="' + escapeAttr(item) + '" title="Eliminar ítem">×</button></div></td>';
-        for (let i = 0; i < daysInMonth; i++) {
-          const on = !!vals[i];
-          html += '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(on) + "</button></td>";
-        }
-        html += "</tr>";
+        const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
+        html += '<tr><td>' + escapeHtml(item) + '</td>' + Array.from({ length: daysInMonth }, (_, i) => '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(!!vals[i]) + "</button></td>").join("") + "</tr>";
       });
-      html += '<tr><td colspan="' + colSpan + '" style="text-align:left;padding:5px 8px;background:#FFF9FB;">' +
-        '<div class="row-inline" style="gap:6px;">' +
-          '<input type="text" data-cat-add-input="' + escapeAttr(cat.id) + '" placeholder="Nuevo nombre en español para ' + escapeAttr(cat.name) + '..." style="max-width:260px;padding:4px 8px;font-size:0.78rem;" />' +
-          '<button type="button" class="btn sm secondary" data-action="add-cat-item" data-cat="' + escapeAttr(cat.id) + '">+ Agregar</button>' +
-          (deletedCat.length ? '<button type="button" class="btn sm secondary" data-action="restore-cat-items" data-cat="' + escapeAttr(cat.id) + '">Restaurar borrados (' + deletedCat.length + ')</button>' : '') +
-        '</div>' +
-      "</td></tr>";
     });
-
-    if (state.activeFilter === "all" && state.customTrackers.length) {
-      html += '<tr class="cat-header-row"><td colspan="' + colSpan + '">Personalizados</td></tr>';
-      state.customTrackers.forEach(item => {
-        const key = "custom::" + item;
-        const vals = ensureHeartsArr(key);
-        html += "<tr><td>" + escapeHtml(item) + "</td>";
-        for (let i = 0; i < daysInMonth; i++) {
-          const on = !!vals[i];
-          html += '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(on) + "</button></td>";
-        }
-        html += "</tr>";
-      });
-    }
-
-    html += "</tbody>";
-    table.innerHTML = html;
-
-    const hairBox = document.getElementById("hairTrackerBox");
-    if (hairBox) hairBox.style.display = state.activeFilter === "cabello" ? "grid" : "none";
-    const hairLen = document.getElementById("hairLengthInput");
-    const hairGrow = document.getElementById("hairGrowthInput");
-    if (hairLen) hairLen.value = (monthData.hair && monthData.hair.length) || "";
-    if (hairGrow) hairGrow.value = (monthData.hair && monthData.hair.growth) || "";
-  }
-
-
-  function autoResizeBloomTextareas() {
-    document.querySelectorAll("textarea[data-bloom-idx]").forEach(ta => {
-      ta.style.height = "0px";
-      const h = ta.scrollHeight;
-      ta.style.height = Math.max(32, h) + "px";
-    });
+    table.innerHTML = html + "</tbody>";
   }
 
   function renderAnnual() {
-    document.querySelectorAll(".subtab-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab);
-    });
-    document.querySelectorAll(".annual-subpanel").forEach(p => {
-      p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none";
-    });
-
-    function getMeasureMonthStore(year, monthIdx, group) {
-      const mKey = ymKey(year, monthIdx);
-      const md = ensureMonthData(mKey);
-      if (!md.measures || typeof md.measures !== "object") md.measures = {};
-      if (!md.measures[group] || typeof md.measures[group] !== "object") md.measures[group] = {};
-      return md.measures[group];
-    }
-
-    function getMeasureDatesStore(year, monthIdx, group) {
-      const mKey = ymKey(year, monthIdx);
-      const md = ensureMonthData(mKey);
-      if (!md.measureDates || typeof md.measureDates !== "object") md.measureDates = {};
-      if (!md.measureDates[group] || typeof md.measureDates[group] !== "object") {
-        md.measureDates[group] = { prev: "", curr: "" };
-      }
-      return md.measureDates[group];
-    }
-
-    function syncMeasureDatesInputs(group, prevId, currId) {
-      const dates = getMeasureDatesStore(state.activeYear, state.activeMonth, group);
-      const prevEl = document.getElementById(prevId);
-      const currEl = document.getElementById(currId);
-      if (prevEl && document.activeElement !== prevEl) prevEl.value = dates.prev || "";
-      if (currEl && document.activeElement !== currEl) currEl.value = dates.curr || "";
-    }
-
-    function renderMeasureRows(containerId, group, labels) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      const store = getMeasureMonthStore(state.activeYear, state.activeMonth, group);
-      const prevMonth = prevMonthYM(state.activeYear, state.activeMonth);
-      const prevStore = getMeasureMonthStore(prevMonth.year, prevMonth.month, group);
-      const prevDates = getMeasureDatesStore(prevMonth.year, prevMonth.month, group);
-      const currDates = getMeasureDatesStore(state.activeYear, state.activeMonth, group);
-
-      // Si el mes anterior tiene toma actual y este mes aún no tiene toma antigua, heredarlo como referencia
-      if (!currDates.prev && prevDates.curr) {
-        currDates.prev = prevDates.curr;
-      }
-
-      const extraLabels = (state.customMeasures && Array.isArray(state.customMeasures[group])) ? state.customMeasures[group] : [];
-      const allLabels = [...labels, ...extraLabels];
-      el.innerHTML = allLabels.map(label => {
-        const entry = store[label] || {};
-        const prevEntry = prevStore[label] || {};
-        const ene = entry.enero !== undefined ? entry.enero : (prevEntry.dic2026 || "");
-        const dic = entry.dic2026 || "";
-        return '<div class="measure-row">' +
-          '<span class="measure-label">' + escapeHtml(label) + "</span>" +
-          '<div class="measure-cell"><input type="text" data-measure-group="' + escapeAttr(group) + '" data-measure-key="' + escapeAttr(label) + '" data-measure-col="enero" value="' + escapeAttr(ene) + '" placeholder="..." /></div>' +
-          '<div class="measure-cell"><span class="measure-paren">(</span><input type="text" data-measure-group="' + escapeAttr(group) + '" data-measure-key="' + escapeAttr(label) + '" data-measure-col="dic2026" value="' + escapeAttr(dic) + '" placeholder="" /><span class="measure-paren">cm)</span></div>' +
-          "</div>";
-      }).join("") +
-      '<div class="inline-add-bar">' +
-        '<input type="text" data-measure-add-input="' + escapeAttr(group) + '" placeholder="Agregar medida..." style="flex:1;" />' +
-        '<button type="button" class="btn sm secondary" data-action="add-measure" data-group="' + escapeAttr(group) + '">+ Agregar</button>' +
-      "</div>";
-    }
-
-    renderMeasureRows("bodyMeasuresList", "body", BODY_MEASURES);
-    renderMeasureRows("garmentMeasuresList", "garment", GARMENT_MEASURES);
-    renderMeasureRows("footwearMeasuresList", "footwear", FOOTWEAR_MEASURES);
-    syncMeasureDatesInputs("body", "measureDatePrevBody", "measureDateCurrBody");
-    syncMeasureDatesInputs("garment", "measureDatePrevGarment", "measureDateCurrGarment");
-    syncMeasureDatesInputs("footwear", "measureDatePrevFootwear", "measureDateCurrFootwear");
-
-    const bloomList = document.getElementById("bloomList");
-    if (bloomList) {
-      if (!Array.isArray(state.annual.bloom2027Done)) state.annual.bloom2027Done = [];
-      const count = Math.max(13, state.annual.bloom2027.length);
-      bloomList.innerHTML = Array.from({ length: count }, (_, idx) => {
-        const done = !!state.annual.bloom2027Done[idx];
-        return '<div class="bloom-row' + (done ? " done" : "") + '">' +
-          '<button type="button" class="bloom-check' + (done ? " done" : "") + '" data-action="toggle-bloom" data-index="' + idx + '" aria-label="Marcar meta ' + (idx + 1) + ' como lista">' + (done ? "✓" : "") + "</button>" +
-          '<span class="bloom-num">' + (idx + 1) + ".-</span>" +
-          '<textarea rows="1" data-bloom-idx="' + idx + '" placeholder="Escribe tu intención o meta...">' + escapeHtml(state.annual.bloom2027[idx] || "") + "</textarea>" +
-        "</div>";
-      }).join("") +
-      '<div style="margin-top:10px;text-align:right;">' +
-        '<button type="button" class="btn sm secondary" data-action="add-bloom">+ Agregar meta</button>' +
-      "</div>";
-    }
-    autoResizeBloomTextareas();
-    requestAnimationFrame(() => {
-      autoResizeBloomTextareas();
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(autoResizeBloomTextareas).catch(() => {});
-      }
-    });
-
+    document.querySelectorAll(".subtab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
+    document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
     renderAnnualCalendar();
-
-    const notesBadge = document.getElementById("notesMonthBadge");
-    if (notesBadge) notesBadge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
-
-    const c = document.getElementById("consumosInput");
-    const e = document.getElementById("estampillasInput");
-    const en = document.getElementById("entretenimientoInput");
-    if (c) c.value = state.annual.extras.consumos || "";
-    if (e) e.value = state.annual.extras.estampillas || "";
-    if (en) en.value = state.annual.extras.entretenimiento || "";
-
-    const stampsGallery = document.getElementById("stampsGallery");
-    if (stampsGallery) {
-      const stamps = (state.annual.extras && state.annual.extras.stamps) || [];
-      stampsGallery.innerHTML = stamps.length
-        ? stamps.map((st, idx) =>
-            '<div class="stamp-card">' +
-              '<img class="stamp-img" src="' + escapeAttr(st.dataUrl || "") + '" alt="Estampilla ' + (idx + 1) + '" />' +
-              '<input type="text" class="stamp-caption" data-stamp-idx="' + idx + '" value="' + escapeAttr(st.caption || "") + '" placeholder="Título o fecha..." />' +
-              '<button type="button" class="btn sm danger" style="width:100%;" data-action="delete-stamp" data-index="' + idx + '">Eliminar</button>' +
-            "</div>"
-          ).join("")
-        : '<p style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);margin:2px 0;">Aún no has subido fotos de estampillas.</p>';
-    }
-
   }
 
   function renderAnnualCalendar() {
     const grid = document.getElementById("annualCalendarGrid");
     if (!grid) return;
-    const yearBadge = document.getElementById("calYearBadge");
-    if (yearBadge) yearBadge.textContent = String(state.activeYear);
-
     const dows = ["L", "M", "M", "J", "V", "S", "D"];
     let html = "";
-    const TAG_META = getAllCalTags().map;
-    function normalizeCalNotesList(val) {
-      if (Array.isArray(val)) {
-        return val
-          .map(item => {
-            if (item && typeof item === "object") {
-              const tag = TAG_META[item.tag] ? item.tag : "cumpleanos";
-              const color = item.color || (TAG_META[tag] && TAG_META[tag].color) || "#C2185B";
-              return { text: String(item.text || "").trim(), tag, color };
-            }
-            return { text: String(item || "").trim(), tag: "cumpleanos", color: "#C2185B" };
-          })
-          .filter(it => it.text !== "");
-      }
-      if (val && typeof val === "object") {
-        const txt = String(val.text || "").trim();
-        const tag = TAG_META[val.tag] ? val.tag : "cumpleanos";
-        return txt ? [{ text: txt, tag, color: val.color || (TAG_META[tag] && TAG_META[tag].color) || "#C2185B" }] : [];
-      }
-      const txt = String(val || "").trim();
-      return txt ? [{ text: txt, tag: "cumpleanos", color: "#C2185B" }] : [];
-    }
-
     MONTHS.forEach((m, mIdx) => {
       const mKey = ymKey(state.activeYear, mIdx);
       const monthData = ensureMonthData(mKey);
-      if (!monthData.calendarNotes) monthData.calendarNotes = {};
       const notesMap = monthData.calendarNotes || {};
       const firstDay = new Date(state.activeYear, mIdx, 1).getDay();
       const offset = (firstDay + 6) % 7;
       const daysInMonth = new Date(state.activeYear, mIdx + 1, 0).getDate();
-
-      html += '<div class="annual-month-card"><h3 class="annual-month-title">' + escapeHtml(m.name) + '</h3><div class="cal-grid">';
-      html += dows.map(d => '<div class="cal-dow">' + d + "</div>").join("");
+      html += '<div class="annual-month-card"><h3 class="annual-month-title">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow">' + d + "</div>").join("");
       for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
-        const list = normalizeCalNotesList(notesMap[d]);
-        const hasNote = list.length > 0;
-        const primaryTag = hasNote ? list[0].tag : "";
-        const cls = hasNote ? (" tag-" + primaryTag + " has-note") : "";
-        const dotsHtml = list.map(it =>
-          '<span class="cal-tag-dot" style="background:' + escapeAttr(it.color || (TAG_META[it.tag] ? TAG_META[it.tag].color : "#C2185B")) + ';">' + escapeHtml(it.text) + "</span>"
-        ).join("");
-        html += '<button type="button" class="cal-day' + cls + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '">' +
-          "<span>" + d + "</span>" +
-          dotsHtml +
-          "</button>";
+        const raw = notesMap[d];
+        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr(it.color || "#C2185B") + ';">' + escapeHtml(it.text || "") + "</span>").join("") + "</button>";
       }
       html += "</div></div>";
     });
     grid.innerHTML = html;
-
-    const summaryEl = document.getElementById("annualNotesSummary");
-    const countBadge = document.getElementById("annualNotesCountBadge");
-    if (summaryEl) {
-      const items = [];
-      MONTHS.forEach((m, mIdx) => {
-        const mKey = ymKey(state.activeYear, mIdx);
-        const md = ensureMonthData(mKey);
-        const map = md.calendarNotes || {};
-        Object.keys(map).sort((a, b) => Number(a) - Number(b)).forEach(dayStr => {
-          const list = normalizeCalNotesList(map[dayStr]);
-          list.forEach((norm, idx) => {
-            items.push({ mIdx, mName: m.name, day: Number(dayStr), idx, text: norm.text, tag: norm.tag });
-          });
-        });
-      });
-      if (countBadge) countBadge.textContent = items.length + (items.length === 1 ? " nota" : " notas");
-      summaryEl.innerHTML = items.length
-        ? items.map(it => {
-            const meta = TAG_META[it.tag] || TAG_META.cumpleanos;
-            return '<div class="bday-item" style="background:#FFFFFF;">' +
-              '<span style="flex:1;overflow-wrap:anywhere;"><span class="note-color-chip" style="background:' + meta.color + ';"></span><strong>' + it.day + ' de ' + escapeHtml(it.mName) + ':</strong> ' + escapeHtml(it.text) + ' <span class="badge" style="margin-left:4px;">' + escapeHtml(meta.label) + '</span></span>' +
-              '<button type="button" class="btn sm secondary" data-action="edit-annual-day" data-month="' + it.mIdx + '" data-day="' + it.day + '">Editar</button>' +
-            '</div>';
-          }).join("")
-        : '<p style="font-size:0.84rem;color:var(--muted);margin:0;">Toca cualquier día del calendario para agregar cumpleaños, feriados o recordatorios con color.</p>';
-    }
-  }
-
-  function renderMonthCalendar() {
-    const grid = document.getElementById("monthCalendarGrid");
-    if (!grid) return;
-    const badge = document.getElementById("calMonthBadge");
-    if (badge) badge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
-
-    const mKey = ymKey(state.activeYear, state.activeMonth);
-    const monthData = ensureMonthData(mKey);
-    if (!monthData.calendarNotes) monthData.calendarNotes = {};
-    const firstDay = new Date(state.activeYear, state.activeMonth, 1).getDay();
-    const offset = (firstDay + 6) % 7;
-    const daysInMonth = new Date(state.activeYear, state.activeMonth + 1, 0).getDate();
-
-    const dows = ["L", "M", "M", "J", "V", "S", "D"];
-    let html = dows.map(d => '<div class="cal-dow">' + d + "</div>").join("");
-    for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
-    const notesMap = monthData.calendarNotes || {};
-    for (let d = 1; d <= daysInMonth; d++) {
-      const note = String(notesMap[d] || "");
-      const hasNote = note.trim() !== "";
-      html += '<button type="button" class="cal-day' + (hasNote ? " tag-cumpleanos" : "") + '" data-action="edit-cal-day" data-day="' + d + '">' +
-        "<span>" + d + "</span>" +
-        (hasNote ? '<span class="cal-tag-dot">' + escapeHtml(note) + "</span>" : "") +
-        "</button>";
-    }
-    grid.innerHTML = html;
-  }
-
-  function renderBirthdaysInto(selectId, listId, badgeId) {
-    const select = document.getElementById(selectId);
-    if (select && !select.options.length) {
-      select.innerHTML = MONTHS.map((m, idx) => '<option value="' + idx + '">' + m.name + "</option>").join("");
-    }
-    const list = document.getElementById(listId);
-    const badge = document.getElementById(badgeId);
-    const sorted = [...state.annual.birthdays].sort((a, b) => (a.month - b.month) || (a.day - b.day));
-    if (badge) badge.textContent = sorted.length + " registros";
-    if (list) {
-      list.innerHTML = sorted.map((b) => {
-        const realIdx = state.annual.birthdays.indexOf(b);
-        const mName = (MONTHS[b.month] && MONTHS[b.month].name) || "";
-        return '<div class="bday-item"><span><strong>' + escapeHtml(b.name) + "</strong> · " + b.day + " de " + mName + '</span><button type="button" class="btn sm danger" data-action="delete-birthday" data-index="' + realIdx + '">×</button></div>';
-      }).join("");
-    }
   }
 
   function renderCapricornioInto(containerId, badgeId) {
@@ -2321,875 +1667,126 @@
     if (badge) badge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
     const rows = document.getElementById(containerId);
     if (!rows) return;
-    const extraCap = Array.isArray(state.customCapricornio) ? state.customCapricornio : [];
-    const allCap = [...CAPRICORN_FIELDS, ...extraCap];
-    rows.innerHTML = allCap.map(field =>
-      '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(monthData.capricornio[field] || "") + '" placeholder="············" /></div>'
-    ).join("") +
-    '<div class="inline-add-bar" style="margin-top:6px;">' +
-      '<input type="text" id="newCapFieldInput" placeholder="Agregar campo a Capricornio..." style="flex:1;" />' +
-      '<button type="button" class="btn sm secondary" data-action="add-cap-field">+ Agregar</button>' +
-    "</div>";
+    rows.innerHTML = CAPRICORN_FIELDS.map(field => '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(monthData.capricornio[field] || "") + '" placeholder="············" /></div>').join("");
   }
 
   function renderHistory() {
     const prefix = ymKey(state.activeYear, state.activeMonth);
     const monthData = ensureMonthData(prefix);
-    const heartsCount = Object.values(monthData.hearts || {}).reduce((acc, arr) =>
-      acc + (Array.isArray(arr) ? arr.filter(Boolean).length : 0), 0);
-
-    const stepEntries = Object.entries(state.days)
-      .filter(([k, v]) => k.startsWith(prefix) && Number(v && v.steps) > 0)
-      .sort(([a], [b]) => a.localeCompare(b));
-
+    const heartsCount = Object.values(monthData.hearts || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.filter(Boolean).length : 0), 0);
+    const stepEntries = Object.entries(state.days).filter(([k, v]) => k.startsWith(prefix) && Number(v && v.steps) > 0).sort(([a], [b]) => a.localeCompare(b));
     const totalSteps = stepEntries.reduce((acc, [, v]) => acc + Number(v.steps), 0);
     const summary = document.getElementById("historySummaryText");
-    if (summary) {
-      summary.textContent = "Corazones marcados este mes: " + heartsCount + " · Pasos acumulados: " + totalSteps.toLocaleString("es-CL") + ".";
-    }
-
+    if (summary) summary.textContent = "Corazones marcados este mes: " + heartsCount + " · Pasos acumulados: " + totalSteps.toLocaleString("es-CL") + ".";
     const list = document.getElementById("stepsHistoryList");
-    if (list) {
-      list.innerHTML = stepEntries.length
-        ? stepEntries.map(([date, v]) => '<div class="bday-item"><span>' + date + "</span><strong>" + Number(v.steps).toLocaleString("es-CL") + " pasos</strong></div>").join("")
-        : '<p style="font-size:0.82rem;color:var(--muted);margin:0;">Sin pasos manuales registrados este mes.</p>';
-    }
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
-  }
-
-  function escapeAttr(str) {
-    return escapeHtml(str);
-  }
-
-  function addBirthdayFromInputs(nameId, dayId, monthId) {
-    const nameEl = document.getElementById(nameId);
-    const dayEl = document.getElementById(dayId);
-    const monthEl = document.getElementById(monthId);
-    const name = (nameEl && nameEl.value || "").trim();
-    const day = Math.min(31, Math.max(1, parseInt((dayEl && dayEl.value) || "0", 10) || 0));
-    const month = monthEl ? Number(monthEl.value) : state.activeMonth;
-    if (!name || !day) return;
-    state.annual.birthdays.push({ name, day, month });
-    nameEl.value = "";
-    dayEl.value = "";
-    saveState();
-    renderBirthdaysInto("bdayMonthSelect", "birthdaysList", "bdayCountBadge");
-    renderBirthdaysInto("bdayMonthHoySelect", "birthdaysHoyList", "bdayCountHoyBadge");
+    if (list) list.innerHTML = stepEntries.map(([date, v]) => '<div class="bday-item"><span>' + date + "</span><strong>" + Number(v.steps).toLocaleString("es-CL") + " pasos</strong></div>").join("");
   }
 
   document.addEventListener("click", (e) => {
     const tabBtn = e.target.closest(".nav-btn");
-    if (tabBtn) {
-      state.activeTab = tabBtn.dataset.tab;
-      saveState();
-      renderTabs();
-      return;
-    }
-
+    if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); return; }
     const subBtn = e.target.closest(".subtab-btn");
-    if (subBtn) {
-      state.activeSubtab = subBtn.dataset.subtab;
-      saveState();
-      renderAnnual();
-      return;
-    }
-
+    if (subBtn) { state.activeSubtab = subBtn.dataset.subtab; saveState(); renderAnnual(); return; }
     const el = e.target.closest("[data-action]");
     if (!el) return;
     const action = el.dataset.action;
-
-    if (action === "year-prev") {
-      state.activeYear -= 1;
-      saveState();
-      renderAll();
-    } else if (action === "year-next") {
-      state.activeYear += 1;
-      saveState();
-      renderAll();
-    } else if (action === "select-month") {
+    if (action === "select-month") {
       state.activeMonth = Number(el.dataset.month);
       state.activeDate = ymKey(state.activeYear, state.activeMonth) + "-01";
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     } else if (action === "set-mood") {
       const day = ensureDayData(state.activeDate);
       day.mood = day.mood === el.dataset.mood ? "" : el.dataset.mood;
-      saveState();
-      renderHoy();
-    } else if (action === "add-mood") {
-      const input = document.getElementById("newMoodInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!Array.isArray(state.customMoods)) state.customMoods = [];
-      if (!DEFAULT_MOODS.includes(val) && !state.customMoods.includes(val)) {
-        state.customMoods.push(val);
-      }
-      ensureDayData(state.activeDate).mood = val;
-      input.value = "";
-      saveState();
-      renderHoy();
-    } else if (action === "add-compra") {
-      const input = document.getElementById("newCompraInput");
-      const val = (input && input.value || "").trim();
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      cc.compras.push({ producto: val, comprado: "" });
-      if (input) input.value = "";
-      saveState();
-      renderConsumosControl();
-    } else if (action === "add-cat-item") {
-      const catId = el.dataset.cat;
-      const input = document.querySelector('input[data-cat-add-input="' + CSS.escape(catId) + '"]');
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      const md = ensureMonthData(ymKey(state.activeYear, state.activeMonth));
-      if (!Array.isArray(md.customCategoryItems[catId])) md.customCategoryItems[catId] = [];
-      if (!md.customCategoryItems[catId].includes(val)) md.customCategoryItems[catId].push(val);
-      if (Array.isArray(md.deletedCategoryItems[catId])) {
-        md.deletedCategoryItems[catId] = md.deletedCategoryItems[catId].filter(x => x !== val);
-      }
-      input.value = "";
-      saveState();
-      renderTrackers();
-    } else if (action === "restore-cat-items") {
-      const catId = el.dataset.cat;
-      const md = ensureMonthData(ymKey(state.activeYear, state.activeMonth));
-      if (Array.isArray(md.deletedCategoryItems[catId])) {
-        md.deletedCategoryItems[catId] = [];
-      }
-      saveState();
-      renderTrackers();
-    } else if (action === "add-cc-item") {
-      const secId = el.dataset.sec;
-      const input = document.querySelector('input[data-cc-add-input="' + CSS.escape(secId) + '"]');
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!state.customConsumosItems) state.customConsumosItems = {};
-      if (!Array.isArray(state.customConsumosItems[secId])) state.customConsumosItems[secId] = [];
-      if (!state.customConsumosItems[secId].includes(val)) state.customConsumosItems[secId].push(val);
-      input.value = "";
-      saveState();
-      renderConsumosControl();
-    } else if (action === "delete-cc-item") {
-      const secId = el.dataset.sec;
-      const key = el.dataset.key;
-      const item = el.dataset.item;
-      if (!state.deletedConsumosItems) state.deletedConsumosItems = {};
-      if (!Array.isArray(state.deletedConsumosItems[secId])) state.deletedConsumosItems[secId] = [];
-      if (!state.deletedConsumosItems[secId].includes(key)) state.deletedConsumosItems[secId].push(key);
-      if (state.customConsumosItems && Array.isArray(state.customConsumosItems[secId])) {
-        state.customConsumosItems[secId] = state.customConsumosItems[secId].filter(x => x !== item);
-      }
-      saveState();
-      renderConsumosControl();
-    } else if (action === "delete-cat-item") {
-      const catId = el.dataset.cat;
-      const item = el.dataset.item;
-      const md = ensureMonthData(ymKey(state.activeYear, state.activeMonth));
-      if (!Array.isArray(md.deletedCategoryItems[catId])) md.deletedCategoryItems[catId] = [];
-      if (!md.deletedCategoryItems[catId].includes(item)) md.deletedCategoryItems[catId].push(item);
-      if (Array.isArray(md.customCategoryItems[catId])) {
-        md.customCategoryItems[catId] = md.customCategoryItems[catId].filter(x => x !== item);
-      }
-      saveState();
-      renderTrackers();
-    } else if (action === "add-measure") {
-      const grp = el.dataset.group;
-      const input = document.querySelector('input[data-measure-add-input="' + CSS.escape(grp) + '"]');
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!state.customMeasures) state.customMeasures = { body: [], garment: [], footwear: [] };
-      if (!Array.isArray(state.customMeasures[grp])) state.customMeasures[grp] = [];
-      if (!state.customMeasures[grp].includes(val)) state.customMeasures[grp].push(val);
-      input.value = "";
-      saveState();
-      renderAnnual();
-    } else if (action === "toggle-bloom") {
-      const idx = Number(el.dataset.index);
-      if (!Array.isArray(state.annual.bloom2027Done)) state.annual.bloom2027Done = [];
-      state.annual.bloom2027Done[idx] = !state.annual.bloom2027Done[idx];
-      saveState();
-      renderAnnual();
-    } else if (action === "add-bloom") {
-      state.annual.bloom2027.push("");
-      if (!Array.isArray(state.annual.bloom2027Done)) state.annual.bloom2027Done = [];
-      state.annual.bloom2027Done.push(false);
-      saveState();
-      renderAnnual();
-    } else if (action === "add-cap-field") {
-      const input = document.getElementById("newCapFieldInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!Array.isArray(state.customCapricornio)) state.customCapricornio = [];
-      if (!state.customCapricornio.includes(val)) state.customCapricornio.push(val);
-      input.value = "";
-      saveState();
-      renderHoy();
-    } else if (action === "edit-annual-day") {
-      const mIdx = Number(el.dataset.month);
-      const dayNum = String(el.dataset.day);
-      openCalNoteModal(mIdx, dayNum);
+      saveState(); renderHoy();
     } else if (action === "save-steps") {
       const input = document.getElementById("stepsInput");
-      const day = ensureDayData(state.activeDate);
-      day.steps = Math.max(0, parseInt((input && input.value) || "0", 10) || 0);
-      saveState();
-      renderHoy();
-      renderHistory();
+      ensureDayData(state.activeDate).steps = Math.max(0, parseInt((input && input.value) || "0", 10) || 0);
+      saveState(); renderHoy(); renderHistory();
     } else if (action === "set-filter") {
-      state.activeFilter = el.dataset.filter;
-      renderTrackers();
+      state.activeFilter = el.dataset.filter; renderTrackers();
     } else if (action === "toggle-heart") {
-      const mKey = ymKey(state.activeYear, state.activeMonth);
-      const monthData = ensureMonthData(mKey);
+      const monthData = ensureMonthData(ymKey(state.activeYear, state.activeMonth));
       const key = el.dataset.key;
       const slot = Number(el.dataset.slot);
       const daysInMonth = new Date(state.activeYear, state.activeMonth + 1, 0).getDate();
       const arr = Array.from({ length: daysInMonth }, (_, i) => !!(monthData.hearts[key] && monthData.hearts[key][i]));
       arr[slot] = !arr[slot];
       monthData.hearts[key] = arr;
-      saveState();
-      renderTrackers();
-      renderHistory();
-    } else if (action === "add-custom-tracker") {
-      const input = document.getElementById("customTrackerInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!state.customTrackers.includes(val)) state.customTrackers.push(val);
-      input.value = "";
-      saveState();
-      renderTrackers();
+      saveState(); renderTrackers(); renderHistory();
     } else if (action === "add-task") {
       const input = document.getElementById("newTaskInput");
       const val = (input && input.value || "").trim();
       if (!val) return;
-      const day = ensureDayData(state.activeDate);
-      day.tasks.push({ text: val, done: false });
+      ensureDayData(state.activeDate).tasks.push({ text: val, done: false });
       input.value = "";
-      saveState();
-      renderHoy();
+      saveState(); renderHoy();
     } else if (action === "toggle-task") {
       const day = ensureDayData(state.activeDate);
-      const idx = Number(el.dataset.index);
-      if (day.tasks[idx]) day.tasks[idx].done = !day.tasks[idx].done;
-      saveState();
-      renderHoy();
+      const t = day.tasks[Number(el.dataset.index)];
+      if (t) { t.done = !t.done; saveState(); renderHoy(); }
     } else if (action === "delete-task") {
-      const day = ensureDayData(state.activeDate);
-      day.tasks.splice(Number(el.dataset.index), 1);
-      saveState();
-      renderHoy();
-    } else if (action === "edit-cal-day") {
-      const mKey = ymKey(state.activeYear, state.activeMonth);
-      const monthData = ensureMonthData(mKey);
-      if (!monthData.calendarNotes) monthData.calendarNotes = {};
-      const dayNum = el.dataset.day;
-      const current = String(monthData.calendarNotes[dayNum] || "");
-      const mName = (MONTHS[state.activeMonth] && MONTHS[state.activeMonth].name) || "";
-      const next = window.prompt(dayNum + " de " + mName + ":", current);
-      if (next === null) return;
-      const trimmed = next.trim();
-      if (trimmed) {
-        monthData.calendarNotes[dayNum] = trimmed;
-      } else {
-        delete monthData.calendarNotes[dayNum];
-      }
-      saveState();
-      renderMonthCalendar();
+      ensureDayData(state.activeDate).tasks.splice(Number(el.dataset.index), 1);
+      saveState(); renderHoy();
     } else if (action === "export-json") {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "mi_diario_bienestar_respaldo.json";
-      a.click();
+      a.href = url; a.download = "mi_diario_bienestar_respaldo.json"; a.click();
       URL.revokeObjectURL(url);
     } else if (action === "clear-month") {
       const mKey = ymKey(state.activeYear, state.activeMonth);
       delete state.months[mKey];
-      Object.keys(state.days).forEach(k => {
-        if (k.startsWith(mKey)) delete state.days[k];
-      });
-      saveState();
-      renderAll();
-    } else if (action === "toggle-reponer") {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      const idx = Number(el.dataset.index);
-      if (cc.reponer[idx]) {
-        cc.reponer[idx].checked = !cc.reponer[idx].checked;
-        saveState();
-        renderConsumosControl();
-      }
-    } else if (action === "delete-stamp") {
-      if (state.annual.extras && Array.isArray(state.annual.extras.stamps)) {
-        state.annual.extras.stamps.splice(Number(el.dataset.index), 1);
-        saveState();
-        renderAnnual();
-      }
+      Object.keys(state.days).forEach(k => { if (k.startsWith(mKey)) delete state.days[k]; });
+      saveState(); renderAll();
     } else if (action === "restore-view") {
-      hideError();
-      state.activeTab = "hoy";
-      state.activeFilter = "all";
-      renderAll();
+      hideError(); state.activeTab = "hoy"; state.activeFilter = "all"; renderAll();
     }
   });
 
-  document.addEventListener("input", (e) => {
-    const t = e.target;
-    if (t.id === "dayNotesInput") {
-      ensureDayData(state.activeDate).notes = t.value;
-      saveState();
-    } else if (t.id === "hairLengthInput") {
-      ensureMonthData(ymKey(state.activeYear, state.activeMonth)).hair.length = t.value;
-      saveState();
-    } else if (t.id === "hairGrowthInput") {
-      ensureMonthData(ymKey(state.activeYear, state.activeMonth)).hair.growth = t.value;
-      saveState();
-    } else if (t.id === "measuresRevisionInput") {
-      state.annual.revision = t.value;
-      saveState();
-    } else if (t.id === "measureDatePrevBody" || t.id === "measureDateCurrBody" ||
-               t.id === "measureDatePrevGarment" || t.id === "measureDateCurrGarment" ||
-               t.id === "measureDatePrevFootwear" || t.id === "measureDateCurrFootwear") {
-      const grp = t.id.endsWith("Body") ? "body" : (t.id.endsWith("Garment") ? "garment" : "footwear");
-      const isCurr = t.id.includes("Curr");
-      const dates = getMeasureDatesStore(state.activeYear, state.activeMonth, grp);
-      if (isCurr) {
-        dates.curr = t.value;
-        const nextM = state.activeMonth === 11 ? 0 : state.activeMonth + 1;
-        const nextY = state.activeMonth === 11 ? state.activeYear + 1 : state.activeYear;
-        const nextDates = getMeasureDatesStore(nextY, nextM, grp);
-        nextDates.prev = t.value;
-      } else {
-        dates.prev = t.value;
-      }
-      saveState();
-    } else if (t.dataset.measureGroup) {
-      const grp = t.dataset.measureGroup;
-      const key = t.dataset.measureKey;
-      const col = t.dataset.measureCol || "dic2026";
-      const store = getMeasureMonthStore(state.activeYear, state.activeMonth, grp);
-      const cur = store[key];
-      const obj = (cur && typeof cur === "object") ? cur : { enero: "", dic2026: typeof cur === "string" ? cur : "" };
-      obj[col] = t.value;
-      store[key] = obj;
-      if (col === "dic2026") {
-        const nextM = state.activeMonth === 11 ? 0 : state.activeMonth + 1;
-        const nextY = state.activeMonth === 11 ? state.activeYear + 1 : state.activeYear;
-        const nextStore = getMeasureMonthStore(nextY, nextM, grp);
-        const nextCur = nextStore[key] || { enero: "", dic2026: "" };
-        nextCur.enero = t.value;
-        nextStore[key] = nextCur;
-      }
-      saveState();
-    } else if (t.dataset.bloomIdx !== undefined) {
-      state.annual.bloom2027[Number(t.dataset.bloomIdx)] = t.value;
-      if (t.tagName === "TEXTAREA") {
-        t.style.height = "auto";
-        t.style.height = Math.max(30, t.scrollHeight) + "px";
-      }
-      saveState();
-    } else if (t.dataset.capField) {
-      const field = t.dataset.capField;
-      const val = t.value;
-      ensureMonthData(ymKey(state.activeYear, state.activeMonth)).capricornio[field] = val;
-      document.querySelectorAll('input[data-cap-field="' + CSS.escape(field) + '"]').forEach(inp => {
-        if (inp !== t) inp.value = val;
-      });
-      saveState();
-    } else if (t.dataset.ccKey && t.dataset.ccField) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      if (!cc.rows[t.dataset.ccKey]) cc.rows[t.dataset.ccKey] = { frecuencia: "", inicio: "", termino: "", duracion: "" };
-      cc.rows[t.dataset.ccKey][t.dataset.ccField] = t.value;
-      saveState();
-    } else if (t.dataset.ccDateKey && t.dataset.ccDateField) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      const key = t.dataset.ccDateKey;
-      const field = t.dataset.ccDateField;
-      const part = Number(t.dataset.ccDatePart || 0);
-      if (!cc.rows[key]) cc.rows[key] = { frecuencia: "", inicio: "", termino: "", duracion: "" };
-      const parts = String(cc.rows[key][field] || "").split("/");
-      const d = part === 0 ? t.value.replace(/[^0-9]/g, "").slice(0, 2) : (parts[0] || "").trim();
-      const m = part === 1 ? t.value.replace(/[^0-9]/g, "").slice(0, 2) : (parts[1] || "").trim();
-      t.value = part === 0 ? d : m;
-      cc.rows[key][field] = (d || m) ? (d + "/" + m) : "";
-      const autoCalc = calcDurationDays(state.activeYear, cc.rows[key].inicio, cc.rows[key].termino);
-      const carryAuto = getCarryoverForConsumos(state.activeYear, state.activeMonth, key);
-      if (autoCalc !== null) {
-        const total = autoCalc + (carryAuto ? carryAuto.accumulatedDays : 0);
-        cc.rows[key].duracion = String(total);
-      }
-      saveState();
-      const rowEl = t.closest("tr");
-      if (rowEl) {
-        const durInput = rowEl.querySelector('input[data-cc-field="duracion"]');
-        if (durInput && cc.rows[key] && cc.rows[key].duracion !== undefined) {
-          durInput.value = cc.rows[key].duracion;
-        }
-      }
-    } else if (t.dataset.compraDateIdx !== undefined) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      const idx = Number(t.dataset.compraDateIdx);
-      const part = Number(t.dataset.compraDatePart || 0);
-      if (cc.compras[idx]) {
-        const parts = String(cc.compras[idx].comprado || "").split("/");
-        const d = part === 0 ? t.value.replace(/[^0-9]/g, "").slice(0, 2) : (parts[0] || "").trim();
-        const m = part === 1 ? t.value.replace(/[^0-9]/g, "").slice(0, 2) : (parts[1] || "").trim();
-        t.value = part === 0 ? d : m;
-        cc.compras[idx].comprado = (d || m) ? (d + "/" + m) : "";
-        saveState();
-      }
-    } else if (t.dataset.reponerIdx !== undefined) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      const idx = Number(t.dataset.reponerIdx);
-      if (cc.reponer[idx]) { cc.reponer[idx].text = t.value; saveState(); }
-    } else if (t.dataset.compraIdx !== undefined && t.dataset.compraField) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
-      const idx = Number(t.dataset.compraIdx);
-      if (cc.compras[idx]) { cc.compras[idx][t.dataset.compraField] = t.value; saveState(); }
-    } else if (t.dataset.stampIdx !== undefined) {
-      const idx = Number(t.dataset.stampIdx);
-      if (state.annual.extras && Array.isArray(state.annual.extras.stamps) && state.annual.extras.stamps[idx]) {
-        state.annual.extras.stamps[idx].caption = t.value;
-        saveState();
-      }
-    } else if (t.id === "consumosInput") {
-      state.annual.extras.consumos = t.value;
-      saveState();
-    } else if (t.id === "estampillasInput") {
-      state.annual.extras.estampillas = t.value;
-      saveState();
-    } else if (t.id === "entretenimientoInput") {
-      state.annual.extras.entretenimiento = t.value;
-      saveState();
+  // --- SINCRONIZACIÓN FIREBASE RTDB (CORREGIDA) ---
+  function normalizeDbUrl(url) {
+    const cleaned = String(url || "").trim().replace(/\/+$/, "");
+    if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) {
+      return DEFAULT_FIREBASE_URL;
     }
-  });
-
-  document.addEventListener("change", (e) => {
-    const t = e.target;
-    if (t.id === "activeDateInput" && t.value) {
-      state.activeDate = t.value;
-      const parts = t.value.split("-");
-      if (parts.length === 3) {
-        state.activeYear = Number(parts[0]);
-        state.activeMonth = Math.max(0, Math.min(11, Number(parts[1]) - 1));
-      }
-      saveState();
-      renderAll();
-    } else if (t.id === "stampPhotoInput" && t.files && t.files.length) {
-      const files = Array.from(t.files);
-      if (!state.annual.extras) state.annual.extras = { consumos: "", estampillas: "", entretenimiento: "", stamps: [] };
-      if (!Array.isArray(state.annual.extras.stamps)) state.annual.extras.stamps = [];
-      let pending = files.length;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.annual.extras.stamps.push({ dataUrl: String(reader.result || ""), caption: file.name.replace(/\.[^.]+$/, "") });
-          pending -= 1;
-          if (pending === 0) {
-            saveState();
-            renderAnnual();
-            t.value = "";
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    } else if (t.id === "importJsonInput" && t.files && t.files[0]) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(String(reader.result || "{}"));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
-          state = loadState();
-          hideError();
-          renderAll();
-        } catch (err) {
-          showError("El archivo JSON no es válido.");
-        }
-      };
-      reader.readAsText(t.files[0]);
-    }
-  });
-
-
-  let pendingCalEdit = null;
-  const BUILTIN_TAGS = [
-    { id: "cumpleanos", label: "Cumpleaños", color: "#EC407A" },
-    { id: "feriados", label: "Feriados", color: "#42A5F5" },
-    { id: "importante", label: "Importante", color: "#AB47BC" },
-    { id: "salud", label: "Salud / Citas", color: "#66BB6A" },
-    { id: "otros", label: "Otros", color: "#FFA726" }
-  ];
-  function getAllCalTags() {
-    const overrides = (state.tagOverrides && typeof state.tagOverrides === "object") ? state.tagOverrides : {};
-    const custom = Array.isArray(state.customColors) ? state.customColors : [];
-    const map = {};
-    const list = [];
-    BUILTIN_TAGS.forEach(t => {
-      const ov = overrides[t.id] || {};
-      const item = {
-        id: t.id,
-        label: String(ov.label || t.label),
-        color: String(ov.color || t.color),
-        isCustom: false
-      };
-      map[item.id] = item;
-      list.push(item);
-    });
-    custom.forEach(c => {
-      if (!c || !c.id) return;
-      const item = { id: String(c.id), label: String(c.label || "Etiqueta"), color: String(c.color || "#C2185B"), isCustom: true };
-      map[item.id] = item;
-      list.push(item);
-    });
-    return { list, map };
+    return cleaned;
   }
 
-  function getRawDayEntries(raw) {
-    const { map } = getAllCalTags();
-    if (Array.isArray(raw)) {
-      const mapped = raw.map(item => {
-        if (item && typeof item === "object") {
-          const tag = String(item.tag || "cumpleanos");
-          return { text: String(item.text || ""), tag, color: item.color || (map[tag] && map[tag].color) || "#EC407A" };
-        }
-        return { text: String(item || ""), tag: "cumpleanos", color: (map.cumpleanos && map.cumpleanos.color) || "#EC407A" };
-      });
-      return mapped.length ? mapped : [{ text: "", tag: "cumpleanos", color: "#EC407A" }];
-    }
-    if (raw && typeof raw === "object") {
-      const tag = String(raw.tag || "cumpleanos");
-      return [{ text: String(raw.text || ""), tag, color: raw.color || (map[tag] && map[tag].color) || "#EC407A" }];
-    }
-    const txt = String(raw || "");
-    return [{ text: txt, tag: "cumpleanos", color: "#EC407A" }];
+  function sanitizeRoom(room) {
+    const cleaned = String(room || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
+    return cleaned || DEFAULT_ROOM_KEY;
   }
-  function renderCalTagPicker() {
-    const picker = document.getElementById("calTagPicker");
-    const listEl = document.getElementById("calCustomColorsList");
-    if (!picker || !pendingCalEdit) return;
-    const { list } = getAllCalTags();
-    picker.innerHTML = list.map(t => {
-      const active = pendingCalEdit.activeTag === t.id ? " active" : "";
-      return '<button type="button" class="tag-choice' + active + '" data-tag="' + escapeAttr(t.id) + '">' +
-        '<span class="note-color-chip" style="background:' + escapeAttr(t.color) + ';"></span>' +
-        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(t.label) + "</span>" +
-      "</button>";
-    }).join("");
-    if (listEl) {
-      listEl.innerHTML = list.map(t => {
-        const delBtn = t.isCustom
-          ? '<button type="button" class="btn sm danger" data-del-custom-color="' + escapeAttr(t.id) + '" title="Eliminar">×</button>'
-          : "";
-        return '<div style="display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:#FFFFFF;">' +
-          '<input type="color" data-edit-tag-color="' + escapeAttr(t.id) + '" value="' + escapeAttr(t.color) + '" style="width:28px;height:24px;padding:0;border:none;background:transparent;cursor:pointer;" />' +
-          '<input type="text" data-edit-tag-label="' + escapeAttr(t.id) + '" value="' + escapeAttr(t.label) + '" style="flex:1;padding:3px 6px;font-size:0.78rem;" />' +
-          delBtn +
-        "</div>";
-      }).join("");
-    }
-  }
-  function renderCalModalEntries() {
-    const container = document.getElementById("calModalEntries");
-    if (!container || !pendingCalEdit) return;
-    const { list, map } = getAllCalTags();
-    container.innerHTML = pendingCalEdit.entries.map((ent, idx) => {
-      const tagMeta = map[ent.tag] || list[0] || { color: "#EC407A" };
-      const rowColor = ent.color || tagMeta.color || "#EC407A";
-      const opts = list.map(t =>
-        '<option value="' + escapeAttr(t.id) + '"' + (ent.tag === t.id ? " selected" : "") + '>' + escapeHtml(t.label) + "</option>"
-      ).join("");
-      return '<div style="display:flex;gap:6px;align-items:center;border:1px solid var(--accent-border);border-radius:12px;padding:6px;background:#FFF9FB;">' +
-        '<input type="color" data-cal-entry-color="' + idx + '" value="' + escapeAttr(rowColor) + '" title="Color de este campo" style="width:34px;height:34px;padding:0;border:1px solid var(--accent-border);border-radius:8px;background:transparent;cursor:pointer;flex-shrink:0;" />' +
-        '<select data-cal-entry-tag="' + idx + '" style="width:118px;padding:6px;font-size:0.78rem;">' + opts + "</select>" +
-        '<input type="text" data-cal-entry-text="' + idx + '" value="' + escapeAttr(ent.text) + '" placeholder="Campo / evento..." style="flex:1;padding:6px 8px;font-size:0.82rem;" />' +
-        '<button type="button" class="btn sm danger" data-cal-entry-del="' + idx + '" title="Quitar campo">×</button>' +
-      "</div>";
-    }).join("");
-  }
-  function openCalNoteModal(mIdx, dayNum) {
-    const mKey = ymKey(state.activeYear, mIdx);
-    const monthData = ensureMonthData(mKey);
-    if (!monthData.calendarNotes) monthData.calendarNotes = {};
-    const entries = getRawDayEntries(monthData.calendarNotes[dayNum]);
-    const activeTag = entries[0] ? entries[0].tag : "cumpleanos";
-    pendingCalEdit = { mIdx, dayNum, activeTag, entries };
-    const mName = (MONTHS[mIdx] && MONTHS[mIdx].name) || "";
-    const titleEl = document.getElementById("calModalTitle");
-    const modalEl = document.getElementById("calNoteModal");
-    if (titleEl) titleEl.textContent = dayNum + " de " + mName;
-    renderCalTagPicker();
-    renderCalModalEntries();
-    if (modalEl) {
-      modalEl.classList.add("open");
-      const firstInput = modalEl.querySelector('input[data-cal-entry-text="0"]');
-      if (firstInput) firstInput.focus();
-    }
-  }
-  function closeCalNoteModal() {
-    pendingCalEdit = null;
-    const modalEl = document.getElementById("calNoteModal");
-    if (modalEl) modalEl.classList.remove("open");
-  }
-  document.getElementById("calTagPicker")?.addEventListener("click", (ev) => {
-    const delSpan = ev.target.closest("[data-del-custom-color]");
-    if (delSpan && pendingCalEdit) {
-      ev.stopPropagation();
-      const cid = delSpan.dataset.delCustomColor;
-      state.customColors = (state.customColors || []).filter(c => c.id !== cid);
-      if (pendingCalEdit.activeTag === cid) pendingCalEdit.activeTag = "cumpleanos";
-      saveState();
-      renderCalTagPicker();
-      renderCalModalEntries();
-      renderAnnualCalendar();
-      return;
-    }
-    const btn = ev.target.closest(".tag-choice");
-    if (!btn || !pendingCalEdit) return;
-    pendingCalEdit.activeTag = btn.dataset.tag;
-    renderCalTagPicker();
-    if (pendingCalEdit.entries.length) {
-      pendingCalEdit.entries[pendingCalEdit.entries.length - 1].tag = btn.dataset.tag;
-      renderCalModalEntries();
-    }
-  });
-  function addCustomColorFromInputs() {
-    const hexEl = document.getElementById("newCustomColorHex");
-    const nameEl = document.getElementById("newCustomColorName");
-    const color = (hexEl && hexEl.value) || "#C2185B";
-    const label = ((nameEl && nameEl.value) || "").trim();
-    if (!label) {
-      if (nameEl) nameEl.focus();
-      return;
-    }
-    if (!Array.isArray(state.customColors)) state.customColors = [];
-    const existing = state.customColors.find(c => String(c.label || "").toLowerCase() === label.toLowerCase());
-    let customId;
-    if (existing) {
-      existing.color = color;
-      customId = existing.id;
-    } else {
-      customId = "custom_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
-      state.customColors.push({ id: customId, label, color });
-    }
-    if (pendingCalEdit) {
-      pendingCalEdit.activeTag = customId;
-      if (pendingCalEdit.entries.length) {
-        const last = pendingCalEdit.entries[pendingCalEdit.entries.length - 1];
-        last.tag = customId;
-        last.color = color;
-      }
-      renderCalTagPicker();
-      renderCalModalEntries();
-    }
-    if (nameEl) nameEl.value = "";
-    saveState();
-    renderAnnualCalendar();
-  }
-  document.getElementById("calModalAddColor")?.addEventListener("click", addCustomColorFromInputs);
-  document.getElementById("calCustomColorsList")?.addEventListener("click", (ev) => {
-    const delBtn = ev.target.closest("[data-del-custom-color]");
-    if (!delBtn || !pendingCalEdit) return;
-    const cid = delBtn.dataset.delCustomColor;
-    state.customColors = (state.customColors || []).filter(c => c.id !== cid);
-    if (pendingCalEdit.activeTag === cid) pendingCalEdit.activeTag = "cumpleanos";
-    saveState();
-    renderCalTagPicker();
-    renderCalModalEntries();
-    renderAnnualCalendar();
-  });
-  document.getElementById("calCustomColorsList")?.addEventListener("input", (ev) => {
-    if (!pendingCalEdit) return;
-    const t = ev.target;
-    const cid = t.dataset.editTagColor || t.dataset.editTagLabel;
-    if (!cid) return;
-    const isBuiltin = BUILTIN_TAGS.some(b => b.id === cid);
-    if (isBuiltin) {
-      if (!state.tagOverrides) state.tagOverrides = {};
-      if (!state.tagOverrides[cid]) state.tagOverrides[cid] = {};
-      if (t.dataset.editTagColor) state.tagOverrides[cid].color = t.value;
-      if (t.dataset.editTagLabel) state.tagOverrides[cid].label = t.value;
-    } else {
-      const c = (state.customColors || []).find(item => item.id === cid);
-      if (c) {
-        if (t.dataset.editTagColor) c.color = t.value;
-        if (t.dataset.editTagLabel) c.label = t.value;
-      }
-    }
-    saveState();
-    renderCalTagPicker();
-    renderCalModalEntries();
-    renderAnnualCalendar();
-  });
-  document.getElementById("calModalAddEntry")?.addEventListener("click", () => {
-    if (!pendingCalEdit) return;
-    pendingCalEdit.entries.push({ text: "", tag: pendingCalEdit.activeTag || "cumpleanos" });
-    renderCalModalEntries();
-    const modalEl = document.getElementById("calNoteModal");
-    const lastInput = modalEl?.querySelector('input[data-cal-entry-text="' + (pendingCalEdit.entries.length - 1) + '"]');
-    if (lastInput) lastInput.focus();
-  });
-  document.getElementById("calModalEntries")?.addEventListener("input", (ev) => {
-    if (!pendingCalEdit) return;
-    const t = ev.target;
-    if (t.dataset.calEntryText !== undefined) {
-      const idx = Number(t.dataset.calEntryText);
-      if (pendingCalEdit.entries[idx]) pendingCalEdit.entries[idx].text = t.value;
-    }
-  });
-  document.getElementById("calModalEntries")?.addEventListener("input", (ev) => {
-    if (!pendingCalEdit) return;
-    const t = ev.target;
-    if (t.dataset.calEntryColor !== undefined) {
-      const idx = Number(t.dataset.calEntryColor);
-      if (pendingCalEdit.entries[idx]) pendingCalEdit.entries[idx].color = t.value;
-    }
-  });
-  document.getElementById("calModalEntries")?.addEventListener("change", (ev) => {
-    if (!pendingCalEdit) return;
-    const t = ev.target;
-    if (t.dataset.calEntryTag !== undefined) {
-      const idx = Number(t.dataset.calEntryTag);
-      if (pendingCalEdit.entries[idx]) {
-        pendingCalEdit.entries[idx].tag = t.value;
-        const { map } = getAllCalTags();
-        if (map[t.value]) pendingCalEdit.entries[idx].color = map[t.value].color;
-        renderCalModalEntries();
-      }
-    }
-  });
-  document.getElementById("calModalEntries")?.addEventListener("click", (ev) => {
-    if (!pendingCalEdit) return;
-    const btn = ev.target.closest("[data-cal-entry-del]");
-    if (!btn) return;
-    const idx = Number(btn.dataset.calEntryDel);
-    pendingCalEdit.entries.splice(idx, 1);
-    if (!pendingCalEdit.entries.length) pendingCalEdit.entries.push({ text: "", tag: pendingCalEdit.activeTag || "cumpleanos" });
-    renderCalModalEntries();
-  });
-  document.getElementById("calModalClose")?.addEventListener("click", closeCalNoteModal);
-  document.getElementById("calModalCancel")?.addEventListener("click", closeCalNoteModal);
-  document.getElementById("newCustomColorName")?.addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter") {
-      ev.preventDefault();
-      addCustomColorFromInputs();
-    }
-  });
-  document.getElementById("calModalSave")?.addEventListener("click", () => {
-    if (!pendingCalEdit) return;
-    const nameEl = document.getElementById("newCustomColorName");
-    const hexEl = document.getElementById("newCustomColorHex");
-    const pendingLabel = ((nameEl && nameEl.value) || "").trim();
-    if (pendingLabel) {
-      const color = (hexEl && hexEl.value) || "#C2185B";
-      if (!Array.isArray(state.customColors)) state.customColors = [];
-      const customId = "custom_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
-      state.customColors.push({ id: customId, label: pendingLabel, color });
-      if (pendingCalEdit.entries.length) {
-        const last = pendingCalEdit.entries[pendingCalEdit.entries.length - 1];
-        if (!String(last.text || "").trim()) last.text = pendingLabel;
-        last.tag = customId;
-        last.color = color;
-      }
-      nameEl.value = "";
-    }
-    const { mIdx, dayNum, entries } = pendingCalEdit;
-    const { map: tagMap } = getAllCalTags();
-    const cleaned = entries
-      .map(e => {
-        const tag = String(e.tag || "cumpleanos");
-        const color = e.color || (tagMap[tag] && tagMap[tag].color) || "#C2185B";
-        return { text: String(e.text || "").trim(), tag, color };
-      })
-      .filter(e => e.text !== "");
-    const mKey = ymKey(state.activeYear, mIdx);
-    const monthData = ensureMonthData(mKey);
-    if (!monthData.calendarNotes) monthData.calendarNotes = {};
-    if (cleaned.length) {
-      monthData.calendarNotes[dayNum] = cleaned;
-    } else {
-      delete monthData.calendarNotes[dayNum];
-    }
-    saveState();
-    renderAnnualCalendar();
-    closeCalNoteModal();
-  });
-  document.getElementById("calModalDelete")?.addEventListener("click", () => {
-    if (!pendingCalEdit) return;
-    const { mIdx, dayNum } = pendingCalEdit;
-    const mKey = ymKey(state.activeYear, mIdx);
-    const monthData = ensureMonthData(mKey);
-    if (monthData.calendarNotes) delete monthData.calendarNotes[dayNum];
-    saveState();
-    renderAnnualCalendar();
-    closeCalNoteModal();
-  });
-  document.getElementById("calNoteModal")?.addEventListener("click", (ev) => {
-    if (ev.target.id === "calNoteModal") closeCalNoteModal();
-  });
-
-
-  // --- SINCRONIZACIÓN EN TIEMPO REAL (BroadcastChannel + Firebase RTDB) ---
-  const SYNC_CFG_KEY = "agenda_bienestar_sync_cfg_v1";
-  const DEFAULT_FIREBASE_URL = "https://mi-diario-personal-86401-default-rtdb.firebaseio.com";
-  const DEFAULT_ROOM_KEY = "Tam123";
-  const bcChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel("agenda_bienestar_sync_v1") : null;
 
   function loadSyncCfg() {
     try {
       const raw = localStorage.getItem(SYNC_CFG_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.dbUrl && /^https?:\/\//i.test(String(parsed.dbUrl).trim())) {
-          return parsed;
-        }
+        return {
+          room: sanitizeRoom(parsed && parsed.room),
+          dbUrl: normalizeDbUrl(parsed && parsed.dbUrl),
+          enabled: true
+        };
       }
     } catch (_) {}
-    const params = new URLSearchParams(window.location.search);
-    const room = params.get("sala") || DEFAULT_ROOM_KEY;
-    const dbUrl = params.get("db") || DEFAULT_FIREBASE_URL;
-    return {
-      room: room,
-      dbUrl: dbUrl,
-      enabled: Boolean(room && dbUrl)
-    };
+    return { room: DEFAULT_ROOM_KEY, dbUrl: DEFAULT_FIREBASE_URL, enabled: true };
   }
 
   let syncCfg = loadSyncCfg();
-  let syncSeq = 0;
-  let pushTimer = null;
-  let sseSource = null;
-  let pollTimer = null;
-  let isApplyingRemote = false;
 
-  function setSyncUi(stateKind, label) {
+  function setSyncUi(kind, label) {
     const dot = document.getElementById("syncDot");
     const txt = document.getElementById("syncStatusText");
-    if (dot) {
-      dot.className = "sync-dot " + (stateKind || "");
-    }
+    if (dot) dot.className = "sync-dot " + (kind || "");
     if (txt) txt.textContent = label;
   }
 
-  function normalizeDbUrl(url) {
-    return String(url || "").trim().replace(/\/+$/, "");
-  }
-
-  function sanitizeRoom(room) {
-    return String(room || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
-  }
-
   function getRemoteEndpoint() {
-    const dbUrl = normalizeDbUrl(syncCfg.dbUrl);
-    const room = sanitizeRoom(syncCfg.room);
-    if (!dbUrl || !room) return null;
-    return dbUrl + "/agendas/" + encodeURIComponent(room) + ".json";
+    return normalizeDbUrl(syncCfg.dbUrl) + "/agendas/" + encodeURIComponent(sanitizeRoom(syncCfg.room)) + ".json";
   }
 
-  function getUpdatedAt(obj) {
-    return Number((obj && obj._updatedAt) || 0) || 0;
+  function getRemotePayloadTs(remote) {
+    return Number((remote && (remote.updatedAt || (remote.state && remote.state._updatedAt))) || 0) || 0;
   }
 
   function applyRemotePayload(remote) {
@@ -3197,7 +1794,6 @@
     const remoteTs = getRemotePayloadTs(remote);
     const localTs = Number(state._updatedAt || 0) || 0;
     if (remoteTs <= localTs) return false;
-
     isApplyingRemote = true;
     try {
       const merged = Object.assign({}, remote.state, { _updatedAt: remoteTs });
@@ -3205,22 +1801,17 @@
       state = loadState();
       state._updatedAt = remoteTs;
       renderAll();
-      setSyncUi("ok", "Sincronizado");
       return true;
     } finally {
       isApplyingRemote = false;
     }
   }
 
-  function getRemotePayloadTs(remote) {
-    return Number((remote && (remote.updatedAt || (remote.state && remote.state._updatedAt))) || 0) || 0;
-  }
-
   async function pushToCloud() {
+    if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
-    if (!endpoint || !syncCfg.enabled) return;
     const ts = Number(state._updatedAt || Date.now());
-    const payload = { updatedAt: ts, device: navigator.userAgent.slice(0, 40), state: Object.assign({}, state, { _updatedAt: ts }) };
+    const payload = { updatedAt: ts, state: Object.assign({}, state, { _updatedAt: ts }) };
     try {
       setSyncUi("busy", "Guardando...");
       const res = await fetch(endpoint, {
@@ -3231,22 +1822,21 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       setSyncUi("ok", "Sincronizado");
     } catch (err) {
-      setSyncUi("err", "Sin red / error");
+      setSyncUi("err", "Error de sync");
     }
   }
 
   async function pullFromCloud() {
+    if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
-    if (!endpoint || !syncCfg.enabled) return;
     try {
       const res = await fetch(endpoint, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const remote = await res.json();
-      if (remote) {
+      if (remote && typeof remote === "object" && remote.state) {
         applyRemotePayload(remote);
         setSyncUi("ok", "Sincronizado");
       } else {
-        // Sala vacía: subir estado local actual
         await pushToCloud();
       }
     } catch (err) {
@@ -3255,67 +1845,14 @@
   }
 
   function scheduleCloudPush() {
-    if (!syncCfg.enabled || !getRemoteEndpoint()) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushToCloud, 450);
+    pushTimer = setTimeout(pushToCloud, 500);
   }
 
-  function startLiveListeners() {
-    if (sseSource) {
-      try { sseSource.close(); } catch (_) {}
-      sseSource = null;
-    }
+  function startSyncLoop() {
     clearInterval(pollTimer);
-    pollTimer = null;
-
-    const endpoint = getRemoteEndpoint();
-    if (!endpoint || !syncCfg.enabled) {
-      setSyncUi("", "Sync local");
-      return;
-    }
-
-    if (typeof EventSource !== "undefined") {
-      try {
-        sseSource = new EventSource(endpoint);
-        sseSource.addEventListener("put", (ev) => {
-          try {
-            const msg = JSON.parse(ev.data || "{}");
-            if (msg && msg.data) applyRemotePayload(msg.data);
-          } catch (_) {}
-        });
-        sseSource.addEventListener("patch", () => {
-          pullFromCloud();
-        });
-        sseSource.onerror = () => {
-          setSyncUi("busy", "Reconectando...");
-        };
-      } catch (_) {}
-    }
-
-    pollTimer = setInterval(pullFromCloud, 4000);
     pullFromCloud();
-  }
-
-  const origSaveState = saveState;
-  saveState = function() {
-    state._updatedAt = Date.now() + (++syncSeq % 1000) * 0.001;
-    origSaveState();
-    if (!isApplyingRemote) {
-      if (bcChannel) {
-        try {
-          bcChannel.postMessage({ updatedAt: state._updatedAt, state });
-        } catch (_) {}
-      }
-      scheduleCloudPush();
-    }
-  };
-
-  if (bcChannel) {
-    bcChannel.onmessage = (ev) => {
-      const msg = ev.data;
-      if (!msg || !msg.state) return;
-      applyRemotePayload({ updatedAt: msg.updatedAt, state: msg.state });
-    };
+    pollTimer = setInterval(pullFromCloud, 8000);
   }
 
   function initSyncBar() {
@@ -3325,6 +1862,7 @@
     const btnPull = document.getElementById("syncPullBtn");
     const toggleBtn = document.getElementById("toggleSyncSettingsBtn");
     const syncBarEl = document.getElementById("syncBar");
+
     if (toggleBtn && syncBarEl) {
       toggleBtn.addEventListener("click", () => {
         const isHidden = syncBarEl.style.display === "none";
@@ -3332,41 +1870,28 @@
         toggleBtn.textContent = isHidden ? "Ocultar ajustes de sincronización" : "Mostrar ajustes de sincronización";
       });
     }
-    if (roomEl) roomEl.value = syncCfg.room || "";
-    if (urlEl) urlEl.value = syncCfg.dbUrl || "";
+    if (roomEl) roomEl.value = syncCfg.room;
+    if (urlEl) urlEl.value = syncCfg.dbUrl;
 
     if (btnConnect) {
       btnConnect.addEventListener("click", () => {
-        syncCfg.room = sanitizeRoom(roomEl ? roomEl.value : "");
-        syncCfg.dbUrl = normalizeDbUrl(urlEl ? urlEl.value : "");
-        syncCfg.enabled = Boolean(syncCfg.room && syncCfg.dbUrl);
+        syncCfg = {
+          room: sanitizeRoom(roomEl ? roomEl.value : DEFAULT_ROOM_KEY),
+          dbUrl: normalizeDbUrl(urlEl ? urlEl.value : DEFAULT_FIREBASE_URL),
+          enabled: true
+        };
+        if (roomEl) roomEl.value = syncCfg.room;
+        if (urlEl) urlEl.value = syncCfg.dbUrl;
         try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); } catch (_) {}
-        if (!syncCfg.enabled) {
-          setSyncUi("err", "Falta URL o sala");
-          return;
-        }
-        startLiveListeners();
+        startSyncLoop();
       });
     }
-    if (btnPull) {
-      btnPull.addEventListener("click", pullFromCloud);
-    }
-    if (syncCfg.enabled && getRemoteEndpoint()) {
-      startLiveListeners();
-    } else {
-      setSyncUi("", "Configura URL RTDB");
-    }
+    if (btnPull) btnPull.addEventListener("click", pullFromCloud);
+
+    startSyncLoop();
   }
 
-  window.addEventListener("focus", () => {
-    if (syncCfg.enabled && getRemoteEndpoint()) pullFromCloud();
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && syncCfg.enabled && getRemoteEndpoint()) pullFromCloud();
-  });
   initSyncBar();
-
-  window.addEventListener("resize", autoResizeBloomTextareas);
   renderAll();
 })();
 </script>
