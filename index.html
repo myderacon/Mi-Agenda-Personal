@@ -258,20 +258,21 @@
 
   .tracker-wrap {
     overflow-x: auto;
-    border: 1px solid var(--line);
+    border: 1px solid var(--accent-border);
     border-radius: 12px;
+    background: #FFFFFF;
   }
 
   table.tracker-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 440px;
+    min-width: 480px;
     font-size: 0.84rem;
   }
 
   table.tracker-table th,
   table.tracker-table td {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--accent-border);
     padding: 8px 8px;
     text-align: center;
   }
@@ -284,8 +285,20 @@
     text-align: left;
     font-weight: 600;
     z-index: 2;
-    border-right: 1px solid var(--line);
+    border-right: 1px solid var(--accent-border);
     min-width: 150px;
+  }
+
+  table.tracker-table th:last-child,
+  table.tracker-table td.tracker-total-cell {
+    position: sticky;
+    right: 0;
+    background: var(--accent-soft);
+    font-weight: 700;
+    color: var(--accent-text);
+    z-index: 2;
+    border-left: 1px solid var(--accent-border);
+    min-width: 58px;
   }
 
   table.tracker-table thead th {
@@ -295,10 +308,12 @@
   }
 
   .cat-header-row td {
-    background: #FFF3F7 !important;
-    color: var(--accent-text);
+    background: var(--accent-soft) !important;
+    color: var(--accent-text) !important;
     font-weight: 700;
     text-align: left !important;
+    border-top: 1px solid var(--accent-border);
+    border-bottom: 1px solid var(--accent-border);
   }
 
   .heart-btn {
@@ -396,7 +411,7 @@
     font-weight: 700;
     color: var(--accent-text);
     border-bottom: 1px solid var(--line);
-    background: #FFF9FB;
+    background: #FFFFFF;
   }
   .measures-cols-head span:not(:first-child) { text-align: center; }
   .measure-row {
@@ -404,8 +419,9 @@
     grid-template-columns: 1.35fr 0.85fr 0.95fr;
     gap: 6px;
     align-items: center;
-    padding: 5px 12px;
+    padding: 6px 12px;
     border-bottom: 1px dotted var(--accent-border);
+    background: #FFFFFF;
     font-size: 0.84rem;
   }
   .measure-label {
@@ -417,7 +433,7 @@
   .measure-cell {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 3px;
     border-bottom: 1px dotted var(--accent-border);
     padding-bottom: 1px;
   }
@@ -538,8 +554,11 @@
     grid-template-columns: 28px 36px 1fr;
     gap: 8px;
     align-items: center;
-    padding: 7px 2px;
+    padding: 7px 6px;
     border-bottom: 1px dotted var(--accent-border);
+    background: #FFFFFF;
+    border-radius: 10px;
+    margin-bottom: 6px;
   }
   .bloom-check {
     width: 24px;
@@ -566,7 +585,6 @@
     text-decoration: line-through;
     opacity: 0.65;
   }
-
   .bloom-num {
     font-family: "Georgia", serif;
     font-style: italic;
@@ -574,9 +592,7 @@
     color: var(--accent);
     font-size: 0.98rem;
     text-align: right;
-    padding-top: 4px;
   }
-
   .bloom-row textarea {
     border: none;
     background: transparent;
@@ -619,6 +635,7 @@
 
   .cap-rows {
     padding: 6px 10px;
+    background: #FFFFFF;
   }
 
   .cap-row {
@@ -687,8 +704,9 @@
   }
   .consumos-wrap {
     overflow-x: auto;
-    border: 1px solid var(--line);
+    border: 1px solid var(--accent-border);
     border-radius: 12px;
+    background: #FFFFFF;
   }
   table.consumos-table {
     width: 100%;
@@ -697,7 +715,7 @@
     font-size: 0.8rem;
   }
   table.consumos-table th {
-    background: #FFF3F7;
+    background: var(--accent-soft);
     color: var(--accent-text);
     font-family: "Georgia", serif;
     font-style: italic;
@@ -753,6 +771,7 @@
     align-items: center;
     border-bottom: 1px dotted var(--accent-border);
     padding: 4px 2px;
+    background: #FFFFFF;
   }
   .compras-row input {
     border: 1px solid transparent;
@@ -772,6 +791,7 @@
     border-radius: 10px;
     margin-top: 6px;
     font-size: 0.84rem;
+    background: #FFFFFF;
   }
 
   .task-item.done span {
@@ -784,7 +804,7 @@
     margin-bottom: 10px;
     padding: 10px 12px;
     border-radius: 12px;
-    background: #FFF3F7;
+    background: var(--accent-soft);
     border: 1px solid var(--accent);
     color: var(--accent-text);
     font-size: 0.82rem;
@@ -878,14 +898,6 @@
     margin-top: 1px;
     font-weight: 600;
   }
-  .note-color-chip {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    margin-right: 6px;
-    vertical-align: middle;
-  }
   .cal-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -918,7 +930,7 @@
     font-size: 0.74rem !important;
     border: 1px solid var(--line) !important;
     border-radius: 6px !important;
-    background: #FFF9FB !important;
+    background: #FFFFFF !important;
   }
   .cc-date-sep {
     color: var(--accent);
@@ -938,21 +950,8 @@
     font-size: 0.76rem !important;
     border: 1px solid var(--line) !important;
     border-radius: 6px !important;
-    background: #FFF9FB !important;
+    background: #FFFFFF !important;
     text-align: center;
-  }
-  .inline-add-bar {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    padding: 6px 8px;
-    background: #FFF9FB;
-    border-bottom: 1px solid var(--line);
-  }
-  .inline-add-bar input {
-    padding: 5px 8px !important;
-    font-size: 0.78rem !important;
-    border-radius: 8px !important;
   }
   .sync-bar {
     display: flex;
@@ -973,11 +972,6 @@
     padding: 4px 8px !important;
     font-size: 0.75rem !important;
     border-radius: 8px !important;
-  }
-  .sync-status {
-    font-weight: 700;
-    color: var(--accent-text);
-    white-space: nowrap;
   }
   .sync-dot {
     display: inline-block;
@@ -1219,7 +1213,7 @@
       <h3 class="card-title" id="calModalTitle">Editar fecha</h3>
       <button type="button" class="btn sm secondary" id="calModalClose">×</button>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px;padding:8px 10px;border:1px solid var(--accent-border);border-radius:12px;background:#FFF9FB;">
+    <div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px;padding:8px 10px;border:1px solid var(--accent-border);border-radius:12px;background:#FFFFFF;">
       <input type="color" id="newCustomColorHex" value="#E91E63" title="Elegir color" style="width:40px;height:32px;padding:0;border:1px solid var(--accent-border);border-radius:8px;background:transparent;cursor:pointer;" />
       <input type="text" id="newCustomColorName" placeholder="Nueva etiqueta / color..." style="flex:1;padding:6px 9px;font-size:0.82rem;" />
       <button type="button" class="btn sm secondary" id="calModalAddColor">+ Color</button>
@@ -1287,6 +1281,40 @@
   ];
   const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
 
+  const BODY_MEASURE_FIELDS = [
+    { key: "peso", label: "Peso", unit: "kg" },
+    { key: "cuello", label: "Cuello", unit: "cm" },
+    { key: "hombros", label: "Hombros", unit: "cm" },
+    { key: "busto", label: "Busto", unit: "cm" },
+    { key: "bajo_busto", label: "Bajo busto", unit: "cm" },
+    { key: "cintura", label: "Cintura", unit: "cm" },
+    { key: "abdomen", label: "Abdomen", unit: "cm" },
+    { key: "cadera", label: "Cadera", unit: "cm" },
+    { key: "brazo", label: "Brazo", unit: "cm" },
+    { key: "muslo", label: "Muslo", unit: "cm" },
+    { key: "pantorrilla", label: "Pantorrilla", unit: "cm" },
+    { key: "largo_pierna", label: "Largo pierna", unit: "cm" }
+  ];
+  const GARMENT_MEASURE_FIELDS = [
+    { key: "polera", label: "Polera / Top", unit: "" },
+    { key: "chaqueta", label: "Chaqueta", unit: "" },
+    { key: "pantalon", label: "Pantalón", unit: "" },
+    { key: "vestido", label: "Vestido", unit: "" }
+  ];
+  const FOOTWEAR_MEASURE_FIELDS = [
+    { key: "talla_cl", label: "Talla CL / EU", unit: "" },
+    { key: "largo_pie", label: "Largo pie", unit: "cm" }
+  ];
+
+  function normalizeMoods(day) {
+    if (!day || typeof day !== "object") return [];
+    if (Array.isArray(day.moods)) {
+      return [...new Set(day.moods.map(m => String(m || "").trim()).filter(Boolean))];
+    }
+    if (day.mood) return [String(day.mood).trim()].filter(Boolean);
+    return [];
+  }
+
   function createDefaultState() {
     return {
       activeYear: 2026,
@@ -1295,7 +1323,7 @@
       activeTab: "hoy",
       activeSubtab: "medidas",
       activeFilter: "all",
-      days: { "2026-12-27": { mood: "Tranquila", steps: 1459, notes: "", tasks: [] } },
+      days: { "2026-12-27": { mood: "Tranquila", moods: ["Tranquila"], steps: 1459, notes: "", tasks: [] } },
       months: {},
       customTrackers: [],
       customCategoryItems: {},
@@ -1308,7 +1336,7 @@
       customColors: [],
       annual: {
         revision: "",
-        measures: { body: {}, garment: {} },
+        measures: { body: {}, garment: {}, footwear: {} },
         bloom2027: Array.from({ length: 13 }, () => ""),
         bloom2027Done: Array.from({ length: 13 }, () => false),
         goals: [],
@@ -1333,10 +1361,23 @@
       const bloomDoneArr = Array.isArray(annualParsed.bloom2027Done)
         ? Array.from({ length: bloomArr.length }, (_, i) => !!annualParsed.bloom2027Done[i])
         : Array.from({ length: bloomArr.length }, () => false);
+      const normalizedDays = {};
+      if (parsed.days && typeof parsed.days === "object") {
+        Object.entries(parsed.days).forEach(([k, v]) => {
+          const moods = normalizeMoods(v);
+          normalizedDays[k] = {
+            mood: moods[0] || "",
+            moods,
+            steps: Number(v && v.steps) || 0,
+            notes: (v && v.notes) || "",
+            tasks: Array.isArray(v && v.tasks) ? v.tasks : []
+          };
+        });
+      }
       return {
         ...base,
         ...parsed,
-        days: parsed.days && typeof parsed.days === "object" ? parsed.days : base.days,
+        days: Object.keys(normalizedDays).length ? normalizedDays : base.days,
         months: parsed.months && typeof parsed.months === "object" ? parsed.months : {},
         customTrackers: Array.isArray(parsed.customTrackers) ? parsed.customTrackers : [],
         customCategoryItems: parsed.customCategoryItems && typeof parsed.customCategoryItems === "object" ? parsed.customCategoryItems : {},
@@ -1431,10 +1472,26 @@
 
   function ensureDayData(dateKey) {
     if (!state.days[dateKey]) {
-      state.days[dateKey] = { mood: "", steps: 0, notes: "", tasks: [] };
+      state.days[dateKey] = { mood: "", moods: [], steps: 0, notes: "", tasks: [] };
     }
-    if (!Array.isArray(state.days[dateKey].tasks)) state.days[dateKey].tasks = [];
-    return state.days[dateKey];
+    const d = state.days[dateKey];
+    d.moods = normalizeMoods(d);
+    d.mood = d.moods[0] || "";
+    if (!Array.isArray(d.tasks)) d.tasks = [];
+    return d;
+  }
+
+  function ensureMeasuresState() {
+    if (!state.annual) state.annual = {};
+    if (!state.annual.measures || typeof state.annual.measures !== "object") {
+      state.annual.measures = {};
+    }
+    ["body", "garment", "footwear"].forEach(sec => {
+      if (!state.annual.measures[sec] || typeof state.annual.measures[sec] !== "object") {
+        state.annual.measures[sec] = {};
+      }
+    });
+    return state.annual.measures;
   }
 
   function buildMonthPattern(accentHex, softHex) {
@@ -1475,6 +1532,26 @@
     return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
   }
   function escapeAttr(str) { return escapeHtml(str); }
+
+  function calcConsumoDuration(inicioStr, terminoStr, year) {
+    const parseDM = (str) => {
+      const m = String(str || "").trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})$/);
+      if (!m) return null;
+      const d = parseInt(m[1], 10);
+      const mo = parseInt(m[2], 10);
+      if (d < 1 || d > 31 || mo < 1 || mo > 12) return null;
+      return { d, mo };
+    };
+    const a = parseDM(inicioStr);
+    const b = parseDM(terminoStr);
+    if (!a || !b) return "";
+    const startYear = Number(year) || 2026;
+    const endYear = (b.mo < a.mo || (b.mo === a.mo && b.d < a.d)) ? startYear + 1 : startYear;
+    const diffDays = Math.round((Date.UTC(endYear, b.mo - 1, b.d) - Date.UTC(startYear, a.mo - 1, a.d)) / 86400000);
+    if (diffDays < 0) return "";
+    const days = diffDays + 1;
+    return days === 1 ? "1 día" : days + " días";
+  }
 
   function renderAll() {
     applyPalette();
@@ -1552,11 +1629,13 @@
           const row = cc.rows[key] || { frecuencia: "", inicio: "", termino: "", duracion: "" };
           const [iniD = "", iniM = ""] = String(row.inicio || "").split("/");
           const [termD = "", termM = ""] = String(row.termino || "").split("/");
+          const autoDur = calcConsumoDuration(row.inicio, row.termino, state.activeYear);
+          const durDisplay = row.duracion || autoDur || "";
           html += '<tr><td class="prod-name">' + escapeHtml(item) + '</td>' +
             '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="frecuencia" value="' + escapeAttr(row.frecuencia) + '" placeholder="-" /></td>' +
             '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniM) + '" placeholder="MM" /></div></td>' +
             '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termM) + '" placeholder="MM" /></div></td>' +
-            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(row.duracion) + '" placeholder="-" /></td>' +
+            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(durDisplay) + '" placeholder="-" /></td>' +
             '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '">×</button></td></tr>';
         });
         html += "</tbody></table></div>";
@@ -1580,10 +1659,18 @@
 
     const moodGrid = document.getElementById("moodGrid");
     const moodBadge = document.getElementById("moodValueBadge");
-    if (moodBadge) moodBadge.textContent = day.mood || "Sin marcar";
+    const selectedMoods = day.moods || [];
+    if (moodBadge) {
+      moodBadge.textContent = selectedMoods.length
+        ? (selectedMoods.length === 1 ? selectedMoods[0] : selectedMoods.length + " marcadas")
+        : "Sin marcar";
+    }
     const allMoods = [...DEFAULT_MOODS, ...(state.customMoods || [])];
     if (moodGrid) {
-      moodGrid.innerHTML = allMoods.map(m => '<button type="button" class="mood-btn ' + (day.mood === m ? "active" : "") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>").join("");
+      moodGrid.innerHTML = allMoods.map(m => {
+        const active = selectedMoods.includes(m);
+        return '<button type="button" class="mood-btn ' + (active ? "active" : "") + '" aria-pressed="' + (active ? "true" : "false") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>";
+      }).join("");
     }
 
     const stepsInput = document.getElementById("stepsInput");
@@ -1615,21 +1702,70 @@
     const table = document.getElementById("trackerTable");
     if (!table) return;
     const visibleCats = state.activeFilter === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === state.activeFilter);
-    let html = "<thead><tr><th>Ítem</th>" + Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") + "</tr></thead><tbody>";
+    let html = "<thead><tr><th>Ítem</th>" +
+      Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
+      "<th>Total</th></tr></thead><tbody>";
     visibleCats.forEach(cat => {
-      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
+      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 2) + '">' + escapeHtml(cat.name) + "</td></tr>";
       cat.items.forEach(item => {
         const key = cat.id + "::" + item;
         const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
-        html += '<tr><td>' + escapeHtml(item) + '</td>' + Array.from({ length: daysInMonth }, (_, i) => '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(!!vals[i]) + "</button></td>").join("") + "</tr>";
+        let count = 0;
+        const cells = Array.from({ length: daysInMonth }, (_, i) => {
+          const filled = !!vals[i];
+          if (filled) count++;
+          return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
+        }).join("");
+        html += '<tr><td>' + escapeHtml(item) + '</td>' + cells + '<td class="tracker-total-cell" data-total-key="' + escapeAttr(key) + '">' + count + "</td></tr>";
       });
     });
     table.innerHTML = html + "</tbody>";
   }
 
+  function renderMeasureGroup(containerId, section, fields) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const measures = ensureMeasuresState()[section];
+    el.innerHTML = fields.map(f => {
+      const row = measures[f.key] || { prev: "", curr: "" };
+      const unitHtml = f.unit ? '<span class="measure-paren">' + escapeHtml(f.unit) + "</span>" : "";
+      return '<div class="measure-row">' +
+        '<span class="measure-label">' + escapeHtml(f.label) + "</span>" +
+        '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(section) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="prev" value="' + escapeAttr(row.prev || "") + '" placeholder="-" />' + unitHtml + "</div>" +
+        '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(section) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="curr" value="' + escapeAttr(row.curr || "") + '" placeholder="-" />' + unitHtml + "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function autoResizeTextarea(ta) {
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.max(30, ta.scrollHeight) + "px";
+  }
+
+  function renderBloom() {
+    const list = document.getElementById("bloomList");
+    if (!list) return;
+    const texts = Array.isArray(state.annual.bloom2027) ? state.annual.bloom2027 : Array.from({ length: 13 }, () => "");
+    const done = Array.isArray(state.annual.bloom2027Done) ? state.annual.bloom2027Done : Array.from({ length: 13 }, () => false);
+    list.innerHTML = Array.from({ length: 13 }, (_, idx) => {
+      const isDone = !!done[idx];
+      return '<div class="bloom-row ' + (isDone ? "done" : "") + '">' +
+        '<button type="button" class="bloom-check ' + (isDone ? "done" : "") + '" data-action="toggle-bloom" data-index="' + idx + '">' + (isDone ? "✓" : "") + "</button>" +
+        '<span class="bloom-num">' + (idx + 1) + ".</span>" +
+        '<textarea rows="1" data-bloom-index="' + idx + '" placeholder="Escribe tu propósito ' + (idx + 1) + '...">' + escapeHtml(texts[idx] || "") + "</textarea>" +
+      "</div>";
+    }).join("");
+    list.querySelectorAll("textarea").forEach(autoResizeTextarea);
+  }
+
   function renderAnnual() {
     document.querySelectorAll(".subtab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
     document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
+    renderMeasureGroup("bodyMeasuresList", "body", BODY_MEASURE_FIELDS);
+    renderMeasureGroup("garmentMeasuresList", "garment", GARMENT_MEASURE_FIELDS);
+    renderMeasureGroup("footwearMeasuresList", "footwear", FOOTWEAR_MEASURE_FIELDS);
+    renderBloom();
     renderAnnualCalendar();
   }
 
@@ -1638,6 +1774,7 @@
     if (!grid) return;
     const dows = ["L", "M", "M", "J", "V", "S", "D"];
     let html = "";
+    let notesTotal = 0;
     MONTHS.forEach((m, mIdx) => {
       const mKey = ymKey(state.activeYear, mIdx);
       const monthData = ensureMonthData(mKey);
@@ -1650,11 +1787,14 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const raw = notesMap[d];
         const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+        notesTotal += list.length;
         html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr(it.color || "#C2185B") + ';">' + escapeHtml(it.text || "") + "</span>").join("") + "</button>";
       }
       html += "</div></div>";
     });
     grid.innerHTML = html;
+    const badge = document.getElementById("annualNotesCountBadge");
+    if (badge) badge.textContent = notesTotal + (notesTotal === 1 ? " nota" : " notas");
   }
 
   function renderCapricornioInto(containerId, badgeId) {
@@ -1679,6 +1819,69 @@
     if (list) list.innerHTML = stepEntries.map(([date, v]) => '<div class="bday-item"><span>' + date + "</span><strong>" + Number(v.steps).toLocaleString("es-CL") + " pasos</strong></div>").join("");
   }
 
+  document.addEventListener("input", (e) => {
+    const mInput = e.target.closest("input[data-measure-sec]");
+    if (mInput) {
+      const measures = ensureMeasuresState();
+      const sec = mInput.dataset.measureSec;
+      const key = mInput.dataset.measureKey;
+      const col = mInput.dataset.measureCol;
+      measures[sec][key] = Object.assign({ prev: "", curr: "" }, measures[sec][key] || {}, { [col]: mInput.value });
+      saveState();
+      return;
+    }
+    const bloomTa = e.target.closest("textarea[data-bloom-index]");
+    if (bloomTa) {
+      const idx = Number(bloomTa.dataset.bloomIndex);
+      if (!Array.isArray(state.annual.bloom2027)) state.annual.bloom2027 = Array.from({ length: 13 }, () => "");
+      state.annual.bloom2027[idx] = bloomTa.value;
+      autoResizeTextarea(bloomTa);
+      saveState();
+      return;
+    }
+    const capInput = e.target.closest("input[data-cap-field]");
+    if (capInput) {
+      const md = ensureMonthData(ymKey(state.activeYear, state.activeMonth));
+      md.capricornio[capInput.dataset.capField] = capInput.value;
+      saveState();
+      return;
+    }
+    const ccText = e.target.closest("input[data-cc-key]");
+    if (ccText) {
+      const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
+      const key = ccText.dataset.ccKey;
+      const field = ccText.dataset.ccField;
+      cc.rows[key] = Object.assign({ frecuencia: "", inicio: "", termino: "", duracion: "" }, cc.rows[key] || {}, { [field]: ccText.value });
+      saveState();
+      return;
+    }
+    const pair = e.target.closest(".cc-date-pair");
+    if (pair) {
+      const tr = pair.closest("tr");
+      const inputs = tr ? tr.querySelectorAll(".cc-date-pair input") : [];
+      const freqInput = tr ? tr.querySelector('input[data-cc-field="frecuencia"]') : null;
+      const durInput = tr ? tr.querySelector('input[data-cc-field="duracion"]') : null;
+      if (inputs.length >= 4 && freqInput) {
+        const ini = [inputs[0].value.trim(), inputs[1].value.trim()].filter(Boolean).join("/");
+        const term = [inputs[2].value.trim(), inputs[3].value.trim()].filter(Boolean).join("/");
+        const cc = ensureConsumosMonth(ensureMonthData(ymKey(state.activeYear, state.activeMonth)));
+        const key = freqInput.dataset.ccKey;
+        cc.rows[key] = Object.assign({ frecuencia: "", inicio: "", termino: "", duracion: "" }, cc.rows[key] || {}, { inicio: ini, termino: term });
+        const autoDur = calcConsumoDuration(ini, term, state.activeYear);
+        if (autoDur && durInput) {
+          cc.rows[key].duracion = autoDur;
+          durInput.value = autoDur;
+        }
+        saveState();
+      }
+      return;
+    }
+    if (e.target && e.target.id === "dayNotesInput") {
+      ensureDayData(state.activeDate).notes = e.target.value;
+      saveState();
+    }
+  });
+
   document.addEventListener("click", (e) => {
     const tabBtn = e.target.closest(".nav-btn");
     if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); return; }
@@ -1693,7 +1896,21 @@
       saveState(); renderAll();
     } else if (action === "set-mood") {
       const day = ensureDayData(state.activeDate);
-      day.mood = day.mood === el.dataset.mood ? "" : el.dataset.mood;
+      const mood = el.dataset.mood;
+      const idx = day.moods.indexOf(mood);
+      if (idx >= 0) day.moods.splice(idx, 1);
+      else day.moods.push(mood);
+      day.mood = day.moods[0] || "";
+      saveState(); renderHoy();
+    } else if (action === "add-mood") {
+      const input = document.getElementById("newMoodInput");
+      const val = (input && input.value || "").trim();
+      if (!val) return;
+      if (!DEFAULT_MOODS.includes(val) && !state.customMoods.includes(val)) state.customMoods.push(val);
+      const day = ensureDayData(state.activeDate);
+      if (!day.moods.includes(val)) day.moods.push(val);
+      day.mood = day.moods[0] || "";
+      input.value = "";
       saveState(); renderHoy();
     } else if (action === "save-steps") {
       const input = document.getElementById("stepsInput");
@@ -1710,6 +1927,11 @@
       arr[slot] = !arr[slot];
       monthData.hearts[key] = arr;
       saveState(); renderTrackers(); renderHistory();
+    } else if (action === "toggle-bloom") {
+      const idx = Number(el.dataset.index);
+      if (!Array.isArray(state.annual.bloom2027Done)) state.annual.bloom2027Done = Array.from({ length: 13 }, () => false);
+      state.annual.bloom2027Done[idx] = !state.annual.bloom2027Done[idx];
+      saveState(); renderBloom();
     } else if (action === "add-task") {
       const input = document.getElementById("newTaskInput");
       const val = (input && input.value || "").trim();
@@ -1743,9 +1965,7 @@
   // --- SINCRONIZACIÓN FIREBASE RTDB (CON LIMPIEZA DE CLAVES INVÁLIDAS) ---
   function normalizeDbUrl(url) {
     const cleaned = String(url || "").trim().replace(/\/+$/, "");
-    if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) {
-      return DEFAULT_FIREBASE_URL;
-    }
+    if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) return DEFAULT_FIREBASE_URL;
     return cleaned;
   }
 
@@ -1755,9 +1975,7 @@
   }
 
   function sanitizeFirebasePayload(value) {
-    if (Array.isArray(value)) {
-      return value.map(sanitizeFirebasePayload);
-    }
+    if (Array.isArray(value)) return value.map(sanitizeFirebasePayload);
     if (value && typeof value === "object") {
       const out = {};
       Object.entries(value).forEach(([k, v]) => {
@@ -1774,11 +1992,7 @@
       const raw = localStorage.getItem(SYNC_CFG_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return {
-          room: sanitizeRoom(parsed && parsed.room),
-          dbUrl: normalizeDbUrl(parsed && parsed.dbUrl),
-          enabled: true
-        };
+        return { room: sanitizeRoom(parsed && parsed.room), dbUrl: normalizeDbUrl(parsed && parsed.dbUrl), enabled: true };
       }
     } catch (_) {}
     return { room: DEFAULT_ROOM_KEY, dbUrl: DEFAULT_FIREBASE_URL, enabled: true };
@@ -1823,17 +2037,10 @@
     if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
     const ts = Number(state._updatedAt || Date.now());
-    const payload = sanitizeFirebasePayload({
-      updatedAt: ts,
-      state: Object.assign({}, state, { _updatedAt: ts })
-    });
+    const payload = sanitizeFirebasePayload({ updatedAt: ts, state: Object.assign({}, state, { _updatedAt: ts }) });
     try {
       setSyncUi("busy", "Guardando...");
-      const res = await fetch(endpoint, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(endpoint, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) {
         const bodyTxt = await res.text().catch(() => "");
         setSyncUi("err", "PUT " + res.status);
@@ -1873,16 +2080,8 @@
     }
   }
 
-  function scheduleCloudPush() {
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushToCloud, 500);
-  }
-
-  function startSyncLoop() {
-    clearInterval(pollTimer);
-    pullFromCloud();
-    pollTimer = setInterval(pullFromCloud, 8000);
-  }
+  function scheduleCloudPush() { clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 500); }
+  function startSyncLoop() { clearInterval(pollTimer); pullFromCloud(); pollTimer = setInterval(pullFromCloud, 8000); }
 
   function initSyncBar() {
     const roomEl = document.getElementById("syncRoomInput");
@@ -1901,7 +2100,6 @@
     }
     if (roomEl) roomEl.value = syncCfg.room;
     if (urlEl) urlEl.value = syncCfg.dbUrl;
-
     if (btnConnect) {
       btnConnect.addEventListener("click", () => {
         syncCfg = {
@@ -1916,7 +2114,6 @@
       });
     }
     if (btnPull) btnPull.addEventListener("click", pullFromCloud);
-
     startSyncLoop();
   }
 
@@ -1926,3 +2123,4 @@
 </script>
 </body>
 </html>
+
