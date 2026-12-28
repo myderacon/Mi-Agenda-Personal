@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Mi Diario Personal y Bienestar</title>
+<title>Mi diario personal y bienestar</title>
 <style>
   :root {
     --accent: #C2185B;
@@ -1284,7 +1284,6 @@
           <span class="badge" id="summaryTotalBadge">0 veces</span>
         </div>
         <div class="filter-strip" id="summaryMonthStrip"></div>
-        <div class="filter-strip" id="summaryCatStrip"></div>
         <div id="monthlySummaryContainer"></div>
       </div>
     </div>
@@ -1445,7 +1444,6 @@
       activeSubtab: "medidas",
       activeHistorySubtab: "resumen",
       summaryMonthFilter: "all",
-      summaryCatFilter: "all",
       activeFilter: "all",
       lastTrackerCat: "actividades",
       days: { [DEFAULT_YEAR + "-01-01"]: { mood: "Tranquila", moods: ["Tranquila"], steps: 0, notes: "", tasks: [] } },
@@ -1524,7 +1522,6 @@
         lastTrackerCat: parsed && parsed.lastTrackerCat ? String(parsed.lastTrackerCat) : "actividades",
         activeHistorySubtab: parsed && parsed.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen",
         summaryMonthFilter: parsed && parsed.summaryMonthFilter ? String(parsed.summaryMonthFilter) : "all",
-        summaryCatFilter: parsed && parsed.summaryCatFilter ? String(parsed.summaryCatFilter) : "all",
         days: Object.keys(normalizedDays).length ? normalizedDays : base.days,
         months: parsed && parsed.months && typeof parsed.months === "object" ? parsed.months : {},
         customTrackers: Array.isArray(parsed && parsed.customTrackers) ? parsed.customTrackers : [],
@@ -2044,7 +2041,6 @@
   function renderMonthlySummary() {
     const categories = getCategories();
     const monthStrip = document.getElementById("summaryMonthStrip");
-    const catStrip = document.getElementById("summaryCatStrip");
     const container = document.getElementById("monthlySummaryContainer");
     const totalBadge = document.getElementById("summaryTotalBadge");
     if (!container) return;
@@ -2053,18 +2049,10 @@
       const mOpts = [{ id: "all", name: "Todos los meses" }, ...MONTHS.map((m, i) => ({ id: String(i), name: m.name }))];
       monthStrip.innerHTML = mOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryMonthFilter === o.id ? "active" : "") + '" data-action="set-summary-month" data-smonth="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
     }
-    if (catStrip) {
-      const cOpts = [{ id: "all", name: "Todas las categorías" }, ...categories.map(c => ({ id: c.id, name: c.name }))];
-      catStrip.innerHTML = cOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryCatFilter === o.id ? "active" : "") + '" data-action="set-summary-cat" data-scat="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
-    }
 
     const monthIndices = state.summaryMonthFilter === "all"
       ? MONTHS.map((_, i) => i)
       : [Number(state.summaryMonthFilter)].filter(i => Number.isInteger(i) && i >= 0 && i < 12);
-
-    const visibleCats = state.summaryCatFilter === "all"
-      ? categories
-      : categories.filter(c => c.id === state.summaryCatFilter);
 
     let grandTotal = 0;
     let html = "";
@@ -2076,7 +2064,7 @@
       let monthTotal = 0;
       let catsHtml = "";
 
-      visibleCats.forEach(cat => {
+      categories.forEach(cat => {
         const pills = [];
         cat.items.forEach(item => {
           const key = cat.id + "::" + item;
@@ -2274,9 +2262,6 @@
       saveState(); renderAll();
     } else if (action === "set-summary-month") {
       state.summaryMonthFilter = el.dataset.smonth;
-      saveState(); renderMonthlySummary();
-    } else if (action === "set-summary-cat") {
-      state.summaryCatFilter = el.dataset.scat;
       saveState(); renderMonthlySummary();
     } else if (action === "edit-annual-day") {
       openCalModal(Number(el.dataset.month), Number(el.dataset.day));
