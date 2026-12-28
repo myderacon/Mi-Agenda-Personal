@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Mi diario personal y bienestar</title>
+<title>Mi Diario Personal y Bienestar</title>
 <style>
   :root {
     --accent: #C2185B;
@@ -332,8 +332,18 @@
   .hair-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 10px;
     margin-top: 10px;
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+  }
+  .hair-box-title {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-text);
   }
 
   .subtabs {
@@ -1132,11 +1142,12 @@
         <table class="tracker-table" id="trackerTable"></table>
       </div>
       <div class="row-inline" style="margin-top:8px;">
-        <select id="newTrackerCatSelect" style="width:auto;min-width:155px;"></select>
+        <span class="badge" id="trackerTargetCatBadge">En: Mis Actividades</span>
         <input type="text" id="newTrackerItemInput" placeholder="Agregar nuevo registro..." style="flex:1;" />
         <button type="button" class="btn sm secondary" data-action="add-tracker-item">Agregar</button>
       </div>
       <div class="hair-grid" id="hairTrackerBox" style="display:none;">
+        <div class="hair-box-title">Registro de Mi Cabello (mensual)</div>
         <div>
           <label for="hairLengthInput" style="font-size:0.78rem;font-weight:600;color:var(--muted);">Largo Actual (cm)</label>
           <input type="number" id="hairLengthInput" step="0.1" placeholder="Ej. 45.5" />
@@ -1436,6 +1447,7 @@
       summaryMonthFilter: "all",
       summaryCatFilter: "all",
       activeFilter: "all",
+      lastTrackerCat: "actividades",
       days: { [DEFAULT_YEAR + "-01-01"]: { mood: "Tranquila", moods: ["Tranquila"], steps: 0, notes: "", tasks: [] } },
       months: {},
       customTrackers: [],
@@ -1509,6 +1521,7 @@
         activeYear,
         activeMonth,
         activeDate,
+        lastTrackerCat: parsed && parsed.lastTrackerCat ? String(parsed.lastTrackerCat) : "actividades",
         activeHistorySubtab: parsed && parsed.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen",
         summaryMonthFilter: parsed && parsed.summaryMonthFilter ? String(parsed.summaryMonthFilter) : "all",
         summaryCatFilter: parsed && parsed.summaryCatFilter ? String(parsed.summaryCatFilter) : "all",
@@ -1830,42 +1843,62 @@
     if (notesInput) notesInput.value = day.notes || "";
   }
 
+  function getActiveTrackerTargetCat(categories) {
+    if (state.activeFilter !== "all" && categories.some(c => c.id === state.activeFilter)) {
+      return state.activeFilter;
+    }
+    if (state.lastTrackerCat && categories.some(c => c.id === state.lastTrackerCat)) {
+      return state.lastTrackerCat;
+    }
+    return (categories[0] && categories[0].id) || "actividades";
+  }
+
   function renderTrackers() {
     const categories = getCategories();
     const filterStrip = document.getElementById("trackerFilterStrip");
     if (filterStrip) {
       filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...categories].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
     }
-    const catSelect = document.getElementById("newTrackerCatSelect");
-    if (catSelect) {
-      const prevVal = catSelect.value;
-      catSelect.innerHTML = categories.map(c => '<option value="' + escapeAttr(c.id) + '">' + escapeHtml(c.name) + "</option>").join("");
-      if (prevVal && categories.some(c => c.id === prevVal)) catSelect.value = prevVal;
-      else if (state.activeFilter !== "all" && categories.some(c => c.id === state.activeFilter)) catSelect.value = state.activeFilter;
+
+    const targetCatId = getActiveTrackerTargetCat(categories);
+    const targetCatObj = categories.find(c => c.id === targetCatId) || categories[0];
+    const targetBadge = document.getElementById("trackerTargetCatBadge");
+    if (targetBadge && targetCatObj) {
+      targetBadge.textContent = "En: " + targetCatObj.name;
     }
 
     const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
     const monthData = ensureMonthData(mKey);
     const daysInMonth = new Date(DEFAULT_YEAR, state.activeMonth + 1, 0).getDate();
     const table = document.getElementById("trackerTable");
-    if (!table) return;
-    const visibleCats = state.activeFilter === "all" ? categories : categories.filter(c => c.id === state.activeFilter);
-    let html = "<thead><tr><th>Ítem</th>" +
-      Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
-      "</tr></thead><tbody>";
-    visibleCats.forEach(cat => {
-      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
-      cat.items.forEach(item => {
-        const key = cat.id + "::" + item;
-        const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
-        const cells = Array.from({ length: daysInMonth }, (_, i) => {
-          const filled = !!vals[i];
-          return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
-        }).join("");
-        html += '<tr><td><div class="tracker-item-cell"><span>' + escapeHtml(item) + '</span><button type="button" class="del-row-btn" data-action="delete-tracker-item" data-cat="' + escapeAttr(cat.id) + '" data-item="' + escapeAttr(item) + '" title="Eliminar">×</button></div></td>' + cells + "</tr>";
+    if (table) {
+      const visibleCats = state.activeFilter === "all" ? categories : categories.filter(c => c.id === state.activeFilter);
+      let html = "<thead><tr><th>Ítem</th>" +
+        Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
+        "</tr></thead><tbody>";
+      visibleCats.forEach(cat => {
+        html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
+        cat.items.forEach(item => {
+          const key = cat.id + "::" + item;
+          const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
+          const cells = Array.from({ length: daysInMonth }, (_, i) => {
+            const filled = !!vals[i];
+            return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
+          }).join("");
+          html += '<tr><td><div class="tracker-item-cell"><span>' + escapeHtml(item) + '</span><button type="button" class="del-row-btn" data-action="delete-tracker-item" data-cat="' + escapeAttr(cat.id) + '" data-item="' + escapeAttr(item) + '" title="Eliminar">×</button></div></td>' + cells + "</tr>";
+        });
       });
-    });
-    table.innerHTML = html + "</tbody>";
+      table.innerHTML = html + "</tbody>";
+    }
+
+    const hairBox = document.getElementById("hairTrackerBox");
+    const hairLen = document.getElementById("hairLengthInput");
+    const hairGrowth = document.getElementById("hairGrowthInput");
+    if (hairBox) {
+      hairBox.style.display = state.activeFilter === "cabello" ? "grid" : "none";
+    }
+    if (hairLen) hairLen.value = monthData.hair.length || "";
+    if (hairGrowth) hairGrowth.value = monthData.hair.growth || "";
   }
 
   function renderMeasureGroup(containerId, section, fields) {
@@ -2054,6 +2087,10 @@
             pills.push('<span class="summary-item-pill">' + escapeHtml(item) + ' <span class="summary-item-count">' + count + (count === 1 ? " vez" : " veces") + "</span></span>");
           }
         });
+        if (cat.id === "cabello" && (md.hair.length || md.hair.growth)) {
+          const hairLabel = "Largo: " + (md.hair.length || "-") + " cm · Creció: " + (md.hair.growth || "-") + " cm";
+          pills.push('<span class="summary-item-pill">' + escapeHtml(hairLabel) + "</span>");
+        }
         if (pills.length) {
           catsHtml += '<div class="summary-cat-label">' + escapeHtml(cat.name) + '</div><div class="summary-pills">' + pills.join("") + "</div>";
         }
@@ -2089,6 +2126,14 @@
   }
 
   document.addEventListener("input", (e) => {
+    if (e.target && (e.target.id === "hairLengthInput" || e.target.id === "hairGrowthInput")) {
+      const md = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
+      md.hair.length = (document.getElementById("hairLengthInput").value || "").trim();
+      md.hair.growth = (document.getElementById("hairGrowthInput").value || "").trim();
+      saveState();
+      renderMonthlySummary();
+      return;
+    }
     const mInput = e.target.closest("input[data-measure-sec]");
     if (mInput) {
       const measures = ensureMeasuresState();
@@ -2170,6 +2215,14 @@
     if (e.target && e.target.id === "dayNotesInput") {
       ensureDayData(state.activeDate).notes = e.target.value;
       saveState();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target && e.target.id === "newTrackerItemInput") {
+      e.preventDefault();
+      const btn = document.querySelector('[data-action="add-tracker-item"]');
+      if (btn) btn.click();
     }
   });
 
@@ -2262,11 +2315,14 @@
       ensureDayData(state.activeDate).steps = Math.max(0, parseInt((input && input.value) || "0", 10) || 0);
       saveState(); renderHoy(); renderHistory();
     } else if (action === "set-filter") {
-      state.activeFilter = el.dataset.filter; renderTrackers();
+      state.activeFilter = el.dataset.filter;
+      if (state.activeFilter !== "all") state.lastTrackerCat = state.activeFilter;
+      saveState();
+      renderTrackers();
     } else if (action === "add-tracker-item") {
-      const catSelect = document.getElementById("newTrackerCatSelect");
+      const categories = getCategories();
+      const catId = getActiveTrackerTargetCat(categories);
       const input = document.getElementById("newTrackerItemInput");
-      const catId = (catSelect && catSelect.value) || "actividades";
       const val = (input && input.value || "").trim();
       if (!val) return;
       if (!state.customCategoryItems[catId]) state.customCategoryItems[catId] = [];
@@ -2274,6 +2330,7 @@
       if (Array.isArray(state.deletedCategoryItems[catId])) {
         state.deletedCategoryItems[catId] = state.deletedCategoryItems[catId].filter(x => x !== val);
       }
+      state.lastTrackerCat = catId;
       input.value = "";
       saveState(); renderTrackers(); renderMonthlySummary();
     } else if (action === "delete-tracker-item") {
