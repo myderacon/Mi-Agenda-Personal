@@ -289,24 +289,6 @@
     min-width: 150px;
   }
 
-  /* Columna Total al final sin quitarla del DOM ni del cálculo, pero camuflada */
-  table.tracker-table th.tracker-total-col,
-  table.tracker-table td.tracker-total-cell {
-    display: table-cell;
-    color: transparent;
-    background: transparent !important;
-    border-color: transparent !important;
-    font-size: 1px;
-    line-height: 0;
-    width: 1px;
-    min-width: 0;
-    max-width: 1px;
-    padding: 0;
-    overflow: hidden;
-    user-select: none;
-    pointer-events: none;
-  }
-
   table.tracker-table thead th {
     background: var(--accent-soft);
     color: var(--accent-text);
@@ -373,6 +355,60 @@
     background: var(--accent);
     color: #FFFFFF;
     border-color: var(--accent);
+  }
+
+  .summary-month-card {
+    background: #FFFFFF;
+    border: 1px solid var(--accent-border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+  .summary-month-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted var(--accent-border);
+  }
+  .summary-month-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .summary-cat-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 8px 0 4px;
+  }
+  .summary-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .summary-item-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .summary-item-count {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
   }
 
   .measures-sheet {
@@ -1208,33 +1244,52 @@
 
   <!-- PESTAÑA 3: HISTORIAL -->
   <section class="tab-panel" id="panel-historial">
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Sincronización en la nube</h2>
-        <span class="badge"><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">Sync local</span></span>
-      </div>
-      <button type="button" class="btn sm secondary" id="toggleSyncSettingsBtn" style="margin-bottom:8px;">Mostrar ajustes de sincronización</button>
-      <div class="sync-bar" id="syncBar" style="display:none;margin-top:0;">
-        <input type="text" id="syncRoomInput" placeholder="Clave de sala (ej. Tam123)" />
-        <input type="text" id="syncUrlInput" placeholder="URL Firebase RTDB" />
-        <button type="button" class="btn sm" id="syncConnectBtn">Conectar</button>
-        <button type="button" class="btn sm secondary" id="syncPullBtn">Actualizar</button>
+    <div class="subtabs" id="historySubtabs">
+      <button type="button" class="subtab-btn active" data-hsubtab="resumen">Resumen</button>
+      <button type="button" class="subtab-btn" data-hsubtab="respaldo">Respaldo y pasos</button>
+    </div>
+
+    <div id="hsubtab-resumen" class="history-subpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Resumen general de registros</h2>
+          <span class="badge" id="summaryTotalBadge">0 veces</span>
+        </div>
+        <div class="filter-strip" id="summaryMonthStrip"></div>
+        <div class="filter-strip" id="summaryCatStrip"></div>
+        <div id="monthlySummaryContainer"></div>
       </div>
     </div>
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Resumen y Respaldo</h2>
+
+    <div id="hsubtab-respaldo" class="history-subpanel" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Sincronización en la nube</h2>
+          <span class="badge"><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">Sync local</span></span>
+        </div>
+        <button type="button" class="btn sm secondary" id="toggleSyncSettingsBtn" style="margin-bottom:8px;">Mostrar ajustes de sincronización</button>
+        <div class="sync-bar" id="syncBar" style="display:none;margin-top:0;">
+          <input type="text" id="syncRoomInput" placeholder="Clave de sala (ej. Tam123)" />
+          <input type="text" id="syncUrlInput" placeholder="URL Firebase RTDB" />
+          <button type="button" class="btn sm" id="syncConnectBtn">Conectar</button>
+          <button type="button" class="btn sm secondary" id="syncPullBtn">Actualizar</button>
+        </div>
       </div>
-      <p id="historySummaryText" style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);"></p>
-      <div class="row-inline">
-        <button type="button" class="btn" data-action="export-json">Exportar JSON</button>
-        <label class="btn secondary" style="cursor:pointer;">
-          Importar JSON
-          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
-        </label>
-        <button type="button" class="btn danger" data-action="clear-month">Limpiar mes</button>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Resumen y Respaldo</h2>
+        </div>
+        <p id="historySummaryText" style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);"></p>
+        <div class="row-inline">
+          <button type="button" class="btn" data-action="export-json">Exportar JSON</button>
+          <label class="btn secondary" style="cursor:pointer;">
+            Importar JSON
+            <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+          </label>
+          <button type="button" class="btn danger" data-action="clear-month">Limpiar mes</button>
+        </div>
+        <div id="stepsHistoryList" style="margin-top:12px;"></div>
       </div>
-      <div id="stepsHistoryList" style="margin-top:12px;"></div>
     </div>
   </section>
 </main>
@@ -1360,6 +1415,9 @@
       activeDate: DEFAULT_YEAR + "-01-01",
       activeTab: "hoy",
       activeSubtab: "medidas",
+      activeHistorySubtab: "resumen",
+      summaryMonthFilter: "all",
+      summaryCatFilter: "all",
       activeFilter: "all",
       days: { [DEFAULT_YEAR + "-01-01"]: { mood: "Tranquila", moods: ["Tranquila"], steps: 0, notes: "", tasks: [] } },
       months: {},
@@ -1423,6 +1481,9 @@
         activeYear,
         activeMonth,
         activeDate,
+        activeHistorySubtab: parsed && parsed.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen",
+        summaryMonthFilter: parsed && parsed.summaryMonthFilter ? String(parsed.summaryMonthFilter) : "all",
+        summaryCatFilter: parsed && parsed.summaryCatFilter ? String(parsed.summaryCatFilter) : "all",
         days: Object.keys(normalizedDays).length ? normalizedDays : base.days,
         months: parsed && parsed.months && typeof parsed.months === "object" ? parsed.months : {},
         customTrackers: Array.isArray(parsed && parsed.customTrackers) ? parsed.customTrackers : [],
@@ -1760,19 +1821,17 @@
     const visibleCats = state.activeFilter === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === state.activeFilter);
     let html = "<thead><tr><th>Ítem</th>" +
       Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
-      '<th class="tracker-total-col">Total</th></tr></thead><tbody>';
+      "</tr></thead><tbody>";
     visibleCats.forEach(cat => {
-      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 2) + '">' + escapeHtml(cat.name) + "</td></tr>";
+      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
       cat.items.forEach(item => {
         const key = cat.id + "::" + item;
         const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
-        let count = 0;
         const cells = Array.from({ length: daysInMonth }, (_, i) => {
           const filled = !!vals[i];
-          if (filled) count++;
           return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
         }).join("");
-        html += '<tr data-total-count="' + count + '"><td>' + escapeHtml(item) + '</td>' + cells + '<td class="tracker-total-cell" data-total-key="' + escapeAttr(key) + '">' + count + "</td></tr>";
+        html += '<tr><td>' + escapeHtml(item) + '</td>' + cells + "</tr>";
       });
     });
     table.innerHTML = html + "</tbody>";
@@ -1816,7 +1875,7 @@
   }
 
   function renderAnnual() {
-    document.querySelectorAll(".subtab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
+    document.querySelectorAll(".subtab-btn[data-subtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
     document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
     renderMeasureGroup("bodyMeasuresList", "body", BODY_MEASURE_FIELDS);
     renderMeasureGroup("garmentMeasuresList", "garment", GARMENT_MEASURE_FIELDS);
@@ -1918,14 +1977,81 @@
     rows.innerHTML = CAPRICORN_FIELDS.map(field => '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(cap[field] || "") + '" placeholder="············" /></div>').join("");
   }
 
+  function renderMonthlySummary() {
+    const monthStrip = document.getElementById("summaryMonthStrip");
+    const catStrip = document.getElementById("summaryCatStrip");
+    const container = document.getElementById("monthlySummaryContainer");
+    const totalBadge = document.getElementById("summaryTotalBadge");
+    if (!container) return;
+
+    if (monthStrip) {
+      const mOpts = [{ id: "all", name: "Todos los meses" }, ...MONTHS.map((m, i) => ({ id: String(i), name: m.name }))];
+      monthStrip.innerHTML = mOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryMonthFilter === o.id ? "active" : "") + '" data-action="set-summary-month" data-smonth="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
+    }
+    if (catStrip) {
+      const cOpts = [{ id: "all", name: "Todas las categorías" }, ...CATEGORIES.map(c => ({ id: c.id, name: c.name }))];
+      catStrip.innerHTML = cOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryCatFilter === o.id ? "active" : "") + '" data-action="set-summary-cat" data-scat="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
+    }
+
+    const monthIndices = state.summaryMonthFilter === "all"
+      ? MONTHS.map((_, i) => i)
+      : [Number(state.summaryMonthFilter)].filter(i => Number.isInteger(i) && i >= 0 && i < 12);
+
+    const visibleCats = state.summaryCatFilter === "all"
+      ? CATEGORIES
+      : CATEGORIES.filter(c => c.id === state.summaryCatFilter);
+
+    let grandTotal = 0;
+    let html = "";
+
+    monthIndices.forEach(mIdx => {
+      const mKey = ymKey(DEFAULT_YEAR, mIdx);
+      const md = ensureMonthData(mKey);
+      const hearts = md.hearts || {};
+      let monthTotal = 0;
+      let catsHtml = "";
+
+      visibleCats.forEach(cat => {
+        const pills = [];
+        cat.items.forEach(item => {
+          const key = cat.id + "::" + item;
+          const arr = Array.isArray(hearts[key]) ? hearts[key] : [];
+          const count = arr.filter(Boolean).length;
+          if (count > 0) {
+            monthTotal += count;
+            pills.push('<span class="summary-item-pill">' + escapeHtml(item) + ' <span class="summary-item-count">' + count + (count === 1 ? " vez" : " veces") + "</span></span>");
+          }
+        });
+        if (pills.length) {
+          catsHtml += '<div class="summary-cat-label">' + escapeHtml(cat.name) + '</div><div class="summary-pills">' + pills.join("") + "</div>";
+        }
+      });
+
+      grandTotal += monthTotal;
+      html += '<div class="summary-month-card">' +
+        '<div class="summary-month-head"><h3 class="summary-month-title">' + escapeHtml(MONTHS[mIdx].name) + '</h3><span class="badge">' + monthTotal + (monthTotal === 1 ? " registro" : " registros") + "</span></div>" +
+        (catsHtml || '<p style="margin:0;font-size:0.82rem;color:var(--muted);">Sin registros marcados en ' + escapeHtml(MONTHS[mIdx].name) + ".</p>") +
+      "</div>";
+    });
+
+    if (totalBadge) totalBadge.textContent = grandTotal + (grandTotal === 1 ? " vez" : " veces");
+    container.innerHTML = html;
+  }
+
   function renderHistory() {
+    const hSub = state.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen";
+    document.querySelectorAll(".subtab-btn[data-hsubtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.hsubtab === hSub));
+    document.querySelectorAll(".history-subpanel").forEach(p => { p.style.display = p.id === "hsubtab-" + hSub ? "block" : "none"; });
+
+    renderMonthlySummary();
+
     const prefix = ymKey(DEFAULT_YEAR, state.activeMonth);
     const monthData = ensureMonthData(prefix);
     const heartsCount = Object.values(monthData.hearts || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.filter(Boolean).length : 0), 0);
     const stepEntries = Object.entries(state.days).filter(([k, v]) => k.startsWith(prefix) && Number(v && v.steps) > 0).sort(([a], [b]) => a.localeCompare(b));
     const totalSteps = stepEntries.reduce((acc, [, v]) => acc + Number(v.steps), 0);
     const summary = document.getElementById("historySummaryText");
-    if (summary) summary.textContent = "Corazones marcados: " + heartsCount + " · Pasos acumulados: " + totalSteps.toLocaleString("es-CL") + ".";
+    if (summary) summary.textContent = "Corazones marcados en " + MONTHS[state.activeMonth].name + ": " + heartsCount + " · Pasos acumulados: " + totalSteps.toLocaleString("es-CL") + ".";
     const list = document.getElementById("stepsHistoryList");
     if (list) list.innerHTML = stepEntries.map(([date, v]) => '<div class="bday-item"><span>' + date + "</span><strong>" + Number(v.steps).toLocaleString("es-CL") + " pasos</strong></div>").join("");
   }
@@ -2027,9 +2153,11 @@
     }
 
     const tabBtn = e.target.closest(".nav-btn");
-    if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); return; }
-    const subBtn = e.target.closest(".subtab-btn");
+    if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); if (state.activeTab === "historial") renderHistory(); return; }
+    const subBtn = e.target.closest(".subtab-btn[data-subtab]");
     if (subBtn) { state.activeSubtab = subBtn.dataset.subtab; saveState(); renderAnnual(); return; }
+    const hSubBtn = e.target.closest(".subtab-btn[data-hsubtab]");
+    if (hSubBtn) { state.activeHistorySubtab = hSubBtn.dataset.hsubtab; saveState(); renderHistory(); return; }
     const el = e.target.closest("[data-action]");
     if (!el) return;
     const action = el.dataset.action;
@@ -2037,6 +2165,12 @@
       state.activeMonth = Number(el.dataset.month);
       state.activeDate = ymKey(DEFAULT_YEAR, state.activeMonth) + "-01";
       saveState(); renderAll();
+    } else if (action === "set-summary-month") {
+      state.summaryMonthFilter = el.dataset.smonth;
+      saveState(); renderMonthlySummary();
+    } else if (action === "set-summary-cat") {
+      state.summaryCatFilter = el.dataset.scat;
+      saveState(); renderMonthlySummary();
     } else if (action === "edit-annual-day") {
       openCalModal(Number(el.dataset.month), Number(el.dataset.day));
     } else if (action === "delete-cal-note") {
