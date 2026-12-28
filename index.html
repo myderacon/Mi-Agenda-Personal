@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Mi diario personal y bienestar · v44 (Sync)</title>
+<title>Mi diario personal y bienestar · v46 (Sync)</title>
 <style>
   :root {
     --accent: #C2185B;
@@ -289,16 +289,10 @@
     min-width: 150px;
   }
 
-  table.tracker-table th:last-child,
+  /* Columna Total oculta sin borrarla del DOM ni del cálculo */
+  table.tracker-table th.tracker-total-col,
   table.tracker-table td.tracker-total-cell {
-    position: sticky;
-    right: 0;
-    background: var(--accent-soft);
-    font-weight: 700;
-    color: var(--accent-text);
-    z-index: 2;
-    border-left: 1px solid var(--accent-border);
-    min-width: 58px;
+    display: none;
   }
 
   table.tracker-table thead th {
@@ -524,6 +518,7 @@
     border-radius: 10px;
     margin-top: 6px;
     font-size: 0.84rem;
+    background: #FFFFFF;
   }
 
   .bloom-card {
@@ -971,12 +966,61 @@
   .sync-dot.ok { background: #2E7D32; }
   .sync-dot.busy { background: #EF6C00; }
   .sync-dot.err { background: #C62828; }
+
+  .cal-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(42, 25, 34, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .cal-modal-backdrop.open { display: flex; }
+  .cal-modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    border: 2px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  }
+  .cal-note-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    margin-top: 6px;
+    font-size: 0.82rem;
+  }
+  .color-swatches {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .color-swatch.active {
+    border-color: var(--ink);
+    transform: scale(1.1);
+  }
 </style>
 </head>
 <body>
 <header class="app-header">
   <div class="header-top">
-    <h1 class="brand-title">♡ Mi diario personal y bienestar · v44 ✿</h1>
+    <h1 class="brand-title">♡ Mi diario personal y bienestar · v46 ✿</h1>
   </div>
   <div class="month-strip" id="monthStrip"></div>
 </header>
@@ -1188,6 +1232,24 @@
   </section>
 </main>
 
+<!-- MODAL NOTAS DEL CALENDARIO ANUAL -->
+<div class="cal-modal-backdrop" id="calNoteModal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+  <div class="cal-modal-card">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h3 class="card-title" id="calModalTitle">Nota del día</h3>
+      <button type="button" class="btn sm secondary" id="closeCalModalBtn">Cerrar</button>
+    </div>
+    <div id="calModalNotesList"></div>
+    <div style="margin-top:10px;">
+      <input type="text" id="calModalInput" placeholder="Escribe una nota o evento..." />
+      <div class="color-swatches" id="calColorSwatches"></div>
+      <div class="row-inline" style="margin-top:10px;justify-content:flex-end;">
+        <button type="button" class="btn sm" id="saveCalNoteBtn">Guardar nota</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <nav class="bottom-nav" aria-label="Navegación principal">
   <button type="button" class="nav-btn active" data-tab="hoy">Diario y Hábitos</button>
   <button type="button" class="nav-btn" data-tab="anual">Anual</button>
@@ -1217,6 +1279,8 @@
     { name: "Noviembre", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
     { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A1B4D" }
   ];
+
+  const NOTE_COLORS = ["#C2185B", "#E64A19", "#689F38", "#0277BD", "#6A1B9A", "#00796B"];
 
   const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
   const MIS_ACTIVIDADES = [
@@ -1313,6 +1377,8 @@
   }
 
   let state = loadState();
+  let editingCalTarget = null;
+  let selectedNoteColor = NOTE_COLORS[0];
 
   function loadState() {
     try {
@@ -1683,7 +1749,7 @@
     const visibleCats = state.activeFilter === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === state.activeFilter);
     let html = "<thead><tr><th>Ítem</th>" +
       Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
-      "<th>Total</th></tr></thead><tbody>";
+      '<th class="tracker-total-col">Total</th></tr></thead><tbody>';
     visibleCats.forEach(cat => {
       html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 2) + '">' + escapeHtml(cat.name) + "</td></tr>";
       cat.items.forEach(item => {
@@ -1750,10 +1816,13 @@
 
   function renderAnnualCalendar() {
     const grid = document.getElementById("annualCalendarGrid");
+    const summary = document.getElementById("annualNotesSummary");
     if (!grid) return;
     const dows = ["L", "M", "M", "J", "V", "S", "D"];
     let html = "";
     let notesTotal = 0;
+    const summaryItems = [];
+
     MONTHS.forEach((m, mIdx) => {
       const mKey = ymKey(state.activeYear, mIdx);
       const monthData = ensureMonthData(mKey);
@@ -1767,13 +1836,66 @@
         const raw = notesMap[d];
         const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
         notesTotal += list.length;
+        list.forEach(it => {
+          summaryItems.push({ mIdx, d, label: m.name + " " + d, text: (it && it.text) || "", color: (it && it.color) || "#C2185B" });
+        });
         html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || "#C2185B") + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
       }
       html += "</div></div>";
     });
     grid.innerHTML = html;
+
     const badge = document.getElementById("annualNotesCountBadge");
     if (badge) badge.textContent = notesTotal + (notesTotal === 1 ? " nota" : " notas");
+
+    if (summary) {
+      summary.innerHTML = summaryItems.length
+        ? summaryItems.map(item => '<div class="bday-item"><span><strong style="color:' + escapeAttr(item.color) + ';">' + escapeHtml(item.label) + ":</strong> " + escapeHtml(item.text) + '</span><button type="button" class="btn sm secondary" data-action="edit-annual-day" data-month="' + item.mIdx + '" data-day="' + item.d + '">Editar</button></div>').join("")
+        : '<p style="margin:0;font-size:0.84rem;color:var(--muted);">Toca cualquier día del calendario para agregar una nota o evento.</p>';
+    }
+  }
+
+  function renderCalModal() {
+    if (!editingCalTarget) return;
+    const { monthIdx, day } = editingCalTarget;
+    const mKey = ymKey(state.activeYear, monthIdx);
+    const md = ensureMonthData(mKey);
+    const raw = md.calendarNotes[day];
+    const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+
+    const titleEl = document.getElementById("calModalTitle");
+    if (titleEl) titleEl.textContent = MONTHS[monthIdx].name + " " + day + ", " + state.activeYear;
+
+    const listEl = document.getElementById("calModalNotesList");
+    if (listEl) {
+      listEl.innerHTML = list.length
+        ? list.map((it, idx) => '<div class="cal-note-row"><span style="color:' + escapeAttr(it.color || "#C2185B") + ';font-weight:600;">' + escapeHtml(it.text || "") + '</span><button type="button" class="btn sm danger" data-action="delete-cal-note" data-note-idx="' + idx + '">×</button></div>').join("")
+        : '<p style="margin:0;font-size:0.82rem;color:var(--muted);">Sin notas en este día.</p>';
+    }
+
+    const swatchesEl = document.getElementById("calColorSwatches");
+    if (swatchesEl) {
+      swatchesEl.innerHTML = NOTE_COLORS.map(c => '<button type="button" class="color-swatch ' + (c === selectedNoteColor ? "active" : "") + '" style="background:' + c + ';" data-note-color="' + c + '" aria-label="Color ' + c + '"></button>').join("");
+    }
+  }
+
+  function openCalModal(monthIdx, day) {
+    editingCalTarget = { monthIdx, day };
+    selectedNoteColor = MONTHS[monthIdx].accent || NOTE_COLORS[0];
+    const input = document.getElementById("calModalInput");
+    if (input) input.value = "";
+    renderCalModal();
+    const modal = document.getElementById("calNoteModal");
+    if (modal) {
+      modal.classList.add("open");
+      if (input) input.focus();
+    }
+  }
+
+  function closeCalModal() {
+    editingCalTarget = null;
+    const modal = document.getElementById("calNoteModal");
+    if (modal) modal.classList.remove("open");
   }
 
   function renderCapricornioInto(containerId, badgeId) {
@@ -1863,6 +1985,38 @@
   });
 
   document.addEventListener("click", (e) => {
+    const swatch = e.target.closest("[data-note-color]");
+    if (swatch) {
+      selectedNoteColor = swatch.dataset.noteColor;
+      renderCalModal();
+      return;
+    }
+    if (e.target && e.target.id === "closeCalModalBtn") {
+      closeCalModal();
+      return;
+    }
+    if (e.target && e.target.id === "calNoteModal") {
+      closeCalModal();
+      return;
+    }
+    if (e.target && e.target.id === "saveCalNoteBtn") {
+      if (!editingCalTarget) return;
+      const input = document.getElementById("calModalInput");
+      const text = (input && input.value || "").trim();
+      if (!text) return;
+      const { monthIdx, day } = editingCalTarget;
+      const md = ensureMonthData(ymKey(state.activeYear, monthIdx));
+      const raw = md.calendarNotes[day];
+      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+      list.push({ text, color: selectedNoteColor });
+      md.calendarNotes[day] = list;
+      input.value = "";
+      saveState();
+      renderCalModal();
+      renderAnnualCalendar();
+      return;
+    }
+
     const tabBtn = e.target.closest(".nav-btn");
     if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); return; }
     const subBtn = e.target.closest(".subtab-btn");
@@ -1874,6 +2028,20 @@
       state.activeMonth = Number(el.dataset.month);
       state.activeDate = ymKey(state.activeYear, state.activeMonth) + "-01";
       saveState(); renderAll();
+    } else if (action === "edit-annual-day") {
+      openCalModal(Number(el.dataset.month), Number(el.dataset.day));
+    } else if (action === "delete-cal-note") {
+      if (!editingCalTarget) return;
+      const { monthIdx, day } = editingCalTarget;
+      const md = ensureMonthData(ymKey(state.activeYear, monthIdx));
+      const raw = md.calendarNotes[day];
+      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+      list.splice(Number(el.dataset.noteIdx), 1);
+      if (list.length) md.calendarNotes[day] = list;
+      else delete md.calendarNotes[day];
+      saveState();
+      renderCalModal();
+      renderAnnualCalendar();
     } else if (action === "set-mood") {
       const day = ensureDayData(state.activeDate);
       const mood = el.dataset.mood;
