@@ -286,7 +286,14 @@
     font-weight: 600;
     z-index: 2;
     border-right: 1px solid var(--accent-border);
-    min-width: 150px;
+    min-width: 165px;
+  }
+
+  .tracker-item-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
   }
 
   table.tracker-table thead th {
@@ -790,10 +797,10 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.96rem;
     font-weight: 700;
     cursor: pointer;
-    padding: 0 4px;
+    padding: 1px 6px;
     line-height: 1;
     border-radius: 6px;
   }
@@ -816,12 +823,16 @@
   }
   .compras-row {
     display: grid;
-    grid-template-columns: 1fr 124px;
-    gap: 8px;
+    grid-template-columns: 1fr 124px 32px;
+    gap: 6px;
     align-items: center;
     border-bottom: 1px dotted var(--accent-border);
-    padding: 4px 2px;
+    padding: 4px 4px;
     background: #FFFFFF;
+  }
+  .compras-row.head {
+    grid-template-columns: 1fr 124px 32px;
+    background: var(--accent-soft);
   }
   .compras-row input {
     border: 1px solid transparent;
@@ -1120,6 +1131,11 @@
       <div class="tracker-wrap">
         <table class="tracker-table" id="trackerTable"></table>
       </div>
+      <div class="row-inline" style="margin-top:8px;">
+        <select id="newTrackerCatSelect" style="width:auto;min-width:155px;"></select>
+        <input type="text" id="newTrackerItemInput" placeholder="Agregar nuevo registro..." style="flex:1;" />
+        <button type="button" class="btn sm secondary" data-action="add-tracker-item">Agregar</button>
+      </div>
       <div class="hair-grid" id="hairTrackerBox" style="display:none;">
         <div>
           <label for="hairLengthInput" style="font-size:0.78rem;font-weight:600;color:var(--muted);">Largo Actual (cm)</label>
@@ -1150,9 +1166,10 @@
       <div id="consumosSectionsContainer"></div>
 
       <div class="consumos-section-title">♡ Compras del Mes ♡</div>
-      <div class="compras-row" style="font-weight:700;color:var(--accent-text);font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
+      <div class="compras-row head" style="font-weight:700;color:var(--accent-text);font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
         <span style="padding-left:6px;">Producto</span>
         <span style="text-align:center;">Comprado</span>
+        <span></span>
       </div>
       <div id="comprasMesList"></div>
       <div class="row-inline" style="margin-top:8px;">
@@ -1352,7 +1369,7 @@
     "Almuerzo", "Once", "Cena", "Café", "Dulces", "Trámite", "Trabajo",
     "Horas Extra", "Vacaciones", "Médico", "Exámenes", "Compras", "Pedidos"
   ];
-  const CATEGORIES = [
+  const BASE_CATEGORIES = [
     { id: "actividades", name: "Mis Actividades", items: MIS_ACTIVIDADES },
     { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
     { id: "medicamentos", name: "Mis Medicamentos", items: ["Desloratadina", "Celecoxib", "Tensoliv", "Paracetamol", "Ibuprofeno", "Diclofenaco", "Ácido Mefenámico"] },
@@ -1445,6 +1462,17 @@
   let state = loadState();
   let editingCalTarget = null;
   let selectedNoteColor = NOTE_COLORS[0];
+
+  function getCategories() {
+    const extraMap = (state && state.customCategoryItems && typeof state.customCategoryItems === "object") ? state.customCategoryItems : {};
+    const deletedMap = (state && state.deletedCategoryItems && typeof state.deletedCategoryItems === "object") ? state.deletedCategoryItems : {};
+    return BASE_CATEGORIES.map(cat => {
+      const extra = Array.isArray(extraMap[cat.id]) ? extraMap[cat.id] : [];
+      const deleted = Array.isArray(deletedMap[cat.id]) ? deletedMap[cat.id] : [];
+      const merged = [...cat.items, ...extra].filter((item, idx, arr) => arr.indexOf(item) === idx && !deleted.includes(item));
+      return { id: cat.id, name: cat.name, items: merged };
+    });
+  }
 
   function loadState() {
     try {
@@ -1598,20 +1626,6 @@
         state.annual.measures[sec] = {};
       }
     });
-    const legacyMap = {
-      body: { hombros: "hombro", bajo_busto: "busto_bajo", largo_pierna: "largo_pierna" },
-      garment: { polera: "largo_polera", vestido: "largo_vestido" },
-      footwear: { largo_pie: "largo" }
-    };
-    ["body", "garment", "footwear"].forEach(sec => {
-      const secObj = state.annual.measures[sec];
-      const map = legacyMap[sec] || {};
-      Object.entries(map).forEach(([oldKey, newKey]) => {
-        if (secObj[oldKey] && !secObj[newKey]) {
-          secObj[newKey] = { ...secObj[oldKey] };
-        }
-      });
-    });
     return state.annual.measures;
   }
 
@@ -1753,9 +1767,13 @@
             '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniM) + '" placeholder="MM" /></div></td>' +
             '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termM) + '" placeholder="MM" /></div></td>' +
             '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(durDisplay) + '" placeholder="-" /></td>' +
-            '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '">×</button></td></tr>';
+            '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '" title="Eliminar">×</button></td></tr>';
         });
-        html += "</tbody></table></div>";
+        html += "</tbody></table></div>" +
+          '<div class="row-inline" style="margin-top:6px;">' +
+            '<input type="text" id="newConsumoInput-' + escapeAttr(sec.id) + '" placeholder="Agregar producto a ' + escapeAttr(sec.title) + '..." style="flex:1;" />' +
+            '<button type="button" class="btn sm secondary" data-action="add-cc-item" data-sec="' + escapeAttr(sec.id) + '">Agregar</button>' +
+          '</div>';
       });
       container.innerHTML = html;
     }
@@ -1764,7 +1782,11 @@
     if (compList) {
       compList.innerHTML = cc.compras.map((item, idx) => {
         const [cD = "", cM = ""] = String(item.comprado || "").split("/");
-        return '<div class="compras-row"><input type="text" data-compra-idx="' + idx + '" data-compra-field="producto" value="' + escapeAttr(item.producto) + '" placeholder="Producto..." /><div class="compra-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cM) + '" placeholder="MM" /></div></div>';
+        return '<div class="compras-row">' +
+          '<input type="text" data-compra-idx="' + idx + '" data-compra-field="producto" value="' + escapeAttr(item.producto) + '" placeholder="Producto..." />' +
+          '<div class="compra-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cM) + '" placeholder="MM" /></div>' +
+          '<button type="button" class="del-row-btn" data-action="delete-compra" data-index="' + idx + '" title="Eliminar">×</button>' +
+        '</div>';
       }).join("");
     }
   }
@@ -1809,16 +1831,25 @@
   }
 
   function renderTrackers() {
+    const categories = getCategories();
     const filterStrip = document.getElementById("trackerFilterStrip");
     if (filterStrip) {
-      filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...CATEGORIES].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
+      filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...categories].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
     }
+    const catSelect = document.getElementById("newTrackerCatSelect");
+    if (catSelect) {
+      const prevVal = catSelect.value;
+      catSelect.innerHTML = categories.map(c => '<option value="' + escapeAttr(c.id) + '">' + escapeHtml(c.name) + "</option>").join("");
+      if (prevVal && categories.some(c => c.id === prevVal)) catSelect.value = prevVal;
+      else if (state.activeFilter !== "all" && categories.some(c => c.id === state.activeFilter)) catSelect.value = state.activeFilter;
+    }
+
     const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
     const monthData = ensureMonthData(mKey);
     const daysInMonth = new Date(DEFAULT_YEAR, state.activeMonth + 1, 0).getDate();
     const table = document.getElementById("trackerTable");
     if (!table) return;
-    const visibleCats = state.activeFilter === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === state.activeFilter);
+    const visibleCats = state.activeFilter === "all" ? categories : categories.filter(c => c.id === state.activeFilter);
     let html = "<thead><tr><th>Ítem</th>" +
       Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
       "</tr></thead><tbody>";
@@ -1831,7 +1862,7 @@
           const filled = !!vals[i];
           return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
         }).join("");
-        html += '<tr><td>' + escapeHtml(item) + '</td>' + cells + "</tr>";
+        html += '<tr><td><div class="tracker-item-cell"><span>' + escapeHtml(item) + '</span><button type="button" class="del-row-btn" data-action="delete-tracker-item" data-cat="' + escapeAttr(cat.id) + '" data-item="' + escapeAttr(item) + '" title="Eliminar">×</button></div></td>' + cells + "</tr>";
       });
     });
     table.innerHTML = html + "</tbody>";
@@ -1978,6 +2009,7 @@
   }
 
   function renderMonthlySummary() {
+    const categories = getCategories();
     const monthStrip = document.getElementById("summaryMonthStrip");
     const catStrip = document.getElementById("summaryCatStrip");
     const container = document.getElementById("monthlySummaryContainer");
@@ -1989,7 +2021,7 @@
       monthStrip.innerHTML = mOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryMonthFilter === o.id ? "active" : "") + '" data-action="set-summary-month" data-smonth="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
     }
     if (catStrip) {
-      const cOpts = [{ id: "all", name: "Todas las categorías" }, ...CATEGORIES.map(c => ({ id: c.id, name: c.name }))];
+      const cOpts = [{ id: "all", name: "Todas las categorías" }, ...categories.map(c => ({ id: c.id, name: c.name }))];
       catStrip.innerHTML = cOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryCatFilter === o.id ? "active" : "") + '" data-action="set-summary-cat" data-scat="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
     }
 
@@ -1998,8 +2030,8 @@
       : [Number(state.summaryMonthFilter)].filter(i => Number.isInteger(i) && i >= 0 && i < 12);
 
     const visibleCats = state.summaryCatFilter === "all"
-      ? CATEGORIES
-      : CATEGORIES.filter(c => c.id === state.summaryCatFilter);
+      ? categories
+      : categories.filter(c => c.id === state.summaryCatFilter);
 
     let grandTotal = 0;
     let html = "";
@@ -2081,6 +2113,28 @@
       const md = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
       md.capricornio[capInput.dataset.capField] = capInput.value;
       saveState();
+      return;
+    }
+    const compraInput = e.target.closest("input[data-compra-idx]");
+    if (compraInput) {
+      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
+      const idx = Number(compraInput.dataset.compraIdx);
+      const field = compraInput.dataset.compraField;
+      if (cc.compras[idx]) cc.compras[idx][field] = compraInput.value;
+      saveState();
+      return;
+    }
+    const compraPair = e.target.closest(".compra-date-pair");
+    if (compraPair) {
+      const row = compraPair.closest(".compras-row");
+      const prodInput = row ? row.querySelector('input[data-compra-field="producto"]') : null;
+      const inputs = compraPair.querySelectorAll("input");
+      if (prodInput && inputs.length >= 2) {
+        const idx = Number(prodInput.dataset.compraIdx);
+        const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
+        if (cc.compras[idx]) cc.compras[idx].comprado = [inputs[0].value.trim(), inputs[1].value.trim()].filter(Boolean).join("/");
+        saveState();
+      }
       return;
     }
     const ccText = e.target.closest("input[data-cc-key]");
@@ -2209,6 +2263,62 @@
       saveState(); renderHoy(); renderHistory();
     } else if (action === "set-filter") {
       state.activeFilter = el.dataset.filter; renderTrackers();
+    } else if (action === "add-tracker-item") {
+      const catSelect = document.getElementById("newTrackerCatSelect");
+      const input = document.getElementById("newTrackerItemInput");
+      const catId = (catSelect && catSelect.value) || "actividades";
+      const val = (input && input.value || "").trim();
+      if (!val) return;
+      if (!state.customCategoryItems[catId]) state.customCategoryItems[catId] = [];
+      if (!state.customCategoryItems[catId].includes(val)) state.customCategoryItems[catId].push(val);
+      if (Array.isArray(state.deletedCategoryItems[catId])) {
+        state.deletedCategoryItems[catId] = state.deletedCategoryItems[catId].filter(x => x !== val);
+      }
+      input.value = "";
+      saveState(); renderTrackers(); renderMonthlySummary();
+    } else if (action === "delete-tracker-item") {
+      const catId = el.dataset.cat;
+      const item = el.dataset.item;
+      if (!catId || !item) return;
+      if (Array.isArray(state.customCategoryItems[catId])) {
+        state.customCategoryItems[catId] = state.customCategoryItems[catId].filter(x => x !== item);
+      }
+      if (!Array.isArray(state.deletedCategoryItems[catId])) state.deletedCategoryItems[catId] = [];
+      if (!state.deletedCategoryItems[catId].includes(item)) state.deletedCategoryItems[catId].push(item);
+      saveState(); renderTrackers(); renderMonthlySummary();
+    } else if (action === "add-cc-item") {
+      const secId = el.dataset.sec;
+      const input = document.getElementById("newConsumoInput-" + secId);
+      const val = (input && input.value || "").trim();
+      if (!secId || !val) return;
+      if (!Array.isArray(state.customConsumosItems[secId])) state.customConsumosItems[secId] = [];
+      state.customConsumosItems[secId].push(val);
+      input.value = "";
+      saveState(); renderConsumosControl();
+    } else if (action === "delete-cc-item") {
+      const secId = el.dataset.sec;
+      const key = el.dataset.key;
+      const item = el.dataset.item;
+      if (!secId || !key) return;
+      if (Array.isArray(state.customConsumosItems[secId]) && item) {
+        state.customConsumosItems[secId] = state.customConsumosItems[secId].filter(x => x !== item);
+      }
+      if (!Array.isArray(state.deletedConsumosItems[secId])) state.deletedConsumosItems[secId] = [];
+      if (!state.deletedConsumosItems[secId].includes(key)) state.deletedConsumosItems[secId].push(key);
+      saveState(); renderConsumosControl();
+    } else if (action === "add-compra") {
+      const input = document.getElementById("newCompraInput");
+      const val = (input && input.value || "").trim();
+      if (!val) return;
+      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
+      cc.compras.push({ producto: val, comprado: "" });
+      input.value = "";
+      saveState(); renderConsumosControl();
+    } else if (action === "delete-compra") {
+      const idx = Number(el.dataset.index);
+      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
+      cc.compras.splice(idx, 1);
+      saveState(); renderConsumosControl();
     } else if (action === "toggle-heart") {
       const monthData = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
       const key = el.dataset.key;
