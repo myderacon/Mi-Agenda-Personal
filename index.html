@@ -1285,9 +1285,6 @@
     { id: "clima", name: "El Clima", items: ["Soleado", "Nublado", "Viento", "Lluvioso", "Trueno", "Relámpagos", "Granizos", "Arco Iris", "Nieve"] },
     { id: "ciclo_lunar", name: "Ciclo Lunar", items: ["Luna Nueva", "Luna Creciente", "Luna Llena", "Luna Menguante"] }
   ];
-  const BODY_MEASURES = ["Hombro", "Busto", "Busto Bajo", "Largo Brazo", "Ancho Brazo", "Muñeca", "Cintura", "Cadera", "Largo Pierna", "Entre Pierna", "Muslo", "Cabeza"];
-  const GARMENT_MEASURES = ["Largo Vestido", "Largo Polera", "Largo Falda", "Largo Short", "Largo Pantalones", "Largo Total", "Sosten", "Calzones", "Calcetines"];
-  const FOOTWEAR_MEASURES = ["Ancho", "Largo"];
   const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
 
   function createDefaultState() {
@@ -1743,7 +1740,7 @@
     }
   });
 
-  // --- SINCRONIZACIÓN FIREBASE RTDB (CORREGIDA) ---
+  // --- SINCRONIZACIÓN FIREBASE RTDB (CON LIMPIEZA DE CLAVES INVÁLIDAS) ---
   function normalizeDbUrl(url) {
     const cleaned = String(url || "").trim().replace(/\/+$/, "");
     if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) {
@@ -1755,6 +1752,21 @@
   function sanitizeRoom(room) {
     const cleaned = String(room || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
     return cleaned || DEFAULT_ROOM_KEY;
+  }
+
+  function sanitizeFirebasePayload(value) {
+    if (Array.isArray(value)) {
+      return value.map(sanitizeFirebasePayload);
+    }
+    if (value && typeof value === "object") {
+      const out = {};
+      Object.entries(value).forEach(([k, v]) => {
+        const safeKey = String(k || "_").replace(/[.$#[\]/]/g, "_");
+        out[safeKey] = sanitizeFirebasePayload(v);
+      });
+      return out;
+    }
+    return value;
   }
 
   function loadSyncCfg() {
@@ -1811,7 +1823,10 @@
     if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
     const ts = Number(state._updatedAt || Date.now());
-    const payload = { updatedAt: ts, state: Object.assign({}, state, { _updatedAt: ts }) };
+    const payload = sanitizeFirebasePayload({
+      updatedAt: ts,
+      state: Object.assign({}, state, { _updatedAt: ts })
+    });
     try {
       setSyncUi("busy", "Guardando...");
       const res = await fetch(endpoint, {
@@ -1819,10 +1834,17 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) {
+        const bodyTxt = await res.text().catch(() => "");
+        setSyncUi("err", "PUT " + res.status);
+        showError("Firebase rechazó escritura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
+        return;
+      }
+      hideError();
       setSyncUi("ok", "Sincronizado");
     } catch (err) {
-      setSyncUi("err", "Error de sync");
+      setSyncUi("err", "Red/CORS");
+      showError("Error de red al guardar en Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
     }
   }
 
@@ -1831,16 +1853,23 @@
     const endpoint = getRemoteEndpoint();
     try {
       const res = await fetch(endpoint, { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) {
+        const bodyTxt = await res.text().catch(() => "");
+        setSyncUi("err", "GET " + res.status);
+        showError("Firebase rechazó lectura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
+        return;
+      }
       const remote = await res.json();
       if (remote && typeof remote === "object" && remote.state) {
         applyRemotePayload(remote);
+        hideError();
         setSyncUi("ok", "Sincronizado");
       } else {
         await pushToCloud();
       }
     } catch (err) {
-      setSyncUi("err", "Error de sync");
+      setSyncUi("err", "Red/CORS");
+      showError("Error de red al leer Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
     }
   }
 
