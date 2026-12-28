@@ -1744,7 +1744,70 @@
   });
 
   // --- SINCRONIZACIÓN FIREBASE RTDB (CORREGIDA) ---
-            async function pushToCloud() {
+  function normalizeDbUrl(url) {
+    const cleaned = String(url || "").trim().replace(/\/+$/, "");
+    if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) {
+      return DEFAULT_FIREBASE_URL;
+    }
+    return cleaned;
+  }
+
+  function sanitizeRoom(room) {
+    const cleaned = String(room || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
+    return cleaned || DEFAULT_ROOM_KEY;
+  }
+
+  function loadSyncCfg() {
+    try {
+      const raw = localStorage.getItem(SYNC_CFG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          room: sanitizeRoom(parsed && parsed.room),
+          dbUrl: normalizeDbUrl(parsed && parsed.dbUrl),
+          enabled: true
+        };
+      }
+    } catch (_) {}
+    return { room: DEFAULT_ROOM_KEY, dbUrl: DEFAULT_FIREBASE_URL, enabled: true };
+  }
+
+  let syncCfg = loadSyncCfg();
+
+  function setSyncUi(kind, label) {
+    const dot = document.getElementById("syncDot");
+    const txt = document.getElementById("syncStatusText");
+    if (dot) dot.className = "sync-dot " + (kind || "");
+    if (txt) txt.textContent = label;
+  }
+
+  function getRemoteEndpoint() {
+    return normalizeDbUrl(syncCfg.dbUrl) + "/agendas/" + encodeURIComponent(sanitizeRoom(syncCfg.room)) + ".json";
+  }
+
+  function getRemotePayloadTs(remote) {
+    return Number((remote && (remote.updatedAt || (remote.state && remote.state._updatedAt))) || 0) || 0;
+  }
+
+  function applyRemotePayload(remote) {
+    if (!remote || typeof remote !== "object" || !remote.state) return false;
+    const remoteTs = getRemotePayloadTs(remote);
+    const localTs = Number(state._updatedAt || 0) || 0;
+    if (remoteTs <= localTs) return false;
+    isApplyingRemote = true;
+    try {
+      const merged = Object.assign({}, remote.state, { _updatedAt: remoteTs });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      state = loadState();
+      state._updatedAt = remoteTs;
+      renderAll();
+      return true;
+    } finally {
+      isApplyingRemote = false;
+    }
+  }
+
+  async function pushToCloud() {
     if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
     const ts = Number(state._updatedAt || Date.now());
@@ -1756,17 +1819,10 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) {
-        const bodyTxt = await res.text().catch(() => "");
-        setSyncUi("err", "PUT " + res.status);
-        showError("Firebase rechazó escritura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
-        return;
-      }
-      hideError();
+      if (!res.ok) throw new Error("HTTP " + res.status);
       setSyncUi("ok", "Sincronizado");
     } catch (err) {
-      setSyncUi("err", "Red/CORS");
-      showError("Error de red al guardar en Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
+      setSyncUi("err", "Error de sync");
     }
   }
 
@@ -1775,22 +1831,69 @@
     const endpoint = getRemoteEndpoint();
     try {
       const res = await fetch(endpoint, { cache: "no-store" });
-      if (!res.ok) {
-        const bodyTxt = await res.text().catch(() => "");
-        setSyncUi("err", "GET " + res.status);
-        showError("Firebase rechazó lectura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
-        return;
-      }
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const remote = await res.json();
       if (remote && typeof remote === "object" && remote.state) {
         applyRemotePayload(remote);
-        hideError();
         setSyncUi("ok", "Sincronizado");
       } else {
         await pushToCloud();
       }
     } catch (err) {
-      setSyncUi("err", "Red/CORS");
-      showError("Error de red al leer Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
+      setSyncUi("err", "Error de sync");
     }
   }
+
+  function scheduleCloudPush() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushToCloud, 500);
+  }
+
+  function startSyncLoop() {
+    clearInterval(pollTimer);
+    pullFromCloud();
+    pollTimer = setInterval(pullFromCloud, 8000);
+  }
+
+  function initSyncBar() {
+    const roomEl = document.getElementById("syncRoomInput");
+    const urlEl = document.getElementById("syncUrlInput");
+    const btnConnect = document.getElementById("syncConnectBtn");
+    const btnPull = document.getElementById("syncPullBtn");
+    const toggleBtn = document.getElementById("toggleSyncSettingsBtn");
+    const syncBarEl = document.getElementById("syncBar");
+
+    if (toggleBtn && syncBarEl) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = syncBarEl.style.display === "none";
+        syncBarEl.style.display = isHidden ? "flex" : "none";
+        toggleBtn.textContent = isHidden ? "Ocultar ajustes de sincronización" : "Mostrar ajustes de sincronización";
+      });
+    }
+    if (roomEl) roomEl.value = syncCfg.room;
+    if (urlEl) urlEl.value = syncCfg.dbUrl;
+
+    if (btnConnect) {
+      btnConnect.addEventListener("click", () => {
+        syncCfg = {
+          room: sanitizeRoom(roomEl ? roomEl.value : DEFAULT_ROOM_KEY),
+          dbUrl: normalizeDbUrl(urlEl ? urlEl.value : DEFAULT_FIREBASE_URL),
+          enabled: true
+        };
+        if (roomEl) roomEl.value = syncCfg.room;
+        if (urlEl) urlEl.value = syncCfg.dbUrl;
+        try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); } catch (_) {}
+        startSyncLoop();
+      });
+    }
+    if (btnPull) btnPull.addEventListener("click", pullFromCloud);
+
+    startSyncLoop();
+  }
+
+  initSyncBar();
+  renderAll();
+})();
+</script>
+</body>
+</html>
