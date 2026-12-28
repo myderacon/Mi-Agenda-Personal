@@ -224,4 +224,1676 @@
 
   .btn.sm {
     padding: 5px 9px;
-    font-size
+    font-size: 0.76rem;
+    border-radius: 8px;
+  }
+
+  .filter-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--accent-border);
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-chip.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  .tracker-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  table.tracker-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 440px;
+    font-size: 0.84rem;
+  }
+
+  table.tracker-table th,
+  table.tracker-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 8px;
+    text-align: center;
+  }
+
+  table.tracker-table th:first-child,
+  table.tracker-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: #FFFFFF;
+    text-align: left;
+    font-weight: 600;
+    z-index: 2;
+    border-right: 1px solid var(--line);
+    min-width: 150px;
+  }
+
+  table.tracker-table thead th {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .cat-header-row td {
+    background: #FFF3F7 !important;
+    color: var(--accent-text);
+    font-weight: 700;
+    text-align: left !important;
+  }
+
+  .heart-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .heart-svg {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.12s ease;
+  }
+
+  .heart-btn:active .heart-svg { transform: scale(0.88); }
+
+  .hair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .subtabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+
+  .subtab-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--accent-border);
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .subtab-btn.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  .measures-sheet {
+    border: 2px solid var(--accent-border);
+    border-radius: 18px;
+    background: var(--accent-soft);
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(136, 14, 79, 0.05);
+  }
+  .measures-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 720px) {
+    .measures-grid { grid-template-columns: 1fr; }
+  }
+  .measures-col {
+    border-right: 1.5px solid var(--accent-border);
+    display: flex;
+    flex-direction: column;
+  }
+  .measures-col:last-child { border-right: none; }
+  .measures-banner {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 0.96rem;
+    text-align: center;
+    padding: 8px 10px;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--accent-border);
+  }
+  .measures-cols-head {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr;
+    gap: 6px;
+    padding: 7px 12px;
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    border-bottom: 1px solid var(--line);
+    background: #FFF9FB;
+  }
+  .measures-cols-head span:not(:first-child) { text-align: center; }
+  .measure-row {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 12px;
+    border-bottom: 1px dotted var(--accent-border);
+    font-size: 0.84rem;
+  }
+  .measure-label {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    color: var(--ink);
+    font-size: 0.86rem;
+  }
+  .measure-cell {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-bottom: 1px dotted var(--accent-border);
+    padding-bottom: 1px;
+  }
+  .measure-cell input {
+    border: none !important;
+    background: transparent !important;
+    padding: 3px 4px !important;
+    font-size: 0.82rem !important;
+    text-align: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .measure-paren {
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .cal-dow {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+
+  .cal-day {
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    border-radius: 10px;
+    min-height: 54px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .cal-day:not(.empty):hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(194, 24, 91, 0.12);
+  }
+
+  .cal-day.empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+  }
+
+  .cal-tag-dot {
+    font-size: 0.66rem;
+    line-height: 1.2;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  .bday-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-top: 6px;
+    font-size: 0.84rem;
+  }
+
+  .bloom-card {
+    border: 1.5px solid var(--accent-border);
+    border-radius: 18px;
+    background: var(--accent-soft);
+    padding: 18px 16px;
+    box-shadow: 0 3px 12px rgba(136, 14, 79, 0.05);
+  }
+
+  .bloom-heading {
+    text-align: center;
+    margin: 0 0 14px;
+    color: var(--accent-text);
+  }
+
+  .bloom-year {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: block;
+  }
+
+  .bloom-phrase {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .bloom-row {
+    display: grid;
+    grid-template-columns: 28px 36px 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 7px 2px;
+    border-bottom: 1px dotted var(--accent-border);
+  }
+  .bloom-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    background: #FFFFFF;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.14s ease;
+  }
+  .bloom-check.done {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .bloom-row.done .bloom-num,
+  .bloom-row.done textarea {
+    text-decoration: line-through;
+    opacity: 0.65;
+  }
+
+  .bloom-num {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.98rem;
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .bloom-row textarea {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    resize: none;
+    overflow: hidden;
+    min-height: 30px;
+    width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .cap-card {
+    border: 1.5px solid var(--accent-border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--accent-soft);
+  }
+
+  .cap-header {
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-bottom: 1px solid var(--accent-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cap-title-script {
+    margin: 0;
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 1.18rem;
+    color: var(--accent-text);
+  }
+
+  .cap-rows {
+    padding: 6px 10px;
+  }
+
+  .cap-row {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 8px;
+    align-items: center;
+    border-bottom: 1px dotted var(--accent-border);
+    padding: 4px 0;
+  }
+
+  .cap-row label {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 0.84rem;
+    color: var(--accent-text);
+  }
+
+  .cap-row input {
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    font-size: 0.84rem;
+  }
+
+  .consumos-card {
+    position: relative;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 22px;
+    background: var(--accent-soft);
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.08);
+  }
+  .consumos-card::before {
+    content: "♡ ✿ ♡";
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .consumos-title {
+    margin: 0 0 12px;
+    text-align: center;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.22rem;
+    color: var(--accent-text);
+  }
+  .consumos-section-title {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 12px 0 6px;
+  }
+  .consumos-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  table.consumos-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 540px;
+    font-size: 0.8rem;
+  }
+  table.consumos-table th {
+    background: #FFF3F7;
+    color: var(--accent-text);
+    font-family: "Georgia", serif;
+    font-style: italic;
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--accent-border);
+    text-align: center;
+  }
+  table.consumos-table td {
+    padding: 4px 5px;
+    border-bottom: 1px dotted var(--accent-border);
+    vertical-align: middle;
+  }
+  table.consumos-table td.prod-name {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    color: var(--ink);
+    font-weight: 600;
+    padding-left: 8px;
+    white-space: nowrap;
+  }
+  .del-row-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    border-radius: 6px;
+  }
+  .del-row-btn:hover {
+    background: #FFF1F2;
+    color: #9F1239;
+  }
+  table.consumos-table input {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    background: transparent;
+    text-align: center;
+  }
+  table.consumos-table input:focus {
+    border-color: var(--accent-border);
+    background: #FFFFFF;
+    outline: none;
+  }
+  .compras-row {
+    display: grid;
+    grid-template-columns: 1fr 124px;
+    gap: 8px;
+    align-items: center;
+    border-bottom: 1px dotted var(--accent-border);
+    padding: 4px 2px;
+  }
+  .compras-row input {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+    border-radius: 7px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-top: 6px;
+    font-size: 0.84rem;
+  }
+
+  .task-item.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .status-banner {
+    display: none;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FFF3F7;
+    border: 1px solid var(--accent);
+    color: var(--accent-text);
+    font-size: 0.82rem;
+  }
+  .status-banner.visible { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--accent-soft);
+    backdrop-filter: blur(8px);
+    border-top: 2px solid var(--accent-border);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .nav-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 7px 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--accent-border);
+  }
+
+  .annual-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 780px) {
+    .annual-cal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .annual-cal-grid { grid-template-columns: 1fr; }
+  }
+  .annual-month-card {
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 8px;
+    background: #FFFFFF;
+  }
+  .annual-month-title {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    text-align: center;
+  }
+  .annual-month-card .cal-grid {
+    gap: 3px;
+    margin-top: 0;
+  }
+  .annual-month-card .cal-dow {
+    font-size: 0.64rem;
+    padding: 2px 0;
+  }
+  .annual-month-card .cal-day {
+    min-height: 42px;
+    padding: 3px 2px;
+    border-radius: 8px;
+    font-size: 0.68rem;
+    justify-content: flex-start;
+  }
+  .annual-month-card .cal-day.has-note {
+    min-height: 54px;
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .annual-month-card .cal-tag-dot {
+    font-size: 0.5rem;
+    line-height: 1.12;
+    padding: 1.5px 3.5px;
+    border-radius: 5px;
+    margin-top: 1px;
+    font-weight: 600;
+  }
+  .note-color-chip {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .cal-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(42, 25, 34, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .cal-modal-backdrop.open { display: flex; }
+  .cal-modal-card {
+    width: 100%;
+    max-width: 390px;
+    background: #FFFFFF;
+    border: 2px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  }
+  .cc-date-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .cc-date-pair input {
+    width: 34px !important;
+    padding: 3px 2px !important;
+    font-size: 0.74rem !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 6px !important;
+    background: #FFF9FB !important;
+  }
+  .cc-date-sep {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    user-select: none;
+  }
+  .compra-date-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .compra-date-pair input {
+    width: 42px !important;
+    padding: 3px 3px !important;
+    font-size: 0.76rem !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 6px !important;
+    background: #FFF9FB !important;
+    text-align: center;
+  }
+  .inline-add-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 8px;
+    background: #FFF9FB;
+    border-bottom: 1px solid var(--line);
+  }
+  .inline-add-bar input {
+    padding: 5px 8px !important;
+    font-size: 0.78rem !important;
+    border-radius: 8px !important;
+  }
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--accent-border);
+    font-size: 0.74rem;
+  }
+  .sync-bar input {
+    width: auto !important;
+    flex: 1 1 140px;
+    min-width: 110px;
+    padding: 4px 8px !important;
+    font-size: 0.75rem !important;
+    border-radius: 8px !important;
+  }
+  .sync-status {
+    font-weight: 700;
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  .sync-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #9E9E9E;
+    margin-right: 4px;
+  }
+  .sync-dot.ok { background: #2E7D32; }
+  .sync-dot.busy { background: #EF6C00; }
+  .sync-dot.err { background: #C62828; }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-top">
+    <h1 class="brand-title">♡ Mi diario personal y bienestar ✿</h1>
+  </div>
+  <div class="month-strip" id="monthStrip"></div>
+</header>
+
+<main class="main-container">
+  <div class="status-banner" id="statusBanner">
+    <span id="statusMessage"></span>
+    <button type="button" class="btn sm secondary" data-action="restore-view">Restaurar vista</button>
+  </div>
+
+  <!-- PESTAÑA 1: DIARIO Y HÁBITOS -->
+  <section class="tab-panel active" id="panel-hoy">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Fecha del día</h2>
+        <span class="badge" id="activeMonthBadge">Diciembre 2026</span>
+      </div>
+      <input type="date" id="activeDateInput" />
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Estado de ánimo</h2>
+        <span class="badge" id="moodValueBadge">Sin marcar</span>
+      </div>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div class="row-inline" style="margin-top:8px;">
+        <input type="text" id="newMoodInput" placeholder="Agregar estado de ánimo..." style="flex:1;" />
+        <button type="button" class="btn sm secondary" data-action="add-mood">Agregar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Mis Pasos (manual por día)</h2>
+        <span class="badge" id="stepsTotalMonthBadge">0 pasos/mes</span>
+      </div>
+      <div class="steps-box">
+        <input type="number" id="stepsInput" min="0" step="1" placeholder="Ej. 1459" />
+        <button type="button" class="btn" data-action="save-steps">Guardar pasos</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Registro</h2>
+        <span class="badge" id="trackerMonthBadge">Corazones</span>
+      </div>
+      <div class="filter-strip" id="trackerFilterStrip"></div>
+      <div class="tracker-wrap">
+        <table class="tracker-table" id="trackerTable"></table>
+      </div>
+      <div class="hair-grid" id="hairTrackerBox" style="display:none;">
+        <div>
+          <label for="hairLengthInput" style="font-size:0.78rem;font-weight:600;color:var(--muted);">Largo Actual (cm)</label>
+          <input type="number" id="hairLengthInput" step="0.1" placeholder="Ej. 45.5" />
+        </div>
+        <div>
+          <label for="hairGrowthInput" style="font-size:0.78rem;font-weight:600;color:var(--muted);">Ha Crecido (cm)</label>
+          <input type="number" id="hairGrowthInput" step="0.1" placeholder="Ej. 1.2" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cap-card">
+        <div class="cap-header">
+          <h2 class="cap-title-script">Signo Zodiacal · Capricornio</h2>
+          <span class="badge" id="capHoyBadge">Mensual</span>
+        </div>
+        <div class="cap-body">
+          <div class="cap-rows" id="capricornioRowsHoy"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="consumos-card">
+      <div class="card-head" style="margin-bottom:4px;">
+        <h2 class="consumos-title" style="margin:0;text-align:left;flex:1;">Control de Consumos de Productos</h2>
+        <span class="badge" id="consumosMonthBadge">Diciembre 2026</span>
+      </div>
+      <div id="consumosSectionsContainer"></div>
+
+      <div class="consumos-section-title">♡ Compras del Mes ♡</div>
+      <div class="compras-row" style="font-weight:700;color:var(--accent-text);font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
+        <span style="padding-left:6px;">Producto</span>
+        <span style="text-align:center;">Comprado</span>
+      </div>
+      <div id="comprasMesList"></div>
+      <div class="row-inline" style="margin-top:8px;">
+        <input type="text" id="newCompraInput" placeholder="Agregar producto a compras del mes..." style="flex:1;" />
+        <button type="button" class="btn sm secondary" data-action="add-compra">Agregar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Notas</h2>
+        <span class="badge" id="notesHoyBadge">Diciembre 2026</span>
+      </div>
+      <div class="row-inline">
+        <input type="text" id="newTaskInput" placeholder="Nueva tarea o recordatorio..." style="flex:1;" />
+        <button type="button" class="btn" data-action="add-task">Agregar</button>
+      </div>
+      <div id="tasksList"></div>
+      <textarea id="dayNotesInput" rows="5" placeholder="Notas libres del día y del mes..." style="margin-top:10px;"></textarea>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 2: ANUAL -->
+  <section class="tab-panel" id="panel-anual">
+    <div class="subtabs" id="annualSubtabs">
+      <button type="button" class="subtab-btn active" data-subtab="medidas">Medidas</button>
+      <button type="button" class="subtab-btn" data-subtab="metas">2027 · Florecer</button>
+      <button type="button" class="subtab-btn" data-subtab="calendario">Calendario Anual</button>
+    </div>
+
+    <div id="subtab-medidas" class="annual-subpanel">
+      <div class="measures-sheet">
+        <div class="measures-grid">
+          <div class="measures-col">
+            <div class="measures-banner">MEDIDAS CORPORALES</div>
+            <div class="measures-cols-head">
+              <span></span>
+              <span><input type="text" id="measureDatePrevBody" placeholder="Toma antigua" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+              <span><input type="text" id="measureDateCurrBody" placeholder="Toma actual" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+            </div>
+            <div id="bodyMeasuresList"></div>
+          </div>
+          <div class="measures-col">
+            <div class="measures-banner">MEDIDAS PRENDAS</div>
+            <div class="measures-cols-head">
+              <span></span>
+              <span><input type="text" id="measureDatePrevGarment" placeholder="Toma antigua" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+              <span><input type="text" id="measureDateCurrGarment" placeholder="Toma actual" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+            </div>
+            <div id="garmentMeasuresList"></div>
+            <div class="measures-banner" style="margin-top:auto;">MEDIDAS CALZADO</div>
+            <div class="measures-cols-head">
+              <span></span>
+              <span><input type="text" id="measureDatePrevFootwear" placeholder="Toma antigua" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+              <span><input type="text" id="measureDateCurrFootwear" placeholder="Toma actual" style="padding:3px 6px;font-size:0.74rem;text-align:center;font-weight:700;" /></span>
+            </div>
+            <div id="footwearMeasuresList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="subtab-metas" class="annual-subpanel" style="display:none;">
+      <div class="bloom-card">
+        <div class="bloom-heading">
+          <span class="bloom-year">2027:</span>
+          <span class="bloom-phrase">El año en que todo comienza a florecer</span>
+        </div>
+        <div id="bloomList"></div>
+      </div>
+    </div>
+
+    <div id="subtab-calendario" class="annual-subpanel" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Calendario Anual</h2>
+          <span class="badge" id="calYearBadge">2026</span>
+        </div>
+        <div class="annual-cal-grid" id="annualCalendarGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Eventos y notas del año</h2>
+          <span class="badge" id="annualNotesCountBadge">0 notas</span>
+        </div>
+        <div id="annualNotesSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 3: HISTORIAL -->
+  <section class="tab-panel" id="panel-historial">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Sincronización en la nube</h2>
+        <span class="badge"><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">Sync local</span></span>
+      </div>
+      <button type="button" class="btn sm secondary" id="toggleSyncSettingsBtn" style="margin-bottom:8px;">Mostrar ajustes de sincronización</button>
+      <div class="sync-bar" id="syncBar" style="display:none;margin-top:0;">
+        <input type="text" id="syncRoomInput" placeholder="Clave de sala (ej. Tam123)" />
+        <input type="text" id="syncUrlInput" placeholder="URL Firebase RTDB" />
+        <button type="button" class="btn sm" id="syncConnectBtn">Conectar</button>
+        <button type="button" class="btn sm secondary" id="syncPullBtn">Actualizar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Resumen y Respaldo</h2>
+        <span class="badge" id="historyMonthBadge">Diciembre 2026</span>
+      </div>
+      <p id="historySummaryText" style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);"></p>
+      <div class="row-inline">
+        <button type="button" class="btn" data-action="export-json">Exportar JSON</button>
+        <label class="btn secondary" style="cursor:pointer;">
+          Importar JSON
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn danger" data-action="clear-month">Limpiar mes</button>
+      </div>
+      <div id="stepsHistoryList" style="margin-top:12px;"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button type="button" class="nav-btn active" data-tab="hoy">Diario y Hábitos</button>
+  <button type="button" class="nav-btn" data-tab="anual">Anual</button>
+  <button type="button" class="nav-btn" data-tab="historial">Historial</button>
+</nav>
+
+<div class="cal-modal-backdrop" id="calNoteModal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+  <div class="cal-modal-card">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h3 class="card-title" id="calModalTitle">Editar fecha</h3>
+      <button type="button" class="btn sm secondary" id="calModalClose">×</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin:4px 0 12px;padding:8px 10px;border:1px solid var(--accent-border);border-radius:12px;background:#FFF9FB;">
+      <input type="color" id="newCustomColorHex" value="#E91E63" title="Elegir color" style="width:40px;height:32px;padding:0;border:1px solid var(--accent-border);border-radius:8px;background:transparent;cursor:pointer;" />
+      <input type="text" id="newCustomColorName" placeholder="Nueva etiqueta / color..." style="flex:1;padding:6px 9px;font-size:0.82rem;" />
+      <button type="button" class="btn sm secondary" id="calModalAddColor">+ Color</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+      <label style="font-size:0.82rem;font-weight:700;color:var(--ink);">Campos / eventos del día</label>
+      <button type="button" class="btn sm secondary" id="calModalAddEntry">+ Agregar campo</button>
+    </div>
+    <div id="calModalEntries" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;padding-right:2px;"></div>
+    <div class="row-inline" style="margin-top:12px;justify-content:space-between;">
+      <button type="button" class="btn sm danger" id="calModalDelete">Borrar todo</button>
+      <div class="row-inline">
+        <button type="button" class="btn sm secondary" id="calModalCancel">Cancelar</button>
+        <button type="button" class="btn sm" id="calModalSave">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "agenda_bienestar_v4";
+  const SYNC_CFG_KEY = "agenda_bienestar_sync_cfg_v1";
+  const DEFAULT_FIREBASE_URL = "https://mi-diario-personal-86401-default-rtdb.firebaseio.com";
+  const DEFAULT_ROOM_KEY = "Tam123";
+
+  const MONTHS = [
+    { name: "Enero", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
+    { name: "Febrero", accent: "#E64A19", soft: "#FBE9E7", border: "#FFAB91", text: "#BF360C" },
+    { name: "Marzo", accent: "#EF6C00", soft: "#FFF3E0", border: "#FFCC80", text: "#E65100" },
+    { name: "Abril", accent: "#689F38", soft: "#F1F8E9", border: "#C5E1A5", text: "#33691E" },
+    { name: "Mayo", accent: "#00796B", soft: "#E0F2F1", border: "#80CBC4", text: "#004D40" },
+    { name: "Junio", accent: "#00838F", soft: "#E0F7FA", border: "#80DEEA", text: "#006064" },
+    { name: "Julio", accent: "#0277BD", soft: "#E1F5FE", border: "#81D4FA", text: "#01579B" },
+    { name: "Agosto", accent: "#1565C0", soft: "#E3F2FD", border: "#90CAF9", text: "#0D47A1" },
+    { name: "Septiembre", accent: "#6A1B9A", soft: "#F3E5F5", border: "#CE93D8", text: "#4A148C" },
+    { name: "Octubre", accent: "#8E24AA", soft: "#F3E5F5", border: "#E1BEE7", text: "#6A1B9A" },
+    { name: "Noviembre", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
+    { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A1B4D" }
+  ];
+
+  const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
+  const MIS_ACTIVIDADES = [
+    "Salida", "Cine", "Mall", "Parque", "Gym", "Fiesta", "Bar", "Juntas",
+    "Conciertos", "Cerro", "Camping", "Caminatas", "Playa", "Viaje", "Desayuno",
+    "Almuerzo", "Once", "Cena", "Café", "Dulces", "Trámite", "Trabajo",
+    "Horas Extra", "Vacaciones", "Médico", "Exámenes", "Compras", "Pedidos"
+  ];
+  const CATEGORIES = [
+    { id: "actividades", name: "Mis Actividades", items: MIS_ACTIVIDADES },
+    { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
+    { id: "medicamentos", name: "Mis Medicamentos", items: ["Desloratadina", "Celecoxib", "Tensoliv", "Paracetamol", "Ibuprofeno", "Diclofenaco", "Ácido Mefenámico"] },
+    { id: "habitos", name: "Mis Hábitos", items: ["7 Horas de Sueño", "Levantarse Temprano", "SkinCare AM", "Tomar Agua 1.L", "Ir al Baño", "Comer Sano", "Tomar 10min De Sol", "Lectura", "Meditación", "Registro Diario", "SkinCare PM", "Ordenar la Pieza"] },
+    { id: "cabello", name: "Mi Cabello", items: ["Seco", "Opaco", "Frizz/Esponjado", "Con Brillo", "Suave/Hidratado", "Caída Normal", "Caída Excesiva", "Puntas Partidas", "Quebradizo", "Sano", "Sensible", "Picazón/Caspa", "Graso"] },
+    { id: "rostro", name: "Mi Rostro", items: ["Deshidratada", "Seca", "Mixta/Grasa", "Normal", "Áspera", "Luminosa", "Suave", "Acné", "Sensible", "Enrojecimiento", "Manchas", "Poros Dilatados", "Piel Calmada"] },
+    { id: "intimidad", name: "Mi Intimidad", items: ["Encuentros", "Protección", "Deseo"] },
+    { id: "sueno_energia", name: "Mi Sueño y Energía", items: ["Alta", "Estable", "Cansada", "Fatiga Física", "Agotadora", "Reparador", "Interrumpido", "Insomnio"] },
+    { id: "abdomen", name: "Mi Abdomen", items: ["Ligero", "Hinchado", "Pesado", "Gases", "Tensión Corporal", "Fatiga"] },
+    { id: "periodo", name: "Mi Periodo", items: ["Periodo", "Flujo Bajo", "Flujo Medio", "Flujo Alto", "Ovulando", "Sin Periodo"] },
+    { id: "autocuidado", name: "Mi Autocuidado", items: ["Corte de Pelo", "Tratamiento Capilar", "Aceite Capilar", "Uñas", "Pestañas", "Depilación", "Mascarilla Facial", "Mascarilla Capilar", "Exfoliación", "Otros"] },
+    { id: "clima", name: "El Clima", items: ["Soleado", "Nublado", "Viento", "Lluvioso", "Trueno", "Relámpagos", "Granizos", "Arco Iris", "Nieve"] },
+    { id: "ciclo_lunar", name: "Ciclo Lunar", items: ["Luna Nueva", "Luna Creciente", "Luna Llena", "Luna Menguante"] }
+  ];
+  const BODY_MEASURES = ["Hombro", "Busto", "Busto Bajo", "Largo Brazo", "Ancho Brazo", "Muñeca", "Cintura", "Cadera", "Largo Pierna", "Entre Pierna", "Muslo", "Cabeza"];
+  const GARMENT_MEASURES = ["Largo Vestido", "Largo Polera", "Largo Falda", "Largo Short", "Largo Pantalones", "Largo Total", "Sosten", "Calzones", "Calcetines"];
+  const FOOTWEAR_MEASURES = ["Ancho", "Largo"];
+  const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
+
+  function createDefaultState() {
+    return {
+      activeYear: 2026,
+      activeMonth: 11,
+      activeDate: "2026-12-27",
+      activeTab: "hoy",
+      activeSubtab: "medidas",
+      activeFilter: "all",
+      days: { "2026-12-27": { mood: "Tranquila", steps: 1459, notes: "", tasks: [] } },
+      months: {},
+      customTrackers: [],
+      customCategoryItems: {},
+      customMoods: [],
+      customConsumosItems: {},
+      deletedConsumosItems: {},
+      deletedCategoryItems: {},
+      customMeasures: { body: [], garment: [], footwear: [] },
+      customCapricornio: [],
+      customColors: [],
+      annual: {
+        revision: "",
+        measures: { body: {}, garment: {} },
+        bloom2027: Array.from({ length: 13 }, () => ""),
+        bloom2027Done: Array.from({ length: 13 }, () => false),
+        goals: [],
+        birthdays: [],
+        extras: { consumos: "", estampillas: "", entretenimiento: "", stamps: [] }
+      }
+    };
+  }
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      const parsed = JSON.parse(raw);
+      const base = createDefaultState();
+      const annualParsed = parsed.annual || {};
+      const bloomArr = Array.isArray(annualParsed.bloom2027)
+        ? Array.from({ length: 13 }, (_, i) => annualParsed.bloom2027[i] || "")
+        : Array.from({ length: 13 }, (_, i) => (Array.isArray(annualParsed.goals) && annualParsed.goals[i]) || "");
+      const bloomDoneArr = Array.isArray(annualParsed.bloom2027Done)
+        ? Array.from({ length: bloomArr.length }, (_, i) => !!annualParsed.bloom2027Done[i])
+        : Array.from({ length: bloomArr.length }, () => false);
+      return {
+        ...base,
+        ...parsed,
+        days: parsed.days && typeof parsed.days === "object" ? parsed.days : base.days,
+        months: parsed.months && typeof parsed.months === "object" ? parsed.months : {},
+        customTrackers: Array.isArray(parsed.customTrackers) ? parsed.customTrackers : [],
+        customCategoryItems: parsed.customCategoryItems && typeof parsed.customCategoryItems === "object" ? parsed.customCategoryItems : {},
+        customMoods: Array.isArray(parsed.customMoods) ? parsed.customMoods : [],
+        customConsumosItems: parsed.customConsumosItems && typeof parsed.customConsumosItems === "object" ? parsed.customConsumosItems : {},
+        deletedConsumosItems: parsed.deletedConsumosItems && typeof parsed.deletedConsumosItems === "object" ? parsed.deletedConsumosItems : {},
+        deletedCategoryItems: parsed.deletedCategoryItems && typeof parsed.deletedCategoryItems === "object" ? parsed.deletedCategoryItems : {},
+        customMeasures: {
+          body: Array.isArray(parsed.customMeasures && parsed.customMeasures.body) ? parsed.customMeasures.body : [],
+          garment: Array.isArray(parsed.customMeasures && parsed.customMeasures.garment) ? parsed.customMeasures.garment : [],
+          footwear: Array.isArray(parsed.customMeasures && parsed.customMeasures.footwear) ? parsed.customMeasures.footwear : []
+        },
+        customCapricornio: Array.isArray(parsed.customCapricornio) ? parsed.customCapricornio : [],
+        customColors: Array.isArray(parsed.customColors) ? parsed.customColors : [],
+        annual: {
+          ...base.annual,
+          ...annualParsed,
+          measures: {
+            body: (annualParsed.measures && annualParsed.measures.body) || {},
+            garment: (annualParsed.measures && annualParsed.measures.garment) || {},
+            footwear: (annualParsed.measures && annualParsed.measures.footwear) || {}
+          },
+          bloom2027: bloomArr,
+          bloom2027Done: bloomDoneArr,
+          goals: Array.isArray(annualParsed.goals) ? annualParsed.goals : [],
+          birthdays: Array.isArray(annualParsed.birthdays) ? annualParsed.birthdays : [],
+          extras: {
+            ...base.annual.extras,
+            ...(annualParsed.extras || {}),
+            stamps: Array.isArray(annualParsed.extras && annualParsed.extras.stamps) ? annualParsed.extras.stamps : []
+          }
+        }
+      };
+    } catch (err) {
+      showError("No se pudo leer el almacenamiento local. Se usará una vista segura.");
+      return createDefaultState();
+    }
+  }
+
+  let isApplyingRemote = false;
+  let syncSeq = 0;
+  let pushTimer = null;
+  let pollTimer = null;
+
+  function saveState() {
+    state._updatedAt = Date.now() + (++syncSeq % 1000) * 0.001;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      showError("No se pudo guardar en localStorage.");
+    }
+    if (!isApplyingRemote) {
+      scheduleCloudPush();
+    }
+  }
+
+  function showError(msg) {
+    const banner = document.getElementById("statusBanner");
+    const text = document.getElementById("statusMessage");
+    if (banner && text) {
+      text.textContent = msg;
+      banner.classList.add("visible");
+    }
+  }
+
+  function hideError() {
+    const banner = document.getElementById("statusBanner");
+    if (banner) banner.classList.remove("visible");
+  }
+
+  function ymKey(year, monthIdx) {
+    return year + "-" + String(monthIdx + 1).padStart(2, "0");
+  }
+
+  function ensureMonthData(key) {
+    if (!state.months[key]) {
+      state.months[key] = {
+        hearts: {},
+        hair: { length: "", growth: "" },
+        calendar: {},
+        calendarNotes: {},
+        capricornio: {},
+        customCategoryItems: {},
+        deletedCategoryItems: {}
+      };
+    }
+    const md = state.months[key];
+    if (!md.customCategoryItems || typeof md.customCategoryItems !== "object") md.customCategoryItems = {};
+    if (!md.deletedCategoryItems || typeof md.deletedCategoryItems !== "object") md.deletedCategoryItems = {};
+    return md;
+  }
+
+  function ensureDayData(dateKey) {
+    if (!state.days[dateKey]) {
+      state.days[dateKey] = { mood: "", steps: 0, notes: "", tasks: [] };
+    }
+    if (!Array.isArray(state.days[dateKey].tasks)) state.days[dateKey].tasks = [];
+    return state.days[dateKey];
+  }
+
+  function buildMonthPattern(accentHex, softHex) {
+    const c = encodeURIComponent(accentHex);
+    const s = encodeURIComponent(softHex);
+    const svg =
+      "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>" +
+        "<g fill='none' stroke='" + c + "' stroke-opacity='0.22' stroke-width='1.15'>" +
+          "<circle cx='38' cy='28' r='5.5'/><circle cx='38' cy='46' r='5.5'/><circle cx='29' cy='37' r='5.5'/><circle cx='47' cy='37' r='5.5'/>" +
+          "<circle cx='38' cy='37' r='3.5' fill='" + s + "' fill-opacity='0.85'/>" +
+          "<path d='M118 106c-4.5-5.5-13-5.5-16.5 0-3.5 5.5 1 13 8.25 19.5 7.25-6.5 11.75-14 8.25-19.5z' fill='" + s + "' fill-opacity='0.75'/>" +
+        "</g>" +
+      "</svg>";
+    return "url(\"data:image/svg+xml," + svg.replace(/"/g, "'") + "\")";
+  }
+
+  function applyPalette() {
+    const m = MONTHS[state.activeMonth] || MONTHS[11];
+    const root = document.documentElement;
+    root.style.setProperty("--accent", m.accent);
+    root.style.setProperty("--accent-soft", m.soft);
+    root.style.setProperty("--accent-border", m.border);
+    root.style.setProperty("--accent-text", m.text);
+    root.style.setProperty("--bg", "#FFFFFF");
+    root.style.setProperty("--bg-pattern", buildMonthPattern(m.accent, "#FFFFFF"));
+    const badge = document.getElementById("activeMonthBadge");
+    if (badge) badge.textContent = m.name + " " + state.activeYear;
+    const histBadge = document.getElementById("historyMonthBadge");
+    if (histBadge) histBadge.textContent = m.name + " " + state.activeYear;
+  }
+
+  function heartSvg(filled) {
+    const fill = filled ? "var(--accent)" : "none";
+    return '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + fill + '" stroke="var(--accent)" stroke-width="1.8"/></svg>';
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+  }
+  function escapeAttr(str) { return escapeHtml(str); }
+
+  function renderAll() {
+    applyPalette();
+    renderMonthStrip();
+    renderTabs();
+    renderHoy();
+    renderTrackers();
+    renderConsumosControl();
+    renderAnnual();
+    renderHistory();
+  }
+
+  function renderMonthStrip() {
+    const strip = document.getElementById("monthStrip");
+    if (!strip) return;
+    strip.innerHTML = MONTHS.map((m, idx) =>
+      '<button type="button" class="month-pill ' + (idx === state.activeMonth ? "active" : "") + '" data-action="select-month" data-month="' + idx + '">' + m.name + "</button>"
+    ).join("");
+  }
+
+  function renderTabs() {
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.activeTab));
+    document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === "panel-" + state.activeTab));
+  }
+
+  const CONSUMOS_SECTIONS = [
+    { id: "higiene", title: "Higiene y Baño", items: ["Shampoo", "Acondicionador", "Mascarilla", "Jabón Cuerpo", "Jabón Rostro", "Esponja", "Pasta de Dientes", "Cepillo de Dientes", "Enjuague Bucal", "Toallas Húmedas", "Papel Higiénico", "Papel Rostro", "Desodorante"] },
+    { id: "facial", title: "Cuidado Facial", items: ["Desmaquillante", "Limpiador", "Tónico", "Serum", "Crema", "Protector Solar", "Exfoliante", "Pétalos"] },
+    { id: "maquillaje_cabello", title: "Maquillaje y Cabello", items: ["Máscara Pestañas", "Rubor", "Labial", "Termoprotector", "Crema", "Aceite", "Otros"] },
+    { id: "cuerpo", title: "Cuerpo", items: ["Crema", "C. Reafirmante", "Exfoliante", "Perfumes", "Otros"] },
+    { id: "cuidado_intimo", title: "Cuidado Íntimo", items: ["Protectores Diarios", "Toallas Higiénicas", "Otros"] }
+  ];
+
+  function createDefaultConsumosMonth() {
+    const rows = {};
+    CONSUMOS_SECTIONS.forEach(sec => {
+      const extraSec = (state.customConsumosItems && Array.isArray(state.customConsumosItems[sec.id])) ? state.customConsumosItems[sec.id] : [];
+      [...sec.items, ...extraSec].forEach((item, idx) => {
+        rows[sec.id + "::" + idx + "::" + item] = { frecuencia: "", inicio: "", termino: "", duracion: "" };
+      });
+    });
+    return { rows, reponer: Array.from({ length: 24 }, () => ({ checked: false, text: "" })), compras: Array.from({ length: 12 }, () => ({ producto: "", comprado: "" })) };
+  }
+
+  function ensureConsumosMonth(monthData) {
+    const def = createDefaultConsumosMonth();
+    if (!monthData.consumosControl || typeof monthData.consumosControl !== "object") {
+      monthData.consumosControl = def;
+      return monthData.consumosControl;
+    }
+    const cc = monthData.consumosControl;
+    cc.rows = Object.assign({}, def.rows, cc.rows || {});
+    cc.reponer = Array.from({ length: 24 }, (_, i) => ({ checked: !!(cc.reponer && cc.reponer[i] && cc.reponer[i].checked), text: (cc.reponer && cc.reponer[i] && cc.reponer[i].text) || "" }));
+    cc.compras = (Array.isArray(cc.compras) && cc.compras.length ? cc.compras : Array.from({ length: 12 }, () => ({}))).map(item => ({ producto: (item && item.producto) || "", comprado: (item && item.comprado) || "" }));
+    return cc;
+  }
+
+  function renderConsumosControl() {
+    const mKey = ymKey(state.activeYear, state.activeMonth);
+    const monthData = ensureMonthData(mKey);
+    const cc = ensureConsumosMonth(monthData);
+    const badge = document.getElementById("consumosMonthBadge");
+    if (badge) badge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
+
+    const container = document.getElementById("consumosSectionsContainer");
+    if (container) {
+      let html = "";
+      CONSUMOS_SECTIONS.forEach(sec => {
+        html += '<div class="consumos-section-title">' + escapeHtml(sec.title) + "</div><div class='consumos-wrap'><table class='consumos-table'><thead><tr><th style='text-align:left;padding-left:8px;'>Producto</th><th>Frecuencia</th><th>Inicio</th><th>Término</th><th>Cuánto Duró?</th><th></th></tr></thead><tbody>";
+        const extraSec = (state.customConsumosItems && Array.isArray(state.customConsumosItems[sec.id])) ? state.customConsumosItems[sec.id] : [];
+        const deletedSec = (state.deletedConsumosItems && Array.isArray(state.deletedConsumosItems[sec.id])) ? state.deletedConsumosItems[sec.id] : [];
+        [...sec.items, ...extraSec].forEach((item, idx) => {
+          const key = sec.id + "::" + idx + "::" + item;
+          if (deletedSec.includes(key)) return;
+          const row = cc.rows[key] || { frecuencia: "", inicio: "", termino: "", duracion: "" };
+          const [iniD = "", iniM = ""] = String(row.inicio || "").split("/");
+          const [termD = "", termM = ""] = String(row.termino || "").split("/");
+          html += '<tr><td class="prod-name">' + escapeHtml(item) + '</td>' +
+            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="frecuencia" value="' + escapeAttr(row.frecuencia) + '" placeholder="-" /></td>' +
+            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniM) + '" placeholder="MM" /></div></td>' +
+            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termM) + '" placeholder="MM" /></div></td>' +
+            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(row.duracion) + '" placeholder="-" /></td>' +
+            '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '">×</button></td></tr>';
+        });
+        html += "</tbody></table></div>";
+      });
+      container.innerHTML = html;
+    }
+
+    const compList = document.getElementById("comprasMesList");
+    if (compList) {
+      compList.innerHTML = cc.compras.map((item, idx) => {
+        const [cD = "", cM = ""] = String(item.comprado || "").split("/");
+        return '<div class="compras-row"><input type="text" data-compra-idx="' + idx + '" data-compra-field="producto" value="' + escapeAttr(item.producto) + '" placeholder="Producto..." /><div class="compra-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cM) + '" placeholder="MM" /></div></div>';
+      }).join("");
+    }
+  }
+
+  function renderHoy() {
+    const day = ensureDayData(state.activeDate);
+    const dateInput = document.getElementById("activeDateInput");
+    if (dateInput) dateInput.value = state.activeDate;
+
+    const moodGrid = document.getElementById("moodGrid");
+    const moodBadge = document.getElementById("moodValueBadge");
+    if (moodBadge) moodBadge.textContent = day.mood || "Sin marcar";
+    const allMoods = [...DEFAULT_MOODS, ...(state.customMoods || [])];
+    if (moodGrid) {
+      moodGrid.innerHTML = allMoods.map(m => '<button type="button" class="mood-btn ' + (day.mood === m ? "active" : "") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>").join("");
+    }
+
+    const stepsInput = document.getElementById("stepsInput");
+    if (stepsInput) stepsInput.value = day.steps ? String(day.steps) : "";
+
+    const prefix = ymKey(state.activeYear, state.activeMonth);
+    const monthSteps = Object.entries(state.days).filter(([k]) => k.startsWith(prefix)).reduce((acc, [, v]) => acc + (Number(v && v.steps) || 0), 0);
+    const stepsBadge = document.getElementById("stepsTotalMonthBadge");
+    if (stepsBadge) stepsBadge.textContent = monthSteps.toLocaleString("es-CL") + " pasos/mes";
+
+    renderCapricornioInto("capricornioRowsHoy", "capHoyBadge");
+
+    const tasksList = document.getElementById("tasksList");
+    if (tasksList) {
+      tasksList.innerHTML = day.tasks.map((t, i) => '<div class="task-item ' + (t.done ? "done" : "") + '"><span data-action="toggle-task" data-index="' + i + '" style="cursor:pointer;flex:1;">' + escapeHtml(t.text) + '</span><button type="button" class="btn sm danger" data-action="delete-task" data-index="' + i + '">×</button></div>').join("");
+    }
+    const notesInput = document.getElementById("dayNotesInput");
+    if (notesInput) notesInput.value = day.notes || "";
+  }
+
+  function renderTrackers() {
+    const filterStrip = document.getElementById("trackerFilterStrip");
+    if (filterStrip) {
+      filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...CATEGORIES].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
+    }
+    const mKey = ymKey(state.activeYear, state.activeMonth);
+    const monthData = ensureMonthData(mKey);
+    const daysInMonth = new Date(state.activeYear, state.activeMonth + 1, 0).getDate();
+    const table = document.getElementById("trackerTable");
+    if (!table) return;
+    const visibleCats = state.activeFilter === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === state.activeFilter);
+    let html = "<thead><tr><th>Ítem</th>" + Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") + "</tr></thead><tbody>";
+    visibleCats.forEach(cat => {
+      html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
+      cat.items.forEach(item => {
+        const key = cat.id + "::" + item;
+        const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
+        html += '<tr><td>' + escapeHtml(item) + '</td>' + Array.from({ length: daysInMonth }, (_, i) => '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(!!vals[i]) + "</button></td>").join("") + "</tr>";
+      });
+    });
+    table.innerHTML = html + "</tbody>";
+  }
+
+  function renderAnnual() {
+    document.querySelectorAll(".subtab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
+    document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
+    renderAnnualCalendar();
+  }
+
+  function renderAnnualCalendar() {
+    const grid = document.getElementById("annualCalendarGrid");
+    if (!grid) return;
+    const dows = ["L", "M", "M", "J", "V", "S", "D"];
+    let html = "";
+    MONTHS.forEach((m, mIdx) => {
+      const mKey = ymKey(state.activeYear, mIdx);
+      const monthData = ensureMonthData(mKey);
+      const notesMap = monthData.calendarNotes || {};
+      const firstDay = new Date(state.activeYear, mIdx, 1).getDay();
+      const offset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(state.activeYear, mIdx + 1, 0).getDate();
+      html += '<div class="annual-month-card"><h3 class="annual-month-title">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow">' + d + "</div>").join("");
+      for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const raw = notesMap[d];
+        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr(it.color || "#C2185B") + ';">' + escapeHtml(it.text || "") + "</span>").join("") + "</button>";
+      }
+      html += "</div></div>";
+    });
+    grid.innerHTML = html;
+  }
+
+  function renderCapricornioInto(containerId, badgeId) {
+    const mKey = ymKey(state.activeYear, state.activeMonth);
+    const monthData = ensureMonthData(mKey);
+    const badge = document.getElementById(badgeId);
+    if (badge) badge.textContent = MONTHS[state.activeMonth].name + " " + state.activeYear;
+    const rows = document.getElementById(containerId);
+    if (!rows) return;
+    rows.innerHTML = CAPRICORN_FIELDS.map(field => '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(monthData.capricornio[field] || "") + '" placeholder="············" /></div>').join("");
+  }
+
+  function renderHistory() {
+    const prefix = ymKey(state.activeYear, state.activeMonth);
+    const monthData = ensureMonthData(prefix);
+    const heartsCount = Object.values(monthData.hearts || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.filter(Boolean).length : 0), 0);
+    const stepEntries = Object.entries(state.days).filter(([k, v]) => k.startsWith(prefix) && Number(v && v.steps) > 0).sort(([a], [b]) => a.localeCompare(b));
+    const totalSteps = stepEntries.reduce((acc, [, v]) => acc + Number(v.steps), 0);
+    const summary = document.getElementById("historySummaryText");
+    if (summary) summary.textContent = "Corazones marcados este mes: " + heartsCount + " · Pasos acumulados: " + totalSteps.toLocaleString("es-CL") + ".";
+    const list = document.getElementById("stepsHistoryList");
+    if (list) list.innerHTML = stepEntries.map(([date, v]) => '<div class="bday-item"><span>' + date + "</span><strong>" + Number(v.steps).toLocaleString("es-CL") + " pasos</strong></div>").join("");
+  }
+
+  document.addEventListener("click", (e) => {
+    const tabBtn = e.target.closest(".nav-btn");
+    if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); return; }
+    const subBtn = e.target.closest(".subtab-btn");
+    if (subBtn) { state.activeSubtab = subBtn.dataset.subtab; saveState(); renderAnnual(); return; }
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    const action = el.dataset.action;
+    if (action === "select-month") {
+      state.activeMonth = Number(el.dataset.month);
+      state.activeDate = ymKey(state.activeYear, state.activeMonth) + "-01";
+      saveState(); renderAll();
+    } else if (action === "set-mood") {
+      const day = ensureDayData(state.activeDate);
+      day.mood = day.mood === el.dataset.mood ? "" : el.dataset.mood;
+      saveState(); renderHoy();
+    } else if (action === "save-steps") {
+      const input = document.getElementById("stepsInput");
+      ensureDayData(state.activeDate).steps = Math.max(0, parseInt((input && input.value) || "0", 10) || 0);
+      saveState(); renderHoy(); renderHistory();
+    } else if (action === "set-filter") {
+      state.activeFilter = el.dataset.filter; renderTrackers();
+    } else if (action === "toggle-heart") {
+      const monthData = ensureMonthData(ymKey(state.activeYear, state.activeMonth));
+      const key = el.dataset.key;
+      const slot = Number(el.dataset.slot);
+      const daysInMonth = new Date(state.activeYear, state.activeMonth + 1, 0).getDate();
+      const arr = Array.from({ length: daysInMonth }, (_, i) => !!(monthData.hearts[key] && monthData.hearts[key][i]));
+      arr[slot] = !arr[slot];
+      monthData.hearts[key] = arr;
+      saveState(); renderTrackers(); renderHistory();
+    } else if (action === "add-task") {
+      const input = document.getElementById("newTaskInput");
+      const val = (input && input.value || "").trim();
+      if (!val) return;
+      ensureDayData(state.activeDate).tasks.push({ text: val, done: false });
+      input.value = "";
+      saveState(); renderHoy();
+    } else if (action === "toggle-task") {
+      const day = ensureDayData(state.activeDate);
+      const t = day.tasks[Number(el.dataset.index)];
+      if (t) { t.done = !t.done; saveState(); renderHoy(); }
+    } else if (action === "delete-task") {
+      ensureDayData(state.activeDate).tasks.splice(Number(el.dataset.index), 1);
+      saveState(); renderHoy();
+    } else if (action === "export-json") {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "mi_diario_bienestar_respaldo.json"; a.click();
+      URL.revokeObjectURL(url);
+    } else if (action === "clear-month") {
+      const mKey = ymKey(state.activeYear, state.activeMonth);
+      delete state.months[mKey];
+      Object.keys(state.days).forEach(k => { if (k.startsWith(mKey)) delete state.days[k]; });
+      saveState(); renderAll();
+    } else if (action === "restore-view") {
+      hideError(); state.activeTab = "hoy"; state.activeFilter = "all"; renderAll();
+    }
+  });
+
+  // --- SINCRONIZACIÓN FIREBASE RTDB (CORREGIDA) ---
+  function normalizeDbUrl(url) {
+    const cleaned = String(url || "").trim().replace(/\/+$/, "");
+    if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) {
+      return DEFAULT_FIREBASE_URL;
+    }
+    return cleaned;
+  }
+
+  function sanitizeRoom(room) {
+    const cleaned = String(room || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
+    return cleaned || DEFAULT_ROOM_KEY;
+  }
+
+  function loadSyncCfg() {
+    try {
+      const raw = localStorage.getItem(SYNC_CFG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          room: sanitizeRoom(parsed && parsed.room),
+          dbUrl: normalizeDbUrl(parsed && parsed.dbUrl),
+          enabled: true
+        };
+      }
+    } catch (_) {}
+    return { room: DEFAULT_ROOM_KEY, dbUrl: DEFAULT_FIREBASE_URL, enabled: true };
+  }
+
+  let syncCfg = loadSyncCfg();
+
+  function setSyncUi(kind, label) {
+    const dot = document.getElementById("syncDot");
+    const txt = document.getElementById("syncStatusText");
+    if (dot) dot.className = "sync-dot " + (kind || "");
+    if (txt) txt.textContent = label;
+  }
+
+  function getRemoteEndpoint() {
+    return normalizeDbUrl(syncCfg.dbUrl) + "/agendas/" + encodeURIComponent(sanitizeRoom(syncCfg.room)) + ".json";
+  }
+
+  function getRemotePayloadTs(remote) {
+    return Number((remote && (remote.updatedAt || (remote.state && remote.state._updatedAt))) || 0) || 0;
+  }
+
+  function applyRemotePayload(remote) {
+    if (!remote || typeof remote !== "object" || !remote.state) return false;
+    const remoteTs = getRemotePayloadTs(remote);
+    const localTs = Number(state._updatedAt || 0) || 0;
+    if (remoteTs <= localTs) return false;
+    isApplyingRemote = true;
+    try {
+      const merged = Object.assign({}, remote.state, { _updatedAt: remoteTs });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      state = loadState();
+      state._updatedAt = remoteTs;
+      renderAll();
+      return true;
+    } finally {
+      isApplyingRemote = false;
+    }
+  }
+
+  async function pushToCloud() {
+    if (!syncCfg.enabled) return;
+    const endpoint = getRemoteEndpoint();
+    const ts = Number(state._updatedAt || Date.now());
+    const payload = { updatedAt: ts, state: Object.assign({}, state, { _updatedAt: ts }) };
+    try {
+      setSyncUi("busy", "Guardando...");
+      const res = await fetch(endpoint, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setSyncUi("ok", "Sincronizado");
+    } catch (err) {
+      setSyncUi("err", "Error de sync");
+    }
+  }
+
+  async function pullFromCloud() {
+    if (!syncCfg.enabled) return;
+    const endpoint = getRemoteEndpoint();
+    try {
+      const res = await fetch(endpoint, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const remote = await res.json();
+      if (remote && typeof remote === "object" && remote.state) {
+        applyRemotePayload(remote);
+        setSyncUi("ok", "Sincronizado");
+      } else {
+        await pushToCloud();
+      }
+    } catch (err) {
+      setSyncUi("err", "Error de sync");
+    }
+  }
+
+  function scheduleCloudPush() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushToCloud, 500);
+  }
+
+  function startSyncLoop() {
+    clearInterval(pollTimer);
+    pullFromCloud();
+    pollTimer = setInterval(pullFromCloud, 8000);
+  }
+
+  function initSyncBar() {
+    const roomEl = document.getElementById("syncRoomInput");
+    const urlEl = document.getElementById("syncUrlInput");
+    const btnConnect = document.getElementById("syncConnectBtn");
+    const btnPull = document.getElementById("syncPullBtn");
+    const toggleBtn = document.getElementById("toggleSyncSettingsBtn");
+    const syncBarEl = document.getElementById("syncBar");
+
+    if (toggleBtn && syncBarEl) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = syncBarEl.style.display === "none";
+        syncBarEl.style.display = isHidden ? "flex" : "none";
+        toggleBtn.textContent = isHidden ? "Ocultar ajustes de sincronización" : "Mostrar ajustes de sincronización";
+      });
+    }
+    if (roomEl) roomEl.value = syncCfg.room;
+    if (urlEl) urlEl.value = syncCfg.dbUrl;
+
+    if (btnConnect) {
+      btnConnect.addEventListener("click", () => {
+        syncCfg = {
+          room: sanitizeRoom(roomEl ? roomEl.value : DEFAULT_ROOM_KEY),
+          dbUrl: normalizeDbUrl(urlEl ? urlEl.value : DEFAULT_FIREBASE_URL),
+          enabled: true
+        };
+        if (roomEl) roomEl.value = syncCfg.room;
+        if (urlEl) urlEl.value = syncCfg.dbUrl;
+        try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); } catch (_) {}
+        startSyncLoop();
+      });
+    }
+    if (btnPull) btnPull.addEventListener("click", pullFromCloud);
+
+    startSyncLoop();
+  }
+
+  initSyncBar();
+  renderAll();
+})();
+</script>
+</body>
+</html>
