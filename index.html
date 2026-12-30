@@ -329,6 +329,32 @@
 
   .heart-btn:active .heart-svg { transform: scale(0.88); }
 
+  .tracker-add-box {
+    margin-top: 10px;
+  }
+  .tracker-add-head {
+    margin-bottom: 6px;
+  }
+  .tracker-add-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .tracker-add-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+  .tracker-add-row .btn {
+    flex: 0 0 auto;
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
   .hair-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1036,6 +1062,16 @@
   .sync-dot.busy { background: #EF6C00; }
   .sync-dot.err { background: #C62828; }
 
+  .storage-path-box {
+    background: #FFFFFF;
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
   .cal-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1090,6 +1126,10 @@
 <header class="app-header">
   <div class="header-top">
     <h1 class="brand-title">♡ Mi diario personal y bienestar ✿</h1>
+    <div class="row-inline" style="gap:6px;">
+      <span class="badge" id="saveLocationBadge">Local · Tam123</span>
+      <button type="button" class="btn sm" id="saveNowBtn">Guardar ahora</button>
+    </div>
   </div>
   <div class="month-strip" id="monthStrip"></div>
 </header>
@@ -1141,10 +1181,14 @@
       <div class="tracker-wrap">
         <table class="tracker-table" id="trackerTable"></table>
       </div>
-      <div class="row-inline" style="margin-top:8px;">
-        <span class="badge" id="trackerTargetCatBadge">En: Mis Actividades</span>
-        <input type="text" id="newTrackerItemInput" placeholder="Agregar nuevo registro..." style="flex:1;" />
-        <button type="button" class="btn sm secondary" data-action="add-tracker-item">Agregar</button>
+      <div class="tracker-add-box">
+        <div class="tracker-add-head">
+          <span class="badge" id="trackerTargetCatBadge">En: Mis Actividades</span>
+        </div>
+        <div class="tracker-add-row">
+          <input type="text" id="newTrackerItemInput" placeholder="Agregar nuevo registro..." />
+          <button type="button" class="btn secondary" data-action="add-tracker-item">Agregar</button>
+        </div>
       </div>
       <div class="hair-grid" id="hairTrackerBox" style="display:none;">
         <div class="hair-box-title">Registro de Mi Cabello (mensual)</div>
@@ -1294,6 +1338,7 @@
           <h2 class="card-title">Sincronización en la nube</h2>
           <span class="badge"><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">Sync local</span></span>
         </div>
+        <div class="storage-path-box" id="storageLocationsBox"></div>
         <button type="button" class="btn sm secondary" id="toggleSyncSettingsBtn" style="margin-bottom:8px;">Mostrar ajustes de sincronización</button>
         <div class="sync-bar" id="syncBar" style="display:none;margin-top:0;">
           <input type="text" id="syncRoomInput" placeholder="Clave de sala (ej. Tam123)" />
@@ -1308,6 +1353,7 @@
         </div>
         <p id="historySummaryText" style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);"></p>
         <div class="row-inline">
+          <button type="button" class="btn" id="saveNowBackupBtn">Guardar ahora</button>
           <button type="button" class="btn" data-action="export-json">Exportar JSON</button>
           <label class="btn secondary" style="cursor:pointer;">
             Importar JSON
@@ -1350,6 +1396,7 @@
   "use strict";
 
   const STORAGE_KEY = "agenda_bienestar_v4";
+  const ANNUAL_BACKUP_KEY = "agenda_bienestar_annual_backup_v1";
   const SYNC_CFG_KEY = "agenda_bienestar_sync_cfg_v1";
   const DEFAULT_FIREBASE_URL = "https://mi-diario-personal-86401-default-rtdb.firebaseio.com";
   const DEFAULT_ROOM_KEY = "Tam123";
@@ -1435,6 +1482,66 @@
     return [];
   }
 
+  function hasAnnualData(annualObj) {
+    if (!annualObj || typeof annualObj !== "object") return false;
+    const hasBloom = Array.isArray(annualObj.bloom2027) &&
+      annualObj.bloom2027.some(v => String(v || "").trim() !== "");
+    const m = annualObj.measures || {};
+    const hasMeasures = ["body", "garment", "footwear"].some(sec =>
+      Object.values(m[sec] || {}).some(row =>
+        row && (String(row.prev || "").trim() !== "" || String(row.curr || "").trim() !== "")
+      )
+    );
+    return hasBloom || hasMeasures;
+  }
+
+  function saveAnnualBackup(annualObj, monthsObj) {
+    if (!hasAnnualData(annualObj)) return;
+    try {
+      const calendarNotesByMonth = {};
+      if (monthsObj && typeof monthsObj === "object") {
+        Object.entries(monthsObj).forEach(([k, md]) => {
+          if (md && md.calendarNotes && Object.keys(md.calendarNotes).length) {
+            calendarNotesByMonth[k] = md.calendarNotes;
+          }
+        });
+      }
+      localStorage.setItem(ANNUAL_BACKUP_KEY, JSON.stringify({
+        savedAt: Date.now(),
+        annual: annualObj,
+        calendarNotesByMonth
+      }));
+    } catch (_) {}
+  }
+
+  function rescueAnnualIfEmpty(targetState, prevState) {
+    const incomingAnnual = targetState && targetState.annual;
+    if (hasAnnualData(incomingAnnual)) {
+      saveAnnualBackup(incomingAnnual, targetState.months);
+      return;
+    }
+    if (prevState && hasAnnualData(prevState.annual)) {
+      targetState.annual = JSON.parse(JSON.stringify(prevState.annual));
+      return;
+    }
+    try {
+      const raw = localStorage.getItem(ANNUAL_BACKUP_KEY);
+      if (!raw) return;
+      const backup = JSON.parse(raw);
+      if (backup && hasAnnualData(backup.annual)) {
+        targetState.annual = JSON.parse(JSON.stringify(backup.annual));
+        if (backup.calendarNotesByMonth && targetState.months) {
+          Object.entries(backup.calendarNotesByMonth).forEach(([k, notes]) => {
+            if (!targetState.months[k]) targetState.months[k] = {};
+            if (!targetState.months[k].calendarNotes || !Object.keys(targetState.months[k].calendarNotes).length) {
+              targetState.months[k].calendarNotes = JSON.parse(JSON.stringify(notes));
+            }
+          });
+        }
+      }
+    } catch (_) {}
+  }
+
   function createDefaultState() {
     return {
       activeYear: DEFAULT_YEAR,
@@ -1472,6 +1579,9 @@
   let state = loadState();
   let editingCalTarget = null;
   let selectedNoteColor = NOTE_COLORS[0];
+  let lastLocalEditAt = 0;
+  let lastLocalSaveStr = "";
+  let lastCloudSaveStr = "";
 
   function getCategories() {
     const extraMap = (state && state.customCategoryItems && typeof state.customCategoryItems === "object") ? state.customCategoryItems : {};
@@ -1513,7 +1623,7 @@
       const activeMonth = Number.isInteger(parsed && parsed.activeMonth) ? parsed.activeMonth : base.activeMonth;
       const activeYear = DEFAULT_YEAR;
       const activeDate = ymKey(activeYear, activeMonth) + "-01";
-      return {
+      const loaded = {
         ...base,
         ...parsed,
         activeYear,
@@ -1556,6 +1666,8 @@
           }
         }
       };
+      rescueAnnualIfEmpty(loaded, null);
+      return loaded;
     } catch (err) {
       showError("No se pudo leer el almacenamiento local. Se usará una vista segura.");
       return createDefaultState();
@@ -1567,11 +1679,25 @@
   let pushTimer = null;
   let pollTimer = null;
 
+  function formatTimeNow() {
+    return new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+
+  function updateSaveBadge(label) {
+    const badge = document.getElementById("saveLocationBadge");
+    if (badge) badge.textContent = label;
+    renderStorageLocationsBox();
+  }
+
   function saveState() {
     state.activeYear = DEFAULT_YEAR;
     state._updatedAt = Date.now() + (++syncSeq % 1000) * 0.001;
+    lastLocalEditAt = Date.now();
+    saveAnnualBackup(state.annual, state.months);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      lastLocalSaveStr = formatTimeNow();
+      updateSaveBadge("Local " + lastLocalSaveStr + " · " + sanitizeRoom(syncCfg.room));
     } catch (err) {
       showError("No se pudo guardar en localStorage.");
     }
@@ -2095,12 +2221,24 @@
     container.innerHTML = html;
   }
 
+  function renderStorageLocationsBox() {
+    const box = document.getElementById("storageLocationsBox");
+    if (!box) return;
+    const room = sanitizeRoom(syncCfg.room);
+    const endpoint = getRemoteEndpoint();
+    box.innerHTML =
+      "<div><strong>Navegador (localStorage):</strong> clave <code>" + escapeHtml(STORAGE_KEY) + "</code> (respaldo Anual: <code>" + escapeHtml(ANNUAL_BACKUP_KEY) + "</code>) · último guardado: <strong>" + escapeHtml(lastLocalSaveStr || "al cargar") + "</strong></div>" +
+      "<div><strong>Nube (Firebase RTDB):</strong> <code>" + escapeHtml(endpoint) + "</code> · último PUT OK: <strong>" + escapeHtml(lastCloudSaveStr || "pendiente") + "</strong></div>" +
+      "<div><strong>Respaldo seguro:</strong> usa <em>Exportar JSON</em> antes de cambiar de dispositivo o limpiar caché (sala activa: <code>" + escapeHtml(room) + "</code>).</div>";
+  }
+
   function renderHistory() {
     const hSub = state.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen";
     document.querySelectorAll(".subtab-btn[data-hsubtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.hsubtab === hSub));
     document.querySelectorAll(".history-subpanel").forEach(p => { p.style.display = p.id === "hsubtab-" + hSub ? "block" : "none"; });
 
     renderMonthlySummary();
+    renderStorageLocationsBox();
 
     const prefix = ymKey(DEFAULT_YEAR, state.activeMonth);
     const monthData = ensureMonthData(prefix);
@@ -2213,6 +2351,34 @@
       if (btn) btn.click();
     }
   });
+
+  const importInput = document.getElementById("importJsonInput");
+  if (importInput) {
+    importInput.addEventListener("change", (e) => {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const candidate = (parsed && parsed.state && typeof parsed.state === "object") ? parsed.state : parsed;
+          if (!candidate || typeof candidate !== "object") return;
+          const prevState = state;
+          const merged = Object.assign({}, candidate, { activeYear: DEFAULT_YEAR });
+          rescueAnnualIfEmpty(merged, prevState);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          state = loadState();
+          saveState();
+          renderAll();
+          hideError();
+        } catch (_) {
+          showError("No se pudo importar el archivo JSON.");
+        }
+        importInput.value = "";
+      };
+      reader.readAsText(file);
+    });
+  }
 
   document.addEventListener("click", (e) => {
     const swatch = e.target.closest("[data-note-color]");
@@ -2463,9 +2629,12 @@
     const remoteTs = getRemotePayloadTs(remote);
     const localTs = Number(state._updatedAt || 0) || 0;
     if (remoteTs <= localTs) return false;
+    const prevState = state;
     isApplyingRemote = true;
     try {
       const merged = Object.assign({}, remote.state, { activeYear: DEFAULT_YEAR, _updatedAt: remoteTs });
+      rescueAnnualIfEmpty(merged, prevState);
+      saveAnnualBackup(merged.annual, merged.months);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       state = loadState();
       state._updatedAt = remoteTs;
@@ -2476,10 +2645,11 @@
     }
   }
 
-  async function pushToCloud() {
-    if (!syncCfg.enabled) return;
+  async function pushToCloud({ force = false } = {}) {
+    if (!syncCfg.enabled) return false;
     const endpoint = getRemoteEndpoint();
-    const ts = Number(state._updatedAt || Date.now());
+    const ts = force ? Math.max(Date.now(), Number(state._updatedAt || 0) + 1) : Number(state._updatedAt || Date.now());
+    state._updatedAt = ts;
     const payload = sanitizeFirebasePayload({ updatedAt: ts, state: Object.assign({}, state, { activeYear: DEFAULT_YEAR, _updatedAt: ts }) });
     try {
       setSyncUi("busy", "Guardando...");
@@ -2488,17 +2658,21 @@
         const bodyTxt = await res.text().catch(() => "");
         setSyncUi("err", "PUT " + res.status);
         showError("Firebase rechazó escritura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
-        return;
+        return false;
       }
       hideError();
+      lastCloudSaveStr = formatTimeNow();
       setSyncUi("ok", "Sincronizado");
+      updateSaveBadge((force ? "Guardado " : "Sync ") + lastCloudSaveStr + " · " + sanitizeRoom(syncCfg.room));
+      return true;
     } catch (err) {
       setSyncUi("err", "Red/CORS");
-      showError("Error de red al guardar en Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
+      showError("Error de red al guardar en Firebase (queda en este navegador): " + (err && err.message ? err.message : "Failed to fetch"));
+      return false;
     }
   }
 
-  async function pullFromCloud() {
+  async function pullFromCloud({ manual = false } = {}) {
     if (!syncCfg.enabled) return;
     const endpoint = getRemoteEndpoint();
     let remote = null;
@@ -2519,9 +2693,17 @@
 
     try {
       if (remote && typeof remote === "object" && remote.state) {
+        const remoteTs = getRemotePayloadTs(remote);
+        const localTs = Number(state._updatedAt || 0) || 0;
+        const recentlyEdited = (Date.now() - lastLocalEditAt) < 15000;
+        if (remoteTs > localTs && recentlyEdited && !manual) {
+          showError("Hay cambios más recientes en la nube. Pulsa 'Guardar ahora' para subir lo tuyo o 'Actualizar' para bajar lo de la nube.");
+          return;
+        }
         applyRemotePayload(remote);
         hideError();
         setSyncUi("ok", "Sincronizado");
+        renderStorageLocationsBox();
       } else {
         await pushToCloud();
       }
@@ -2529,6 +2711,19 @@
       setSyncUi("err", "Datos");
       showError("Error al aplicar datos remotos: " + (err && err.message ? err.message : String(err)));
     }
+  }
+
+  async function saveNowExplicitly() {
+    state.activeYear = DEFAULT_YEAR;
+    state._updatedAt = Math.max(Date.now(), Number(state._updatedAt || 0) + 1);
+    lastLocalEditAt = Date.now();
+    saveAnnualBackup(state.annual, state.months);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      lastLocalSaveStr = formatTimeNow();
+    } catch (_) {}
+    await pushToCloud({ force: true });
+    renderStorageLocationsBox();
   }
 
   function scheduleCloudPush() { clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 500); }
@@ -2541,6 +2736,11 @@
     const btnPull = document.getElementById("syncPullBtn");
     const toggleBtn = document.getElementById("toggleSyncSettingsBtn");
     const syncBarEl = document.getElementById("syncBar");
+    const saveNowBtn = document.getElementById("saveNowBtn");
+    const saveNowBackupBtn = document.getElementById("saveNowBackupBtn");
+
+    if (saveNowBtn) saveNowBtn.addEventListener("click", saveNowExplicitly);
+    if (saveNowBackupBtn) saveNowBackupBtn.addEventListener("click", saveNowExplicitly);
 
     if (toggleBtn && syncBarEl) {
       toggleBtn.addEventListener("click", () => {
@@ -2564,7 +2764,7 @@
         startSyncLoop();
       });
     }
-    if (btnPull) btnPull.addEventListener("click", pullFromCloud);
+    if (btnPull) btnPull.addEventListener("click", () => pullFromCloud({ manual: true }));
     startSyncLoop();
   }
 
