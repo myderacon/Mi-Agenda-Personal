@@ -15,6 +15,8 @@
     --ink: #2A1922;
     --muted: #7A5A6A;
     --line: #F3D6E2;
+    --title-font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --title-size: 1.05rem;
   }
 
   * {
@@ -54,9 +56,11 @@
 
   .brand-title {
     margin: 0;
-    font-size: 1.25rem;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: var(--accent-text);
   }
 
@@ -127,7 +131,9 @@
 
   .card-title {
     margin: 0;
-    font-size: 1.02rem;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
     font-weight: 700;
     color: var(--accent-text);
   }
@@ -418,7 +424,9 @@
   }
   .summary-month-title {
     margin: 0;
-    font-size: 0.98rem;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
     font-weight: 700;
     color: var(--accent-text);
   }
@@ -477,12 +485,13 @@
   .measures-banner {
     background: var(--accent-soft);
     color: var(--accent-text);
-    font-family: "Georgia", "Times New Roman", serif;
+    font-family: var(--title-font);
+    font-style: normal;
     font-weight: 700;
-    font-size: 0.96rem;
+    font-size: var(--title-size);
     text-align: center;
     padding: 8px 10px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.01em;
     border-bottom: 1px solid var(--accent-border);
   }
   .measures-cols-head {
@@ -490,8 +499,8 @@
     grid-template-columns: 1.35fr 0.85fr 0.95fr;
     gap: 6px;
     padding: 7px 12px;
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: var(--title-font);
+    font-style: normal;
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--accent-text);
@@ -517,8 +526,8 @@
     font-size: 0.84rem;
   }
   .measure-label {
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
     color: var(--ink);
     font-size: 0.86rem;
   }
@@ -627,16 +636,19 @@
   }
 
   .bloom-year {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     display: block;
   }
 
   .bloom-phrase {
-    font-family: "Georgia", "Times New Roman", serif;
-    font-style: italic;
-    font-size: 1.15rem;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
+    font-weight: 600;
     line-height: 1.35;
     margin-top: 2px;
     display: block;
@@ -679,11 +691,11 @@
     opacity: 0.65;
   }
   .bloom-num {
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
     font-weight: 700;
     color: var(--accent);
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     text-align: right;
   }
   .bloom-row textarea {
@@ -720,9 +732,10 @@
 
   .cap-title-script {
     margin: 0;
-    font-family: "Georgia", serif;
-    font-style: italic;
-    font-size: 1.18rem;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
+    font-weight: 700;
     color: var(--accent-text);
   }
 
@@ -741,9 +754,10 @@
   }
 
   .cap-row label {
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
     font-size: 0.84rem;
+    font-weight: 600;
     color: var(--accent-text);
   }
 
@@ -764,22 +778,22 @@
     box-shadow: 0 6px 20px rgba(194, 24, 91, 0.08);
   }
   .consumos-card::before {
-    content: "♡ ✿ ♡";
+    content: "✿";
     position: absolute;
     top: 8px;
     right: 14px;
-    font-size: 0.72rem;
-    letter-spacing: 2px;
-    color: var(--accent);
-    opacity: 0.55;
+    font-size: 0.78rem;
+    color: var(--accent-border);
+    opacity: 0.7;
     pointer-events: none;
   }
   .consumos-title {
     margin: 0 0 12px;
     text-align: center;
-    font-family: "Georgia", "Times New Roman", serif;
-    font-style: italic;
-    font-size: 1.22rem;
+    font-family: var(--title-font);
+    font-style: normal;
+    font-size: var(--title-size);
+    font-weight: 700;
     color: var(--accent-text);
   }
   .consumos-section-title {
@@ -788,10 +802,10 @@
     border: 1px solid var(--accent-border);
     border-radius: 10px;
     padding: 6px 10px;
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: var(--title-font);
+    font-style: normal;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: var(--title-size);
     text-align: center;
     margin: 12px 0 6px;
   }
@@ -810,8 +824,8 @@
   table.consumos-table th {
     background: var(--accent-soft);
     color: var(--accent-text);
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
     padding: 7px 6px;
     border-bottom: 1px solid var(--accent-border);
     text-align: center;
@@ -822,8 +836,8 @@
     vertical-align: middle;
   }
   table.consumos-table td.prod-name {
-    font-family: "Georgia", serif;
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
     color: var(--ink);
     font-weight: 600;
     padding-left: 8px;
@@ -962,7 +976,8 @@
   }
   .annual-month-title {
     margin: 0 0 6px;
-    font-size: 0.85rem;
+    font-family: var(--title-font);
+    font-size: 0.88rem;
     font-weight: 700;
     color: var(--accent-text);
     text-align: center;
@@ -1125,9 +1140,8 @@
 <body>
 <header class="app-header">
   <div class="header-top">
-    <h1 class="brand-title">♡ Mi diario personal y bienestar ✿</h1>
+    <h1 class="brand-title">Mi diario personal y bienestar</h1>
     <div class="row-inline" style="gap:6px;">
-      <span class="badge" id="saveLocationBadge">Local · Tam123</span>
       <button type="button" class="btn sm" id="saveNowBtn">Guardar ahora</button>
     </div>
   </div>
@@ -1220,7 +1234,7 @@
       </div>
       <div id="consumosSectionsContainer"></div>
 
-      <div class="consumos-section-title">♡ Compras del Mes ♡</div>
+      <div class="consumos-section-title">Compras del Mes</div>
       <div class="compras-row head" style="font-weight:700;color:var(--accent-text);font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
         <span style="padding-left:6px;">Producto</span>
         <span style="text-align:center;">Comprado</span>
@@ -1289,8 +1303,7 @@
     <div id="subtab-metas" class="annual-subpanel" style="display:none;">
       <div class="bloom-card">
         <div class="bloom-heading">
-          <span class="bloom-year">2027:</span>
-          <span class="bloom-phrase">El año en que todo comienza a florecer</span>
+          <span class="bloom-year">2027: El año en que todo comienza a florecer</span>
         </div>
         <div id="bloomList"></div>
       </div>
@@ -1420,12 +1433,7 @@
   const NOTE_COLORS = ["#C2185B", "#E64A19", "#689F38", "#0277BD", "#6A1B9A", "#00796B"];
 
   const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
-  const MIS_ACTIVIDADES = [
-    "Salida", "Cine", "Mall", "Parque", "Gym", "Fiesta", "Bar", "Juntas",
-    "Conciertos", "Cerro", "Camping", "Caminatas", "Playa", "Viaje", "Desayuno",
-    "Almuerzo", "Once", "Cena", "Café", "Dulces", "Trámite", "Trabajo",
-    "Horas Extra", "Vacaciones", "Médico", "Exámenes", "Compras", "Pedidos"
-  ];
+  const MIS_ACTIVIDADES = [];
   const BASE_CATEGORIES = [
     { id: "actividades", name: "Mis Actividades", items: MIS_ACTIVIDADES },
     { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
@@ -1683,9 +1691,7 @@
     return new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   }
 
-  function updateSaveBadge(label) {
-    const badge = document.getElementById("saveLocationBadge");
-    if (badge) badge.textContent = label;
+  function updateSaveBadge(_label) {
     renderStorageLocationsBox();
   }
 
@@ -1697,7 +1703,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       lastLocalSaveStr = formatTimeNow();
-      updateSaveBadge("Local " + lastLocalSaveStr + " · " + sanitizeRoom(syncCfg.room));
+      renderStorageLocationsBox();
     } catch (err) {
       showError("No se pudo guardar en localStorage.");
     }
@@ -2663,7 +2669,7 @@
       hideError();
       lastCloudSaveStr = formatTimeNow();
       setSyncUi("ok", "Sincronizado");
-      updateSaveBadge((force ? "Guardado " : "Sync ") + lastCloudSaveStr + " · " + sanitizeRoom(syncCfg.room));
+      renderStorageLocationsBox();
       return true;
     } catch (err) {
       setSyncUi("err", "Red/CORS");
