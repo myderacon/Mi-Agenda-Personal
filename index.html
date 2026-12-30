@@ -15,8 +15,8 @@
     --ink: #2A1922;
     --muted: #7A5A6A;
     --line: #F3D6E2;
-    --title-font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --title-size: 1.05rem;
+    --title-font: "Playfair Display", "Libre Baskerville", Georgia, "Times New Roman", serif;
+    --title-size: 1.08rem;
   }
 
   * {
@@ -57,10 +57,10 @@
   .brand-title {
     margin: 0;
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.01em;
     color: var(--accent-text);
   }
 
@@ -132,9 +132,10 @@
   .card-title {
     margin: 0;
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--accent-text);
   }
 
@@ -311,6 +312,8 @@
   .cat-header-row td {
     background: var(--accent-soft) !important;
     color: var(--accent-text) !important;
+    font-family: var(--title-font) !important;
+    font-style: italic !important;
     font-weight: 700;
     text-align: left !important;
     border-top: 1px solid var(--accent-border);
@@ -337,9 +340,6 @@
 
   .tracker-add-box {
     margin-top: 10px;
-  }
-  .tracker-add-head {
-    margin-bottom: 6px;
   }
   .tracker-add-row {
     display: flex;
@@ -373,7 +373,9 @@
   }
   .hair-box-title {
     grid-column: 1 / -1;
-    font-size: 0.82rem;
+    font-family: var(--title-font);
+    font-style: italic;
+    font-size: 0.92rem;
     font-weight: 700;
     color: var(--accent-text);
   }
@@ -425,13 +427,16 @@
   .summary-month-title {
     margin: 0;
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--accent-text);
   }
   .summary-cat-label {
-    font-size: 0.76rem;
+    font-family: var(--title-font);
+    font-style: italic;
+    font-size: 0.86rem;
     font-weight: 700;
     color: var(--muted);
     margin: 8px 0 4px;
@@ -486,7 +491,7 @@
     background: var(--accent-soft);
     color: var(--accent-text);
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-weight: 700;
     font-size: var(--title-size);
     text-align: center;
@@ -500,8 +505,8 @@
     gap: 6px;
     padding: 7px 12px;
     font-family: var(--title-font);
-    font-style: normal;
-    font-size: 0.8rem;
+    font-style: italic;
+    font-size: 0.84rem;
     font-weight: 700;
     color: var(--accent-text);
     border-bottom: 1px solid var(--line);
@@ -637,20 +642,10 @@
 
   .bloom-year {
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
-    letter-spacing: -0.01em;
-    display: block;
-  }
-
-  .bloom-phrase {
-    font-family: var(--title-font);
-    font-style: normal;
-    font-size: var(--title-size);
-    font-weight: 600;
-    line-height: 1.35;
-    margin-top: 2px;
+    letter-spacing: 0.01em;
     display: block;
   }
 
@@ -733,9 +728,10 @@
   .cap-title-script {
     margin: 0;
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--accent-text);
   }
 
@@ -791,9 +787,10 @@
     margin: 0 0 12px;
     text-align: center;
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--accent-text);
   }
   .consumos-section-title {
@@ -803,9 +800,10 @@
     border-radius: 10px;
     padding: 6px 10px;
     font-family: var(--title-font);
-    font-style: normal;
+    font-style: italic;
     font-weight: 700;
     font-size: var(--title-size);
+    letter-spacing: 0.01em;
     text-align: center;
     margin: 12px 0 6px;
   }
@@ -916,9 +914,13 @@
     padding: 10px 12px;
     border-radius: 12px;
     background: var(--accent-soft);
-    border: 1px solid var(--accent);
+    border: 1.5px solid var(--accent-border);
     color: var(--accent-text);
-    font-size: 0.82rem;
+    font-family: var(--title-font);
+    font-style: italic;
+    font-size: var(--title-size);
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
   .status-banner.visible { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
@@ -977,7 +979,8 @@
   .annual-month-title {
     margin: 0 0 6px;
     font-family: var(--title-font);
-    font-size: 0.88rem;
+    font-style: italic;
+    font-size: 0.92rem;
     font-weight: 700;
     color: var(--accent-text);
     text-align: center;
@@ -1196,9 +1199,6 @@
         <table class="tracker-table" id="trackerTable"></table>
       </div>
       <div class="tracker-add-box">
-        <div class="tracker-add-head">
-          <span class="badge" id="trackerTargetCatBadge">En: Mis Actividades</span>
-        </div>
         <div class="tracker-add-row">
           <input type="text" id="newTrackerItemInput" placeholder="Agregar nuevo registro..." />
           <button type="button" class="btn secondary" data-action="add-tracker-item">Agregar</button>
@@ -1433,9 +1433,8 @@
   const NOTE_COLORS = ["#C2185B", "#E64A19", "#689F38", "#0277BD", "#6A1B9A", "#00796B"];
 
   const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
-  const MIS_ACTIVIDADES = [];
   const BASE_CATEGORIES = [
-    { id: "actividades", name: "Mis Actividades", items: MIS_ACTIVIDADES },
+    { id: "actividades", name: "Mis Actividades", items: [] },
     { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
     { id: "medicamentos", name: "Mis Medicamentos", items: ["Desloratadina", "Celecoxib", "Tensoliv", "Paracetamol", "Ibuprofeno", "Diclofenaco", "Ácido Mefenámico"] },
     { id: "habitos", name: "Mis Hábitos", items: ["7 Horas de Sueño", "Levantarse Temprano", "SkinCare AM", "Tomar Agua 1.L", "Ir al Baño", "Comer Sano", "Tomar 10min De Sol", "Lectura", "Meditación", "Registro Diario", "SkinCare PM", "Ordenar la Pieza"] },
@@ -1689,10 +1688,6 @@
 
   function formatTimeNow() {
     return new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  }
-
-  function updateSaveBadge(_label) {
-    renderStorageLocationsBox();
   }
 
   function saveState() {
@@ -1987,13 +1982,6 @@
     const filterStrip = document.getElementById("trackerFilterStrip");
     if (filterStrip) {
       filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...categories].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
-    }
-
-    const targetCatId = getActiveTrackerTargetCat(categories);
-    const targetCatObj = categories.find(c => c.id === targetCatId) || categories[0];
-    const targetBadge = document.getElementById("trackerTargetCatBadge");
-    if (targetBadge && targetCatObj) {
-      targetBadge.textContent = "En: " + targetCatObj.name;
     }
 
     const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
