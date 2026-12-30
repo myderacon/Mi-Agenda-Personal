@@ -6,7 +6,7 @@
 <title>Mi diario personal y bienestar</title>
 <style>
   :root {
-    --accent: #C2185B;
+    --accent: #D81B60;
     --accent-soft: #FCE4EC;
     --accent-border: #F48FB1;
     --accent-text: #880E4F;
@@ -1143,7 +1143,7 @@
 <body>
 <header class="app-header">
   <div class="header-top">
-    <h1 class="brand-title">Mi diario personal y bienestar</h1>
+    <h1 class="brand-title">Mi Diario Personal y Bienestar</h1>
     <div class="row-inline" style="gap:6px;">
       <button type="button" class="btn sm" id="saveNowBtn">Guardar ahora</button>
     </div>
@@ -1168,7 +1168,7 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Estado de ánimo</h2>
+        <h2 class="card-title">Estado de Ánimo</h2>
         <span class="badge" id="moodValueBadge">Sin marcar</span>
       </div>
       <div class="mood-grid" id="moodGrid"></div>
@@ -1180,18 +1180,18 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Mis Pasos (manual por día)</h2>
+        <h2 class="card-title">Mis Pasos</h2>
         <span class="badge" id="stepsTotalMonthBadge">0 pasos</span>
       </div>
       <div class="steps-box">
-        <input type="number" id="stepsInput" min="0" step="1" placeholder="Ej. 1459" />
+        <input type="number" id="stepsInput" min="0" step="1" placeholder="Ej. 1.459" />
         <button type="button" class="btn" data-action="save-steps">Guardar pasos</button>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Registro</h2>
+        <h2 class="card-title">Mi Registro</h2>
         <span class="badge" id="trackerMonthBadge">Corazones</span>
       </div>
       <div class="filter-strip" id="trackerFilterStrip"></div>
@@ -1416,25 +1416,25 @@
   const DEFAULT_YEAR = 2027;
 
   const MONTHS = [
-    { name: "Enero", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
-    { name: "Febrero", accent: "#E64A19", soft: "#FBE9E7", border: "#FFAB91", text: "#BF360C" },
-    { name: "Marzo", accent: "#EF6C00", soft: "#FFF3E0", border: "#FFCC80", text: "#E65100" },
-    { name: "Abril", accent: "#689F38", soft: "#F1F8E9", border: "#C5E1A5", text: "#33691E" },
-    { name: "Mayo", accent: "#00796B", soft: "#E0F2F1", border: "#80CBC4", text: "#004D40" },
-    { name: "Junio", accent: "#00838F", soft: "#E0F7FA", border: "#80DEEA", text: "#006064" },
-    { name: "Julio", accent: "#0277BD", soft: "#E1F5FE", border: "#81D4FA", text: "#01579B" },
-    { name: "Agosto", accent: "#1565C0", soft: "#E3F2FD", border: "#90CAF9", text: "#0D47A1" },
-    { name: "Septiembre", accent: "#6A1B9A", soft: "#F3E5F5", border: "#CE93D8", text: "#4A148C" },
-    { name: "Octubre", accent: "#8E24AA", soft: "#F3E5F5", border: "#E1BEE7", text: "#6A1B9A" },
-    { name: "Noviembre", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
-    { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A1B4D" }
+    { name: "Enero", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
+    { name: "Febrero", accent: "#689F38", soft: "#F1F8E9", border: "#C5E1A5", text: "#33691E" },
+    { name: "Marzo", accent: "#00838F", soft: "#E0F7FA", border: "#80DEEA", text: "#006064" },
+    { name: "Abril", accent: "#E64A19", soft: "#FBE9E7", border: "#FFAB91", text: "#BF360C" },
+    { name: "Mayo", accent: "#6A1B9A", soft: "#F3E5F5", border: "#CE93D8", text: "#4A148C" },
+    { name: "Junio", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
+    { name: "Julio", accent: "#00796B", soft: "#E0F2F1", border: "#80CBC4", text: "#004D40" },
+    { name: "Agosto", accent: "#8E24AA", soft: "#F3E5F5", border: "#E1BEE7", text: "#6A148C" },
+    { name: "Septiembre", accent: "#0277BD", soft: "#E1F5FE", border: "#81D4FA", text: "#01579B" },
+    { name: "Octubre", accent: "#EF6C00", soft: "#FFF3E0", border: "#FFCC80", text: "#E65100" },
+    { name: "Noviembre", accent: "#1565C0", soft: "#E3F2FD", border: "#90CAF9", text: "#0D47A1" },
+    { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A144D" }
   ];
 
   const NOTE_COLORS = ["#C2185B", "#E64A19", "#689F38", "#0277BD", "#6A1B9A", "#00796B"];
 
   const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
   const BASE_CATEGORIES = [
-    { id: "actividades", name: "Mis Actividades", items: [] },
+    { id: "actividades", name: "Mis Actividades", items: ["Salida", "Cine", "Mall", "Parque", "Gym", "Fiesta", "Bar", "Juntas", "Conciertos", "Cerro", "Camping"] },
     { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
     { id: "medicamentos", name: "Mis Medicamentos", items: ["Desloratadina", "Celecoxib", "Tensoliv", "Paracetamol", "Ibuprofeno", "Diclofenaco", "Ácido Mefenámico"] },
     { id: "habitos", name: "Mis Hábitos", items: ["7 Horas de Sueño", "Levantarse Temprano", "SkinCare AM", "Tomar Agua 1.L", "Ir al Baño", "Comer Sano", "Tomar 10min De Sol", "Lectura", "Meditación", "Registro Diario", "SkinCare PM", "Ordenar la Pieza"] },
@@ -1584,6 +1584,10 @@
   }
 
   let state = loadState();
+  if (state.deletedCategoryItems && state.deletedCategoryItems.actividades) {
+    state.deletedCategoryItems.actividades = [];
+  }
+
   let editingCalTarget = null;
   let selectedNoteColor = NOTE_COLORS[0];
   let lastLocalEditAt = 0;
@@ -1595,7 +1599,7 @@
     const deletedMap = (state && state.deletedCategoryItems && typeof state.deletedCategoryItems === "object") ? state.deletedCategoryItems : {};
     return BASE_CATEGORIES.map(cat => {
       const extra = Array.isArray(extraMap[cat.id]) ? extraMap[cat.id] : [];
-      const deleted = Array.isArray(deletedMap[cat.id]) ? deletedMap[cat.id] : [];
+      const deleted = cat.id === "actividades" ? [] : (Array.isArray(deletedMap[cat.id]) ? deletedMap[cat.id] : []);
       const merged = [...cat.items, ...extra].filter((item, idx, arr) => arr.indexOf(item) === idx && !deleted.includes(item));
       return { id: cat.id, name: cat.name, items: merged };
     });
@@ -2362,6 +2366,9 @@
           rescueAnnualIfEmpty(merged, prevState);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
           state = loadState();
+          if (state.deletedCategoryItems && state.deletedCategoryItems.actividades) {
+            state.deletedCategoryItems.actividades = [];
+          }
           saveState();
           renderAll();
           hideError();
@@ -2631,6 +2638,9 @@
       saveAnnualBackup(merged.annual, merged.months);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       state = loadState();
+      if (state.deletedCategoryItems && state.deletedCategoryItems.actividades) {
+        state.deletedCategoryItems.actividades = [];
+      }
       state._updatedAt = remoteTs;
       renderAll();
       return true;
