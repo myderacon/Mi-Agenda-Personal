@@ -68,7 +68,8 @@
     font-size: var(--title-size);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: var(--accent-text);
+    color: #C2185B;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .month-strip {
@@ -144,7 +145,7 @@
     font-size: var(--title-size);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: var(--accent-text);
+    color: #D81B60;
   }
 
   .badge {
@@ -153,7 +154,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: #C2185B;
     border: 1px solid var(--accent-border);
   }
 
@@ -233,7 +234,7 @@
 
   .btn.secondary {
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: #C2185B;
     border-color: var(--accent-border);
   }
 
@@ -319,13 +320,13 @@
 
   table.tracker-table thead th {
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: #C2185B;
     font-weight: 700;
   }
 
   .cat-header-row td {
     background: var(--accent-soft) !important;
-    color: var(--accent-text) !important;
+    color: #C2185B !important;
     font-family: var(--title-font) !important;
     font-style: italic !important;
     font-weight: 700;
@@ -385,7 +386,7 @@
     font-style: italic;
     font-size: 0.92rem;
     font-weight: 700;
-    color: var(--accent-text);
+    color: #C2185B;
   }
 
   .subtabs {
@@ -439,14 +440,14 @@
     font-size: var(--title-size);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: var(--accent-text);
+    color: #C2185B;
   }
   .summary-cat-label {
     font-family: var(--title-font);
     font-style: italic;
     font-size: 0.86rem;
     font-weight: 700;
-    color: var(--muted);
+    color: #C2185B;
     margin: 8px 0 4px;
   }
   .summary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -488,7 +489,7 @@
   .measures-col:last-child { border-right: none; }
   .measures-banner {
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: #C2185B;
     font-family: var(--title-font);
     font-style: italic;
     font-weight: 700;
@@ -507,8 +508,8 @@
     font-style: italic;
     font-size: 0.84rem;
     font-weight: 700;
-    color: var(--accent-text);
-    border-bottom: 1px solid var(--line);
+    color: #C2185B;
+    border-bottom: 1px solid var(--accent-border);
     background: #FFFFFF;
   }
   .measures-cols-head span:not(:first-child) { text-align: center; }
@@ -599,7 +600,7 @@
     padding: 18px 16px;
     box-shadow: 0 3px 12px rgba(136, 14, 79, 0.05);
   }
-  .bloom-heading { text-align: center; margin: 0 0 14px; color: var(--accent-text); }
+  .bloom-heading { text-align: center; margin: 0 0 14px; color: #C2185B; }
   .bloom-year {
     font-family: var(--title-font);
     font-style: italic;
@@ -669,7 +670,7 @@
     font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
-    color: var(--accent-text);
+    color: #C2185B;
   }
   .cap-rows { padding: 6px 10px; background: #FFFFFF; }
   .cap-row {
@@ -680,7 +681,7 @@
     border-bottom: 1px dotted var(--accent-border);
     padding: 4px 0;
   }
-  .cap-row label { font-size: 0.84rem; font-weight: 600; color: var(--accent-text); }
+  .cap-row label { font-size: 0.84rem; font-weight: 600; color: #C2185B; }
   .cap-row input { border: none; background: transparent; padding: 4px 6px; font-size: 0.84rem; }
   .cap-add-box { padding: 8px 10px; background: #FFFFFF; border-top: 1px solid var(--line); }
 
@@ -710,12 +711,12 @@
     font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
-    color: var(--accent-text);
+    color: #EF6C00;
   }
   .consumos-section-title {
     background: var(--accent-soft);
-    color: var(--accent-text);
-    border: 1px solid var(--accent-border);
+    color: #C2185B;
+    border: 1px solid #F48FB1;
     border-radius: 10px;
     padding: 6px 10px;
     font-family: var(--title-font);
@@ -729,7 +730,7 @@
   table.consumos-table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 0.8rem; }
   table.consumos-table th {
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: #C2185B;
     padding: 7px 6px;
     border-bottom: 1px solid var(--accent-border);
     text-align: center;
@@ -781,7 +782,7 @@
     border-radius: 12px;
     background: var(--accent-soft);
     border: 1.5px solid var(--accent-border);
-    color: var(--accent-text);
+    color: #C2185B;
     font-family: var(--title-font);
     font-style: italic;
     font-size: var(--title-size);
@@ -821,7 +822,7 @@
   @media (max-width: 780px) { .annual-cal-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 500px) { .annual-cal-grid { grid-template-columns: 1fr; } }
   .annual-month-card { border: 1px solid var(--accent-border); border-radius: 14px; padding: 8px; background: #FFFFFF; }
-  .annual-month-title { margin: 0 0 6px; font-family: var(--title-font); font-style: italic; font-size: 0.92rem; font-weight: 700; color: var(--accent-text); text-align: center; }
+  .annual-month-title { margin: 0 0 6px; font-family: var(--title-font); font-style: italic; font-size: 0.92rem; font-weight: 700; color: #C2185B; text-align: center; }
   .annual-month-card .cal-grid { gap: 3px; margin-top: 0; }
   .annual-month-card .cal-dow { font-size: 0.64rem; padding: 2px 0; }
   .annual-month-card .cal-day { min-height: 42px; padding: 3px 2px; border-radius: 8px; font-size: 0.68rem; justify-content: flex-start; }
@@ -861,7 +862,7 @@
   .color-swatch { width: 24px; height: 24px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
   .color-swatch.active { border-color: var(--ink); transform: scale(1.1); }
 
-  /* === Paleta combinada pastel (Lotus + Sun Beam + Water Lily + Mint + Aqua + Crystal Lagoon) === */
+  /* === Paleta combinada pastel + títulos vivos y coherentes === */
   :root {
     --lotus: #F2C7DB;
     --lotus-soft: #FBE9F1;
@@ -907,7 +908,30 @@
   .bloom-heading {
     width: 100%;
     text-align: center !important;
-    color: var(--ink-teal) !important;
+  }
+
+  .brand-title {
+    color: #C2185B !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  }
+
+  #panel-hoy > .card:nth-of-type(1) .card-title { color: #E65100 !important; }
+  #panel-hoy > .card:nth-of-type(2) .card-title { color: #7B1FA2 !important; }
+  #panel-hoy > .card:nth-of-type(3) .card-title { color: #1B5E20 !important; }
+  #panel-hoy > .card:nth-of-type(4) .card-title { color: #00695C !important; }
+  #panel-hoy > .card:nth-of-type(5) .cap-title-script { color: #C2185B !important; }
+  #panel-hoy > .consumos-card .consumos-title { color: #EF6C00 !important; }
+  #panel-hoy > .card:nth-of-type(6) .card-title { color: #D81B60 !important; }
+
+  .summary-month-title,
+  .annual-month-title,
+  .measures-banner,
+  .bloom-heading,
+  .consumos-section-title,
+  .summary-cat-label,
+  .measures-cols-head {
+    color: #C2185B !important;
+    border-color: #F48FB1 !important;
   }
 
   #monthStrip .month-pill:nth-child(1) { background: var(--lotus) !important; border-color: #E3A7C2 !important; color: #5E2942 !important; }
@@ -922,7 +946,7 @@
   #monthStrip .month-pill:nth-child(10) { background: var(--lily-soft) !important; border-color: var(--lily) !important; color: #3E2A6B !important; }
   #monthStrip .month-pill:nth-child(11) { background: var(--lagoon-soft) !important; border-color: var(--lagoon) !important; color: #124C59 !important; }
   #monthStrip .month-pill:nth-child(12) { background: var(--sun-soft) !important; border-color: var(--sun) !important; color: #635318 !important; }
-  #monthStrip .month-pill.active { box-shadow: 0 0 0 2px rgba(36, 94, 104, 0.35) !important; }
+  #monthStrip .month-pill.active { box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.35) !important; }
 
   #panel-hoy > .card:nth-of-type(1) { background: var(--sun-soft) !important; border-color: var(--sun) !important; }
   #panel-hoy > .card:nth-of-type(2) { background: var(--lily-soft) !important; border-color: var(--lily) !important; }
@@ -938,12 +962,12 @@
   #moodGrid .mood-btn:nth-child(6n+4) { background: var(--lily) !important; border-color: #AE95E6 !important; color: #3E2A6B !important; }
   #moodGrid .mood-btn:nth-child(6n+5) { background: var(--mint) !important; border-color: #9BD3A8 !important; color: #265433 !important; }
   #moodGrid .mood-btn:nth-child(6n)   { background: var(--aqua) !important; border-color: #8FD2DC !important; color: #1F535C !important; }
-  #moodGrid .mood-btn.active { box-shadow: 0 0 0 2px rgba(36, 94, 104, 0.35) !important; }
+  #moodGrid .mood-btn.active { box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.35) !important; }
 
   .bottom-nav .nav-btn:nth-child(1) { background: var(--lotus-soft) !important; border-color: var(--lotus) !important; color: #5E2942 !important; }
   .bottom-nav .nav-btn:nth-child(2) { background: var(--sun-soft) !important; border-color: var(--sun) !important; color: #635318 !important; }
   .bottom-nav .nav-btn:nth-child(3) { background: var(--aqua-soft) !important; border-color: var(--aqua) !important; color: #1F535C !important; }
-  .bottom-nav .nav-btn.active { box-shadow: 0 0 0 2px rgba(36, 94, 104, 0.3) !important; }
+  .bottom-nav .nav-btn.active { box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.3) !important; }
 </style>
 </head>
 <body>
@@ -960,7 +984,7 @@
     <button type="button" class="btn sm secondary" data-action="restore-view">Restaurar vista</button>
   </div>
 
-  <!-- PESTAÑA 1: DIARIO Y HÁBITOS -->
+  <!-- PESTAÑA 1: DIARIO -->
   <section class="tab-panel active" id="panel-hoy">
     <div class="card">
       <div class="card-head">
@@ -1041,7 +1065,7 @@
       <div id="consumosSectionsContainer"></div>
 
       <div class="consumos-section-title">Compras del Mes</div>
-      <div class="compras-row head" style="font-weight:700;color:var(--accent-text);font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
+      <div class="compras-row head" style="font-weight:700;color:#C2185B;font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
         <span style="padding-left:6px;">Producto</span>
         <span style="text-align:center;">Comprado</span>
         <span></span>
@@ -1197,7 +1221,7 @@
 </div>
 
 <nav class="bottom-nav" aria-label="Navegación principal">
-  <button type="button" class="nav-btn active" data-tab="hoy">Diario y Hábitos</button>
+  <button type="button" class="nav-btn active" data-tab="hoy">Diario</button>
   <button type="button" class="nav-btn" data-tab="anual">Anual</button>
   <button type="button" class="nav-btn" data-tab="historial">Historial</button>
 </nav>
