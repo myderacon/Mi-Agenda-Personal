@@ -68,8 +68,7 @@
     font-size: var(--title-size);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: #C2185B;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: var(--accent-text);
   }
 
   .month-strip {
@@ -117,6 +116,7 @@
     padding: 15px;
     margin-bottom: 14px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .card::before {
     content: "✿";
@@ -125,7 +125,7 @@
     right: 12px;
     font-size: 0.78rem;
     color: var(--accent-border);
-    opacity: 0.7;
+    opacity: 0.75;
     pointer-events: none;
   }
 
@@ -145,7 +145,7 @@
     font-size: var(--title-size);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: #D81B60;
+    color: var(--accent-text);
   }
 
   .badge {
@@ -154,7 +154,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--accent-soft);
-    color: #C2185B;
+    color: var(--accent-text);
     border: 1px solid var(--accent-border);
   }
 
@@ -234,7 +234,7 @@
 
   .btn.secondary {
     background: var(--accent-soft);
-    color: #C2185B;
+    color: var(--accent-text);
     border-color: var(--accent-border);
   }
 
@@ -320,13 +320,13 @@
 
   table.tracker-table thead th {
     background: var(--accent-soft);
-    color: #C2185B;
+    color: var(--accent-text);
     font-weight: 700;
   }
 
   .cat-header-row td {
     background: var(--accent-soft) !important;
-    color: #C2185B !important;
+    color: var(--accent-text) !important;
     font-family: var(--title-font) !important;
     font-style: italic !important;
     font-weight: 700;
@@ -386,7 +386,7 @@
     font-style: italic;
     font-size: 0.92rem;
     font-weight: 700;
-    color: #C2185B;
+    color: var(--accent-text);
   }
 
   .subtabs {
@@ -440,14 +440,14 @@
     font-size: var(--title-size);
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: #C2185B;
+    color: var(--accent-text);
   }
   .summary-cat-label {
     font-family: var(--title-font);
     font-style: italic;
     font-size: 0.86rem;
     font-weight: 700;
-    color: #C2185B;
+    color: var(--accent-text);
     margin: 8px 0 4px;
   }
   .summary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -489,7 +489,7 @@
   .measures-col:last-child { border-right: none; }
   .measures-banner {
     background: var(--accent-soft);
-    color: #C2185B;
+    color: var(--accent-text);
     font-family: var(--title-font);
     font-style: italic;
     font-weight: 700;
@@ -508,7 +508,7 @@
     font-style: italic;
     font-size: 0.84rem;
     font-weight: 700;
-    color: #C2185B;
+    color: var(--accent-text);
     border-bottom: 1px solid var(--accent-border);
     background: #FFFFFF;
   }
@@ -600,7 +600,7 @@
     padding: 18px 16px;
     box-shadow: 0 3px 12px rgba(136, 14, 79, 0.05);
   }
-  .bloom-heading { text-align: center; margin: 0 0 14px; color: #C2185B; }
+  .bloom-heading { text-align: center; margin: 0 0 14px; color: var(--accent-text); }
   .bloom-year {
     font-family: var(--title-font);
     font-style: italic;
@@ -670,7 +670,7 @@
     font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
-    color: #C2185B;
+    color: var(--accent-text);
   }
   .cap-rows { padding: 6px 10px; background: #FFFFFF; }
   .cap-row {
@@ -681,7 +681,7 @@
     border-bottom: 1px dotted var(--accent-border);
     padding: 4px 0;
   }
-  .cap-row label { font-size: 0.84rem; font-weight: 600; color: #C2185B; }
+  .cap-row label { font-size: 0.84rem; font-weight: 600; color: var(--accent-text); }
   .cap-row input { border: none; background: transparent; padding: 4px 6px; font-size: 0.84rem; }
   .cap-add-box { padding: 8px 10px; background: #FFFFFF; border-top: 1px solid var(--line); }
 
@@ -692,7 +692,8 @@
     background: var(--accent-soft);
     padding: 15px;
     margin-bottom: 14px;
-    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .consumos-card::before {
     content: "✿";
@@ -701,7 +702,7 @@
     right: 14px;
     font-size: 0.78rem;
     color: var(--accent-border);
-    opacity: 0.7;
+    opacity: 0.75;
     pointer-events: none;
   }
   .consumos-title {
@@ -711,12 +712,12 @@
     font-style: italic;
     font-size: var(--title-size);
     font-weight: 700;
-    color: #EF6C00;
+    color: var(--accent-text);
   }
   .consumos-section-title {
     background: var(--accent-soft);
-    color: #C2185B;
-    border: 1px solid #F48FB1;
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
     border-radius: 10px;
     padding: 6px 10px;
     font-family: var(--title-font);
@@ -730,7 +731,7 @@
   table.consumos-table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 0.8rem; }
   table.consumos-table th {
     background: var(--accent-soft);
-    color: #C2185B;
+    color: var(--accent-text);
     padding: 7px 6px;
     border-bottom: 1px solid var(--accent-border);
     text-align: center;
@@ -782,7 +783,7 @@
     border-radius: 12px;
     background: var(--accent-soft);
     border: 1.5px solid var(--accent-border);
-    color: #C2185B;
+    color: var(--accent-text);
     font-family: var(--title-font);
     font-style: italic;
     font-size: var(--title-size);
@@ -821,12 +822,13 @@
   .annual-cal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   @media (max-width: 780px) { .annual-cal-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 500px) { .annual-cal-grid { grid-template-columns: 1fr; } }
-  .annual-month-card { border: 1px solid var(--accent-border); border-radius: 14px; padding: 8px; background: #FFFFFF; }
-  .annual-month-title { margin: 0 0 6px; font-family: var(--title-font); font-style: italic; font-size: 0.92rem; font-weight: 700; color: #C2185B; text-align: center; }
+  .annual-month-card { border: 1.5px solid var(--accent-border); border-radius: 14px; padding: 8px; background: #FFFFFF; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .annual-month-card.selected-month { box-shadow: 0 0 0 2.5px var(--accent); transform: translateY(-1px); }
+  .annual-month-title { margin: 0 0 6px; font-family: var(--title-font); font-style: italic; font-size: 0.92rem; font-weight: 700; text-align: center; }
   .annual-month-card .cal-grid { gap: 3px; margin-top: 0; }
   .annual-month-card .cal-dow { font-size: 0.64rem; padding: 2px 0; }
   .annual-month-card .cal-day { min-height: 42px; padding: 3px 2px; border-radius: 8px; font-size: 0.68rem; justify-content: flex-start; }
-  .annual-month-card .cal-day.has-note { min-height: 54px; background: var(--accent-soft); border-color: var(--accent); }
+  .annual-month-card .cal-day.has-note { min-height: 54px; }
   .annual-month-card .cal-tag-dot { font-size: 0.5rem; line-height: 1.12; padding: 1.5px 3.5px; border-radius: 5px; margin-top: 1px; font-weight: 600; }
 
   .cc-date-pair { display: flex; align-items: center; justify-content: center; gap: 2px; }
@@ -862,7 +864,7 @@
   .color-swatch { width: 24px; height: 24px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
   .color-swatch.active { border-color: var(--ink); transform: scale(1.1); }
 
-  /* === Paleta combinada pastel + títulos vivos y coherentes === */
+  /* === Paleta dinámica por bloque + cambio total al cambiar de mes === */
   :root {
     --lotus: #F2C7DB;
     --lotus-soft: #FBE9F1;
@@ -876,98 +878,89 @@
     --aqua-soft: #E7F7F9;
     --lagoon: #7ADDF2;
     --lagoon-soft: #E0F6FB;
-    --ink-teal: #245E68;
+
+    --blk1-bg: #FEF9E2; --blk1-bd: #E5CE6B; --blk1-tx: #6F5808;
+    --blk2-bg: #F1ECFC; --blk2-bd: #A98CE8; --blk2-tx: #472C7A;
+    --blk3-bg: #E9F7EC; --blk3-bd: #8CCB9B; --blk3-tx: #1F5B2E;
+    --blk4-bg: #E7F7F9; --blk4-bd: #7CCBD6; --blk4-tx: #165963;
+    --blk5-bg: #E0F6FB; --blk5-bd: #5AC8E0; --blk5-tx: #104E5C;
+    --blk6-bg: #FBE9F1; --blk6-bd: #E29AB9; --blk6-tx: #7B1E49;
+    --blk7-bg: #FFF1E6; --blk7-bd: #F3A972; --blk7-tx: #8A3806;
   }
 
   html, body {
-    background-color: #FBF6F8 !important;
+    background-color: var(--accent-soft) !important;
     background-image: linear-gradient(
       165deg,
-      rgba(242, 199, 219, 0.56) 0%,
-      rgba(252, 240, 185, 0.46) 38%,
-      rgba(191, 232, 200, 0.46) 68%,
-      rgba(203, 183, 245, 0.38) 86%,
-      rgba(122, 221, 242, 0.48) 100%
+      var(--blk6-bg) 0%,
+      var(--blk1-bg) 35%,
+      var(--blk3-bg) 68%,
+      var(--blk4-bg) 100%
     ) !important;
     background-attachment: fixed !important;
   }
 
   .app-header,
   .bottom-nav {
-    background: rgba(255, 255, 255, 0.9) !important;
-    border-color: var(--lotus) !important;
-  }
-
-  .brand-title,
-  .card-title,
-  .cap-title-script,
-  .consumos-title,
-  .summary-month-title,
-  .annual-month-title,
-  .measures-banner,
-  .bloom-heading {
-    width: 100%;
-    text-align: center !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-color: var(--accent-border) !important;
   }
 
   .brand-title {
-    color: #C2185B !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    width: 100%;
+    text-align: center !important;
+    color: var(--accent-text) !important;
   }
 
-  #panel-hoy > .card:nth-of-type(1) .card-title { color: #E65100 !important; }
-  #panel-hoy > .card:nth-of-type(2) .card-title { color: #7B1FA2 !important; }
-  #panel-hoy > .card:nth-of-type(3) .card-title { color: #1B5E20 !important; }
-  #panel-hoy > .card:nth-of-type(4) .card-title { color: #00695C !important; }
-  #panel-hoy > .card:nth-of-type(5) .cap-title-script { color: #C2185B !important; }
-  #panel-hoy > .consumos-card .consumos-title { color: #EF6C00 !important; }
-  #panel-hoy > .card:nth-of-type(6) .card-title { color: #D81B60 !important; }
-
-  .summary-month-title,
-  .annual-month-title,
-  .measures-banner,
-  .bloom-heading,
-  .consumos-section-title,
-  .summary-cat-label,
-  .measures-cols-head {
-    color: #C2185B !important;
-    border-color: #F48FB1 !important;
+  .month-pill.active {
+    box-shadow: 0 0 0 2px var(--accent) !important;
   }
 
-  #monthStrip .month-pill:nth-child(1) { background: var(--lotus) !important; border-color: #E3A7C2 !important; color: #5E2942 !important; }
-  #monthStrip .month-pill:nth-child(2) { background: var(--mint) !important; border-color: #9BD3A8 !important; color: #265433 !important; }
-  #monthStrip .month-pill:nth-child(3) { background: var(--aqua) !important; border-color: #8FD2DC !important; color: #1F535C !important; }
-  #monthStrip .month-pill:nth-child(4) { background: var(--lily) !important; border-color: #AE95E6 !important; color: #3E2A6B !important; }
-  #monthStrip .month-pill:nth-child(5) { background: var(--lagoon) !important; border-color: #55CBE5 !important; color: #124C59 !important; }
-  #monthStrip .month-pill:nth-child(6) { background: var(--sun) !important; border-color: #EBDA8A !important; color: #635318 !important; }
-  #monthStrip .month-pill:nth-child(7) { background: var(--lotus-soft) !important; border-color: var(--lotus) !important; color: #5E2942 !important; }
-  #monthStrip .month-pill:nth-child(8) { background: var(--mint-soft) !important; border-color: var(--mint) !important; color: #265433 !important; }
-  #monthStrip .month-pill:nth-child(9) { background: var(--aqua-soft) !important; border-color: var(--aqua) !important; color: #1F535C !important; }
-  #monthStrip .month-pill:nth-child(10) { background: var(--lily-soft) !important; border-color: var(--lily) !important; color: #3E2A6B !important; }
-  #monthStrip .month-pill:nth-child(11) { background: var(--lagoon-soft) !important; border-color: var(--lagoon) !important; color: #124C59 !important; }
-  #monthStrip .month-pill:nth-child(12) { background: var(--sun-soft) !important; border-color: var(--sun) !important; color: #635318 !important; }
-  #monthStrip .month-pill.active { box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.35) !important; }
+  #panel-hoy > .card:nth-of-type(1) { background: var(--blk1-bg) !important; border-color: var(--blk1-bd) !important; }
+  #panel-hoy > .card:nth-of-type(1) .card-title { color: var(--blk1-tx) !important; }
 
-  #panel-hoy > .card:nth-of-type(1) { background: var(--sun-soft) !important; border-color: var(--sun) !important; }
-  #panel-hoy > .card:nth-of-type(2) { background: var(--lily-soft) !important; border-color: var(--lily) !important; }
-  #panel-hoy > .card:nth-of-type(3) { background: var(--mint-soft) !important; border-color: var(--mint) !important; }
-  #panel-hoy > .card:nth-of-type(4) { background: var(--aqua-soft) !important; border-color: var(--aqua) !important; }
-  #panel-hoy > .card:nth-of-type(5) { background: var(--lotus-soft) !important; border-color: var(--lotus) !important; }
-  #panel-hoy > .consumos-card       { background: var(--aqua-soft) !important; border-color: var(--aqua) !important; }
-  #panel-hoy > .card:nth-of-type(6) { background: var(--sun-soft) !important; border-color: var(--sun) !important; }
+  #panel-hoy > .card:nth-of-type(2) { background: var(--blk2-bg) !important; border-color: var(--blk2-bd) !important; }
+  #panel-hoy > .card:nth-of-type(2) .card-title { color: var(--blk2-tx) !important; }
 
-  #moodGrid .mood-btn:nth-child(6n+1) { background: var(--lotus) !important; border-color: #E3A7C2 !important; color: #5E2942 !important; }
-  #moodGrid .mood-btn:nth-child(6n+2) { background: var(--lagoon) !important; border-color: #55CBE5 !important; color: #124C59 !important; }
-  #moodGrid .mood-btn:nth-child(6n+3) { background: var(--sun) !important; border-color: #EBDA8A !important; color: #635318 !important; }
-  #moodGrid .mood-btn:nth-child(6n+4) { background: var(--lily) !important; border-color: #AE95E6 !important; color: #3E2A6B !important; }
-  #moodGrid .mood-btn:nth-child(6n+5) { background: var(--mint) !important; border-color: #9BD3A8 !important; color: #265433 !important; }
-  #moodGrid .mood-btn:nth-child(6n)   { background: var(--aqua) !important; border-color: #8FD2DC !important; color: #1F535C !important; }
-  #moodGrid .mood-btn.active { box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.35) !important; }
+  #panel-hoy > .card:nth-of-type(3) { background: var(--blk3-bg) !important; border-color: var(--blk3-bd) !important; }
+  #panel-hoy > .card:nth-of-type(3) .card-title { color: var(--blk3-tx) !important; }
 
-  .bottom-nav .nav-btn:nth-child(1) { background: var(--lotus-soft) !important; border-color: var(--lotus) !important; color: #5E2942 !important; }
-  .bottom-nav .nav-btn:nth-child(2) { background: var(--sun-soft) !important; border-color: var(--sun) !important; color: #635318 !important; }
-  .bottom-nav .nav-btn:nth-child(3) { background: var(--aqua-soft) !important; border-color: var(--aqua) !important; color: #1F535C !important; }
-  .bottom-nav .nav-btn.active { box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.3) !important; }
+  #panel-hoy > .card:nth-of-type(4) { background: var(--blk4-bg) !important; border-color: var(--blk4-bd) !important; }
+  #panel-hoy > .card:nth-of-type(4) .card-title,
+  #panel-hoy > .card:nth-of-type(4) .cat-header-row td,
+  #panel-hoy > .card:nth-of-type(4) .hair-box-title { color: var(--blk4-tx) !important; }
+  #panel-hoy > .card:nth-of-type(4) .tracker-wrap,
+  #panel-hoy > .card:nth-of-type(4) table.tracker-table th,
+  #panel-hoy > .card:nth-of-type(4) table.tracker-table td { border-color: var(--blk4-bd) !important; }
+  #panel-hoy > .card:nth-of-type(4) table.tracker-table thead th,
+  #panel-hoy > .card:nth-of-type(4) .cat-header-row td { background: var(--blk4-bg) !important; color: var(--blk4-tx) !important; }
+
+  #panel-hoy > .consumos-card { background: var(--blk5-bg) !important; border-color: var(--blk5-bd) !important; }
+  #panel-hoy > .consumos-card .consumos-title,
+  #panel-hoy > .consumos-card .consumos-section-title,
+  #panel-hoy > .consumos-card table.consumos-table th { color: var(--blk5-tx) !important; border-color: var(--blk5-bd) !important; }
+  #panel-hoy > .consumos-card .consumos-section-title,
+  #panel-hoy > .consumos-card table.consumos-table th,
+  #panel-hoy > .consumos-card .compras-row.head { background: var(--blk5-bg) !important; color: var(--blk5-tx) !important; }
+  #panel-hoy > .consumos-card .consumos-wrap,
+  #panel-hoy > .consumos-card table.consumos-table td,
+  #panel-hoy > .consumos-card .compras-row { border-color: var(--blk5-bd) !important; }
+
+  #panel-hoy > .card:nth-of-type(5) { background: var(--blk6-bg) !important; border-color: var(--blk6-bd) !important; }
+  #panel-hoy > .card:nth-of-type(5) .cap-card { background: var(--blk6-bg) !important; border-color: var(--blk6-bd) !important; }
+  #panel-hoy > .card:nth-of-type(5) .cap-header { background: var(--blk6-bg) !important; border-color: var(--blk6-bd) !important; }
+  #panel-hoy > .card:nth-of-type(5) .cap-title-script,
+  #panel-hoy > .card:nth-of-type(5) .cap-row label { color: var(--blk6-tx) !important; }
+  #panel-hoy > .card:nth-of-type(5) .cap-row { border-color: var(--blk6-bd) !important; }
+
+  #panel-hoy > .card:nth-of-type(6) { background: var(--blk7-bg) !important; border-color: var(--blk7-bd) !important; }
+  #panel-hoy > .card:nth-of-type(6) .card-title { color: var(--blk7-tx) !important; }
+
+  .bottom-nav .nav-btn.active {
+    background: var(--accent) !important;
+    color: #FFFFFF !important;
+    border-color: var(--accent) !important;
+  }
 </style>
 </head>
 <body>
@@ -1041,6 +1034,25 @@
       </div>
     </div>
 
+    <div class="consumos-card">
+      <div class="card-head" style="margin-bottom:4px;">
+        <h2 class="consumos-title" style="margin:0;flex:1;">Control de Consumos de Productos</h2>
+      </div>
+      <div id="consumosSectionsContainer"></div>
+
+      <div class="consumos-section-title">Compras del Mes</div>
+      <div class="compras-row head" style="font-weight:700;font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
+        <span style="padding-left:6px;">Producto</span>
+        <span style="text-align:center;">Comprado</span>
+        <span></span>
+      </div>
+      <div id="comprasMesList"></div>
+      <div class="row-inline" style="margin-top:8px;">
+        <input type="text" id="newCompraInput" placeholder="Agregar producto a compras del mes..." style="flex:1;" />
+        <button type="button" class="btn sm secondary" data-action="add-compra">Agregar</button>
+      </div>
+    </div>
+
     <div class="card">
       <div class="cap-card">
         <div class="cap-header">
@@ -1055,25 +1067,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="consumos-card">
-      <div class="card-head" style="margin-bottom:4px;">
-        <h2 class="consumos-title" style="margin:0;flex:1;">Control de Consumos de Productos</h2>
-      </div>
-      <div id="consumosSectionsContainer"></div>
-
-      <div class="consumos-section-title">Compras del Mes</div>
-      <div class="compras-row head" style="font-weight:700;color:#C2185B;font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
-        <span style="padding-left:6px;">Producto</span>
-        <span style="text-align:center;">Comprado</span>
-        <span></span>
-      </div>
-      <div id="comprasMesList"></div>
-      <div class="row-inline" style="margin-top:8px;">
-        <input type="text" id="newCompraInput" placeholder="Agregar producto a compras del mes..." style="flex:1;" />
-        <button type="button" class="btn sm secondary" data-action="add-compra">Agregar</button>
       </div>
     </div>
 
@@ -1238,18 +1231,138 @@
   const DEFAULT_YEAR = 2027;
 
   const MONTHS = [
-    { name: "Enero", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
-    { name: "Febrero", accent: "#689F38", soft: "#F1F8E9", border: "#C5E1A5", text: "#33691E" },
-    { name: "Marzo", accent: "#00838F", soft: "#E0F7FA", border: "#80DEEA", text: "#006064" },
-    { name: "Abril", accent: "#E64A19", soft: "#FBE9E7", border: "#FFAB91", text: "#BF360C" },
-    { name: "Mayo", accent: "#6A1B9A", soft: "#F3E5F5", border: "#CE93D8", text: "#4A148C" },
-    { name: "Junio", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
-    { name: "Julio", accent: "#00796B", soft: "#E0F2F1", border: "#80CBC4", text: "#004D40" },
-    { name: "Agosto", accent: "#8E24AA", soft: "#F3E5F5", border: "#E1BEE7", text: "#6A148C" },
-    { name: "Septiembre", accent: "#0277BD", soft: "#E1F5FE", border: "#81D4FA", text: "#01579B" },
-    { name: "Octubre", accent: "#EF6C00", soft: "#FFF3E0", border: "#FFCC80", text: "#E65100" },
-    { name: "Noviembre", accent: "#1565C0", soft: "#E3F2FD", border: "#90CAF9", text: "#0D47A1" },
-    { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A144D" }
+    { name: "Enero", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F",
+      blocks: [
+        { bg: "#FEF9E2", bd: "#E5CE6B", tx: "#6F5808" },
+        { bg: "#F1ECFC", bd: "#A98CE8", tx: "#472C7A" },
+        { bg: "#E9F7EC", bd: "#8CCB9B", tx: "#1F5B2E" },
+        { bg: "#E7F7F9", bd: "#7CCBD6", tx: "#165963" },
+        { bg: "#E0F6FB", bd: "#5AC8E0", tx: "#104E5C" },
+        { bg: "#FBE9F1", bd: "#E29AB9", tx: "#7B1E49" },
+        { bg: "#FFF1E6", bd: "#F3A972", tx: "#8A3806" }
+      ]
+    },
+    { name: "Febrero", accent: "#689F38", soft: "#F1F8E9", border: "#C5E1A5", text: "#33691E",
+      blocks: [
+        { bg: "#F1F8E9", bd: "#AED581", tx: "#33691E" },
+        { bg: "#E8F5E9", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#FFFDE7", bd: "#DCE775", tx: "#5D6613" },
+        { bg: "#E0F7FA", bd: "#80DEEA", tx: "#006064" },
+        { bg: "#F3E5F5", bd: "#CE93D8", tx: "#4A148C" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" },
+        { bg: "#FFF3E0", bd: "#FFCC80", tx: "#E65100" }
+      ]
+    },
+    { name: "Marzo", accent: "#00838F", soft: "#E0F7FA", border: "#80DEEA", text: "#006064",
+      blocks: [
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#E0F2F1", bd: "#4DB6AC", tx: "#004D40" },
+        { bg: "#E1F5FE", bd: "#4FC3F7", tx: "#01579B" },
+        { bg: "#FEF9E2", bd: "#E5CE6B", tx: "#6F5808" },
+        { bg: "#F1ECFC", bd: "#B39DDB", tx: "#311B92" },
+        { bg: "#FBE9F1", bd: "#F48FB1", tx: "#880E4F" },
+        { bg: "#E9F7EC", bd: "#81C784", tx: "#1B5E20" }
+      ]
+    },
+    { name: "Abril", accent: "#E64A19", soft: "#FBE9E7", border: "#FFAB91", text: "#BF360C",
+      blocks: [
+        { bg: "#FBE9E7", bd: "#FF8A65", tx: "#BF360C" },
+        { bg: "#FFF3E0", bd: "#FFB74D", tx: "#E65100" },
+        { bg: "#FEF9E2", bd: "#FFD54F", tx: "#7A5200" },
+        { bg: "#FCE4EC", bd: "#F06292", tx: "#880E4F" },
+        { bg: "#E9F7EC", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#F1ECFC", bd: "#BA68C8", tx: "#4A148C" }
+      ]
+    },
+    { name: "Mayo", accent: "#6A1B9A", soft: "#F3E5F5", border: "#CE93D8", text: "#4A148C",
+      blocks: [
+        { bg: "#F3E5F5", bd: "#BA68C8", tx: "#4A148C" },
+        { bg: "#EDE7F6", bd: "#9575CD", tx: "#311B92" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#FEF9E2", bd: "#E5CE6B", tx: "#6F5808" },
+        { bg: "#E9F7EC", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#FFF3E0", bd: "#FFB74D", tx: "#E65100" }
+      ]
+    },
+    { name: "Junio", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F",
+      blocks: [
+        { bg: "#FCE4EC", bd: "#EC407A", tx: "#880E4F" },
+        { bg: "#FFF3E0", bd: "#FFA726", tx: "#BF360C" },
+        { bg: "#F3E5F5", bd: "#AB47BC", tx: "#4A148C" },
+        { bg: "#E0F7FA", bd: "#26C6DA", tx: "#006064" },
+        { bg: "#E9F7EC", bd: "#66BB6A", tx: "#1B5E20" },
+        { bg: "#FEF9E2", bd: "#FFEE58", tx: "#6F5808" },
+        { bg: "#E3F2FD", bd: "#42A5F5", tx: "#0D47A1" }
+      ]
+    },
+    { name: "Julio", accent: "#00796B", soft: "#E0F2F1", border: "#80CBC4", text: "#004D40",
+      blocks: [
+        { bg: "#E0F2F1", bd: "#4DB6AC", tx: "#004D40" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#E8F5E9", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#F3E5F5", bd: "#BA68C8", tx: "#4A148C" },
+        { bg: "#FEF9E2", bd: "#E5CE6B", tx: "#6F5808" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" },
+        { bg: "#FFF3E0", bd: "#FFB74D", tx: "#E65100" }
+      ]
+    },
+    { name: "Agosto", accent: "#8E24AA", soft: "#F3E5F5", border: "#E1BEE7", text: "#6A148C",
+      blocks: [
+        { bg: "#F3E5F5", bd: "#CE93D8", tx: "#6A148C" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" },
+        { bg: "#FFF3E0", bd: "#FFCC80", tx: "#E65100" },
+        { bg: "#E0F7FA", bd: "#80DEEA", tx: "#006064" },
+        { bg: "#E9F7EC", bd: "#A5D6A7", tx: "#1B5E20" },
+        { bg: "#EDE7F6", bd: "#B39DDB", tx: "#311B92" },
+        { bg: "#FEF9E2", bd: "#FFF59D", tx: "#6F5808" }
+      ]
+    },
+    { name: "Septiembre", accent: "#0277BD", soft: "#E1F5FE", border: "#81D4FA", text: "#01579B",
+      blocks: [
+        { bg: "#E1F5FE", bd: "#4FC3F7", tx: "#01579B" },
+        { bg: "#E3F2FD", bd: "#64B5F6", tx: "#0D47A1" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#E9F7EC", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#FEF9E2", bd: "#E5CE6B", tx: "#6F5808" },
+        { bg: "#F3E5F5", bd: "#BA68C8", tx: "#4A148C" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" }
+      ]
+    },
+    { name: "Octubre", accent: "#EF6C00", soft: "#FFF3E0", border: "#FFCC80", text: "#E65100",
+      blocks: [
+        { bg: "#FFF3E0", bd: "#FFA726", tx: "#E65100" },
+        { bg: "#FBE9E7", bd: "#FF8A65", tx: "#BF360C" },
+        { bg: "#FEF9E2", bd: "#FFD54F", tx: "#6F5808" },
+        { bg: "#F3E5F5", bd: "#BA68C8", tx: "#4A148C" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#E9F7EC", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" }
+      ]
+    },
+    { name: "Noviembre", accent: "#1565C0", soft: "#E3F2FD", border: "#90CAF9", text: "#0D47A1",
+      blocks: [
+        { bg: "#E3F2FD", bd: "#64B5F6", tx: "#0D47A1" },
+        { bg: "#E8EAF6", bd: "#7986CB", tx: "#1A237E" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#F3E5F5", bd: "#BA68C8", tx: "#4A148C" },
+        { bg: "#FEF9E2", bd: "#E5CE6B", tx: "#6F5808" },
+        { bg: "#E9F7EC", bd: "#81C784", tx: "#1B5E20" },
+        { bg: "#FCE4EC", bd: "#F48FB1", tx: "#880E4F" }
+      ]
+    },
+    { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A144D",
+      blocks: [
+        { bg: "#FCE4EC", bd: "#F06292", tx: "#6A144D" },
+        { bg: "#E9F7EC", bd: "#66BB6A", tx: "#1B5E20" },
+        { bg: "#FEF9E2", bd: "#FFD54F", tx: "#6F5808" },
+        { bg: "#E3F2FD", bd: "#64B5F6", tx: "#0D47A1" },
+        { bg: "#F3E5F5", bd: "#BA68C8", tx: "#4A148C" },
+        { bg: "#E0F7FA", bd: "#4DD0E1", tx: "#006064" },
+        { bg: "#FFF3E0", bd: "#FFB74D", tx: "#E65100" }
+      ]
+    }
   ];
 
   const NOTE_COLORS = ["#C2185B", "#E64A19", "#689F38", "#0277BD", "#6A1B9A", "#00796B"];
@@ -1273,6 +1386,8 @@
   const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
 
   const BODY_MEASURE_FIELDS = [
+    { key: "peso", label: "Peso", unit: "kg" },
+    { key: "altura", label: "Altura", unit: "cm" },
     { key: "hombro", label: "Hombro", unit: "cm" },
     { key: "busto", label: "Busto", unit: "cm" },
     { key: "busto_bajo", label: "Busto Bajo", unit: "cm" },
@@ -1601,6 +1716,12 @@
     root.style.setProperty("--accent-soft", m.soft);
     root.style.setProperty("--accent-border", m.border);
     root.style.setProperty("--accent-text", m.text);
+    const blocks = Array.isArray(m.blocks) ? m.blocks : MONTHS[0].blocks;
+    blocks.forEach((blk, idx) => {
+      root.style.setProperty("--blk" + (idx + 1) + "-bg", blk.bg);
+      root.style.setProperty("--blk" + (idx + 1) + "-bd", blk.bd);
+      root.style.setProperty("--blk" + (idx + 1) + "-tx", blk.tx);
+    });
     const calBadge = document.getElementById("calYearBadge");
     if (calBadge) calBadge.textContent = String(DEFAULT_YEAR);
   }
@@ -1649,9 +1770,13 @@
   function renderMonthStrip() {
     const strip = document.getElementById("monthStrip");
     if (!strip) return;
-    strip.innerHTML = MONTHS.map((m, idx) =>
-      '<button type="button" class="month-pill ' + (idx === state.activeMonth ? "active" : "") + '" data-action="select-month" data-month="' + idx + '">' + m.name + "</button>"
-    ).join("");
+    strip.innerHTML = MONTHS.map((m, idx) => {
+      const isActive = idx === state.activeMonth;
+      const style = isActive
+        ? "background:" + m.accent + ";border-color:" + m.accent + ";color:#FFFFFF;"
+        : "background:" + m.soft + ";border-color:" + m.border + ";color:" + m.text + ";";
+      return '<button type="button" class="month-pill ' + (isActive ? "active" : "") + '" style="' + style + '" data-action="select-month" data-month="' + idx + '">' + m.name + "</button>";
+    }).join("");
   }
 
   function renderTabs() {
@@ -1748,10 +1873,15 @@
     const moodGrid = document.getElementById("moodGrid");
     const selectedMoods = day.moods || [];
     const allMoods = [...DEFAULT_MOODS, ...(state.customMoods || [])];
+    const mBlocks = (MONTHS[state.activeMonth] && MONTHS[state.activeMonth].blocks) || MONTHS[0].blocks;
     if (moodGrid) {
-      moodGrid.innerHTML = allMoods.map(m => {
+      moodGrid.innerHTML = allMoods.map((m, idx) => {
         const active = selectedMoods.includes(m);
-        return '<button type="button" class="mood-btn ' + (active ? "active" : "") + '" aria-pressed="' + (active ? "true" : "false") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>";
+        const blk = mBlocks[idx % mBlocks.length];
+        const style = active
+          ? "background:var(--accent);border-color:var(--accent);color:#FFFFFF;"
+          : "background:" + blk.bg + ";border-color:" + blk.bd + ";color:" + blk.tx + ";";
+        return '<button type="button" class="mood-btn ' + (active ? "active" : "") + '" style="' + style + '" aria-pressed="' + (active ? "true" : "false") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>";
       }).join("");
     }
 
@@ -1890,16 +2020,21 @@
       const firstDay = new Date(DEFAULT_YEAR, mIdx, 1).getDay();
       const offset = (firstDay + 6) % 7;
       const daysInMonth = new Date(DEFAULT_YEAR, mIdx + 1, 0).getDate();
-      html += '<div class="annual-month-card"><h3 class="annual-month-title">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow">' + d + "</div>").join("");
+      const isSelected = mIdx === state.activeMonth;
+      const cardStyle = "background:" + m.soft + ";border-color:" + (isSelected ? m.accent : m.border) + ";";
+      const titleStyle = "color:" + m.text + ";";
+
+      html += '<div class="annual-month-card ' + (isSelected ? "selected-month" : "") + '" style="' + cardStyle + '"><h3 class="annual-month-title" style="' + titleStyle + '">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow" style="color:' + m.text + ';">' + d + "</div>").join("");
       for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
         const raw = notesMap[d];
-        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: m.accent }] : []);
         notesTotal += list.length;
         list.forEach(it => {
-          summaryItems.push({ mIdx, d, label: m.name + " " + d, text: (it && it.text) || "", color: (it && it.color) || "#C2185B" });
+          summaryItems.push({ mIdx, d, label: m.name + " " + d, text: (it && it.text) || "", color: (it && it.color) || m.accent });
         });
-        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || "#C2185B") + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
+        const dayStyle = list.length ? "background:#FFFFFF;border-color:" + m.accent + ";" : "background:#FFFFFF;border-color:" + m.border + ";";
+        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" style="' + dayStyle + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || m.accent) + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
       }
       html += "</div></div>";
     });
@@ -1921,7 +2056,7 @@
     const mKey = ymKey(DEFAULT_YEAR, monthIdx);
     const md = ensureMonthData(mKey);
     const raw = md.calendarNotes[day];
-    const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+    const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].accent }] : []);
 
     const titleEl = document.getElementById("calModalTitle");
     if (titleEl) titleEl.textContent = MONTHS[monthIdx].name + " " + day + ", " + DEFAULT_YEAR;
@@ -1929,7 +2064,7 @@
     const listEl = document.getElementById("calModalNotesList");
     if (listEl) {
       listEl.innerHTML = list.length
-        ? list.map((it, idx) => '<div class="cal-note-row"><span style="color:' + escapeAttr(it.color || "#C2185B") + ';font-weight:600;">' + escapeHtml(it.text || "") + '</span><button type="button" class="btn sm danger" data-action="delete-cal-note" data-note-idx="' + idx + '">×</button></div>').join("")
+        ? list.map((it, idx) => '<div class="cal-note-row"><span style="color:' + escapeAttr(it.color || MONTHS[monthIdx].accent) + ';font-weight:600;">' + escapeHtml(it.text || "") + '</span><button type="button" class="btn sm danger" data-action="delete-cal-note" data-note-idx="' + idx + '">×</button></div>').join("")
         : '<p style="margin:0;font-size:0.82rem;color:var(--muted);">Sin notas en este día.</p>';
     }
 
@@ -2216,7 +2351,7 @@
       const { monthIdx, day } = editingCalTarget;
       const md = ensureMonthData(ymKey(DEFAULT_YEAR, monthIdx));
       const raw = md.calendarNotes[day];
-      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].accent }] : []);
       list.push({ text, color: selectedNoteColor });
       md.calendarNotes[day] = list;
       input.value = "";
@@ -2247,7 +2382,7 @@
       const { monthIdx, day } = editingCalTarget;
       const md = ensureMonthData(ymKey(DEFAULT_YEAR, monthIdx));
       const raw = md.calendarNotes[day];
-      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
+      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].accent }] : []);
       list.splice(Number(el.dataset.noteIdx), 1);
       if (list.length) md.calendarNotes[day] = list; else delete md.calendarNotes[day];
       saveState(); renderCalModal(); renderAnnualCalendar();
@@ -2565,3 +2700,4 @@
 </script>
 </body>
 </html>
+
