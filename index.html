@@ -1,2805 +1,1002 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Mi diario personal y bienestar</title>
-<style>
-  :root {
-    --accent: #D81B60;
-    --accent-soft: #FCE4EC;
-    --accent-border: #F48FB1;
-    --accent-text: #880E4F;
-    --bg: #FFFFFF;
-    --card: #FFFFFF;
-    --ink: #2A1922;
-    --muted: #7A5A6A;
-    --line: #F3D6E2;
-    --title-font: "Playfair Display", "Libre Baskerville", Georgia, "Times New Roman", serif;
-    --title-size: 1.08rem;
-  }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-html, body {
-    margin: 0;
-    padding: 0;
-    background-color: #FAF4F7;
-    background-image:
-      /* Estrellitas y destellos suaves */
-      radial-gradient(2px 2px at 14% 18%, rgba(255, 255, 255, 0.95), transparent 65%),
-      radial-gradient(3px 3px at 78% 14%, rgba(255, 255, 255, 0.9), transparent 65%),
-      radial-gradient(2px 2px at 36% 42%, rgba(255, 245, 250, 0.95), transparent 65%),
-      radial-gradient(4px 4px at 88% 58%, rgba(255, 255, 255, 0.85), transparent 70%),
-      radial-gradient(2px 2px at 22% 76%, rgba(255, 255, 255, 0.9), transparent 65%),
-      /* Confetti / bokeh pastel (rosa, durazno, lila, celeste) */
-      radial-gradient(7px 7px at 12% 30%, rgba(244, 143, 177, 0.28), transparent 70%),
-      radial-gradient(9px 9px at 84% 34%, rgba(255, 204, 128, 0.28), transparent 70%),
-      radial-gradient(8px 8px at 64% 72%, rgba(179, 157, 219, 0.26), transparent 70%),
-      radial-gradient(10px 10px at 28% 88%, rgba(128, 222, 234, 0.26), transparent 70%),
-      /* Base iridiscente muy clara */
-      linear-gradient(165deg, #FBF2F6 0%, #F7F3FA 45%, #F4F8FB 100%);
-    background-size:
-      220px 220px,
-      260px 260px,
-      190px 190px,
-      310px 310px,
-      240px 240px,
-      280px 280px,
-      320px 320px,
-      300px 300px,
-      340px 340px,
-      100% 100%;
-    background-attachment: fixed;
-    color: var(--ink);
-    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  
-  .app-header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: var(--accent-soft);
-    backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--accent-border);
-    padding: 12px 14px 10px;
-  }
-
-  .header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .brand-title {
-    margin: 0;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--accent-text);
-  }
-
-  .month-strip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 9px 0 2px;
-    scrollbar-width: none;
-  }
-  .month-strip::-webkit-scrollbar { display: none; }
-
-  .month-pill {
-    flex: 0 0 auto;
-    border: 1px solid var(--accent-border);
-    background: var(--card);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .month-pill.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
-  }
-
-  .main-container {
-    padding: 12px 12px 92px;
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-
-  .card {
-    position: relative;
-    background: var(--accent-soft);
-    border: 1.5px solid var(--accent-border);
-    border-radius: 20px;
-    padding: 15px;
-    margin-bottom: 14px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-  }
-  .card::before {
-    content: "✿";
-    position: absolute;
-    top: 8px;
-    right: 12px;
-    font-size: 0.78rem;
-    color: var(--accent-border);
-    opacity: 0.7;
-    pointer-events: none;
-  }
-
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .card-title {
-    margin: 0;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--accent-text);
-  }
-
-  .badge {
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    border: 1px solid var(--accent-border);
-  }
-
-  .row-inline {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  input[type="text"],
-  input[type="number"],
-  input[type="date"],
-  select,
-  textarea {
-    width: 100%;
-    border: 1px solid var(--accent-border);
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 0.88rem;
-    color: var(--ink);
-    background: #FFFFFF;
-    font-family: inherit;
-  }
-
-  input:focus, select:focus, textarea:focus {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-  }
-
-  .mood-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .mood-btn {
-    border: 1px solid var(--accent-border);
-    background: var(--card);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .mood-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
-  }
-
-  .steps-box {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .btn {
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #FFFFFF;
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .btn.secondary {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    border-color: var(--accent-border);
-  }
-
-  .btn.danger {
-    background: #FFF1F2;
-    color: #9F1239;
-    border-color: #FDA4AF;
-  }
-
-  .btn.sm {
-    padding: 5px 9px;
-    font-size: 0.76rem;
-    border-radius: 8px;
-  }
-
-  .filter-strip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 8px;
-    scrollbar-width: none;
-  }
-  .filter-strip::-webkit-scrollbar { display: none; }
-
-  .filter-chip {
-    flex: 0 0 auto;
-    border: 1px solid var(--accent-border);
-    background: #FFFFFF;
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .filter-chip.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
-  }
-
-  .tracker-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--accent-border);
-    border-radius: 12px;
-    background: #FFFFFF;
-  }
-
-  table.tracker-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 480px;
-    font-size: 0.84rem;
-  }
-
-  table.tracker-table th,
-  table.tracker-table td {
-    border-bottom: 1px solid var(--accent-border);
-    padding: 8px 8px;
-    text-align: center;
-  }
-
-  table.tracker-table th:first-child,
-  table.tracker-table td:first-child {
-    position: sticky;
-    left: 0;
-    background: #FFFFFF;
-    text-align: left;
-    font-weight: 600;
-    z-index: 2;
-    border-right: 1px solid var(--accent-border);
-    min-width: 165px;
-  }
-
-  .tracker-item-cell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  table.tracker-table thead th {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-weight: 700;
-  }
-
-  .cat-header-row td {
-    background: var(--accent-soft) !important;
-    color: var(--accent-text) !important;
-    font-family: var(--title-font) !important;
-    font-style: italic !important;
-    font-weight: 700;
-    text-align: left !important;
-    border-top: 1px solid var(--accent-border);
-    border-bottom: 1px solid var(--accent-border);
-  }
-
-  .heart-btn {
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    padding: 2px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .heart-svg {
-    width: 22px;
-    height: 22px;
-    transition: transform 0.12s ease;
-  }
-
-  .heart-btn:active .heart-svg { transform: scale(0.88); }
-
-  .tracker-add-box {
-    margin-top: 10px;
-  }
-  .tracker-add-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .tracker-add-row input[type="text"] {
-    flex: 1;
-    min-width: 0;
-    border-radius: 16px;
-    padding: 10px 14px;
-    font-size: 0.92rem;
-  }
-  .tracker-add-row .btn {
-    flex: 0 0 auto;
-    border-radius: 16px;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    white-space: nowrap;
-  }
-
-  .hair-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 10px;
-    padding: 12px;
-    background: #FFFFFF;
-    border: 1px solid var(--accent-border);
-    border-radius: 14px;
-  }
-  .hair-box-title {
-    grid-column: 1 / -1;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--accent-text);
-  }
-
-  .subtabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    scrollbar-width: none;
-  }
-  .subtabs::-webkit-scrollbar { display: none; }
-
-  .subtab-btn {
-    flex: 0 0 auto;
-    border: 1px solid var(--accent-border);
-    background: #FFFFFF;
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .subtab-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
-  }
-
-  .summary-month-card {
-    background: #FFFFFF;
-    border: 1px solid var(--accent-border);
-    border-radius: 16px;
-    padding: 13px 14px;
-    margin-bottom: 12px;
-  }
-  .summary-month-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-    padding-bottom: 6px;
-    border-bottom: 1px dotted var(--accent-border);
-  }
-  .summary-month-title {
-    margin: 0;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--accent-text);
-  }
-  .summary-cat-label {
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--muted);
-    margin: 8px 0 4px;
-  }
-  .summary-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .summary-item-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .summary-item-count {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-radius: 999px;
-    padding: 1px 7px;
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  .measures-sheet {
-    border: 2px solid var(--accent-border);
-    border-radius: 18px;
-    background: var(--accent-soft);
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(136, 14, 79, 0.05);
-  }
-  .measures-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  @media (max-width: 720px) {
-    .measures-grid { grid-template-columns: 1fr; }
-  }
-  .measures-col {
-    border-right: 1.5px solid var(--accent-border);
-    display: flex;
-    flex-direction: column;
-  }
-  .measures-col:last-child { border-right: none; }
-  .measures-banner {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-family: var(--title-font);
-    font-style: italic;
-    font-weight: 700;
-    font-size: var(--title-size);
-    text-align: center;
-    padding: 8px 10px;
-    letter-spacing: 0.01em;
-    border-bottom: 1px solid var(--accent-border);
-  }
-  .measures-cols-head {
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr 0.95fr;
-    gap: 6px;
-    padding: 7px 12px;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--accent-text);
-    border-bottom: 1px solid var(--line);
-    background: #FFFFFF;
-  }
-  .measures-cols-head span:not(:first-child) { text-align: center; }
-  .measures-cols-head input {
-    padding: 3px 4px !important;
-    font-size: 0.68rem !important;
-    text-align: center;
-    font-weight: 700;
-    min-width: 0;
-  }
-  .measure-row {
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr 0.95fr;
-    gap: 6px;
-    align-items: center;
-    padding: 6px 12px;
-    border-bottom: 1px dotted var(--accent-border);
-    background: #FFFFFF;
-    font-size: 0.84rem;
-  }
-  .measure-label {
-    font-family: inherit;
-    font-style: normal;
-    color: var(--ink);
-    font-size: 0.86rem;
-  }
-  .measure-cell {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    border-bottom: 1px dotted var(--accent-border);
-    padding-bottom: 1px;
-  }
-  .measure-cell input {
-    border: none !important;
-    background: transparent !important;
-    padding: 3px 4px !important;
-    font-size: 0.82rem !important;
-    text-align: center;
-    width: 100%;
-    min-width: 0;
-  }
-  .measure-paren {
-    font-size: 0.72rem;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-    margin-top: 8px;
-  }
-
-  .cal-dow {
-    text-align: center;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--muted);
-    padding: 4px 0;
-  }
-
-  .cal-day {
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    border-radius: 10px;
-    min-height: 54px;
-    padding: 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 600;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-  .cal-day:not(.empty):hover {
-    border-color: var(--accent);
-    box-shadow: 0 2px 6px rgba(194, 24, 91, 0.12);
-  }
-
-  .cal-day.empty {
-    background: transparent;
-    border-color: transparent;
-    cursor: default;
-  }
-
-  .cal-tag-dot {
-    font-size: 0.66rem;
-    line-height: 1.2;
-    padding: 2px 6px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: #FFFFFF;
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    text-align: center;
-  }
-
-  .bday-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    margin-top: 6px;
-    font-size: 0.84rem;
-    background: #FFFFFF;
-  }
-
-  .bloom-card {
-    border: 1.5px solid var(--accent-border);
-    border-radius: 18px;
-    background: var(--accent-soft);
-    padding: 18px 16px;
-    box-shadow: 0 3px 12px rgba(136, 14, 79, 0.05);
-  }
-
-  .bloom-heading {
-    text-align: center;
-    margin: 0 0 14px;
-    color: var(--accent-text);
-  }
-
-  .bloom-year {
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    display: block;
-  }
-
-  .bloom-row {
-    display: grid;
-    grid-template-columns: 28px 36px 1fr;
-    gap: 8px;
-    align-items: center;
-    padding: 7px 6px;
-    border-bottom: 1px dotted var(--accent-border);
-    background: #FFFFFF;
-    border-radius: 10px;
-    margin-bottom: 6px;
-  }
-  .bloom-check {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    border: 1.5px solid var(--accent);
-    background: #FFFFFF;
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.14s ease;
-  }
-  .bloom-check.done {
-    background: var(--accent);
-    color: #FFFFFF;
-  }
-  .bloom-row.done .bloom-num,
-  .bloom-row.done textarea {
-    text-decoration: line-through;
-    opacity: 0.65;
-  }
-  .bloom-num {
-    font-family: inherit;
-    font-style: normal;
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 0.94rem;
-    text-align: right;
-  }
-  .bloom-row textarea {
-    border: none;
-    background: transparent;
-    padding: 4px 6px;
-    font-size: 0.88rem;
-    line-height: 1.45;
-    resize: none;
-    overflow: hidden;
-    min-height: 30px;
-    width: 100%;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  .cap-card {
-    border: 1.5px solid var(--accent-border);
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--accent-soft);
-  }
-
-  .cap-header {
-    padding: 12px 14px;
-    background: var(--accent-soft);
-    border-bottom: 1px solid var(--accent-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .cap-title-script {
-    margin: 0;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--accent-text);
-  }
-
-  .cap-rows {
-    padding: 6px 10px;
-    background: #FFFFFF;
-  }
-
-  .cap-row {
-    display: grid;
-    grid-template-columns: 108px 1fr;
-    gap: 8px;
-    align-items: center;
-    border-bottom: 1px dotted var(--accent-border);
-    padding: 4px 0;
-  }
-
-  .cap-row label {
-    font-family: inherit;
-    font-style: normal;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--accent-text);
-  }
-
-  .cap-row input {
-    border: none;
-    background: transparent;
-    padding: 4px 6px;
-    font-size: 0.84rem;
-  }
-
-  .consumos-card {
-    position: relative;
-    border: 1.5px solid var(--accent-border);
-    border-radius: 22px;
-    background: var(--accent-soft);
-    padding: 15px;
-    margin-bottom: 14px;
-    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.08);
-  }
-  .consumos-card::before {
-    content: "✿";
-    position: absolute;
-    top: 8px;
-    right: 14px;
-    font-size: 0.78rem;
-    color: var(--accent-border);
-    opacity: 0.7;
-    pointer-events: none;
-  }
-  .consumos-title {
-    margin: 0 0 12px;
-    text-align: center;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--accent-text);
-  }
-  .consumos-section-title {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    border: 1px solid var(--accent-border);
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-weight: 700;
-    font-size: var(--title-size);
-    letter-spacing: 0.01em;
-    text-align: center;
-    margin: 12px 0 6px;
-  }
-  .consumos-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--accent-border);
-    border-radius: 12px;
-    background: #FFFFFF;
-  }
-  table.consumos-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 540px;
-    font-size: 0.8rem;
-  }
-  table.consumos-table th {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    font-family: inherit;
-    font-style: normal;
-    padding: 7px 6px;
-    border-bottom: 1px solid var(--accent-border);
-    text-align: center;
-  }
-  table.consumos-table td {
-    padding: 4px 5px;
-    border-bottom: 1px dotted var(--accent-border);
-    vertical-align: middle;
-  }
-  table.consumos-table td.prod-name {
-    font-family: inherit;
-    font-style: normal;
-    color: var(--ink);
-    font-weight: 600;
-    padding-left: 8px;
-    white-space: nowrap;
-  }
-  .del-row-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.96rem;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 1px 6px;
-    line-height: 1;
-    border-radius: 6px;
-  }
-  .del-row-btn:hover {
-    background: #FFF1F2;
-    color: #9F1239;
-  }
-  table.consumos-table input {
-    border: 1px solid transparent;
-    border-radius: 7px;
-    padding: 4px 6px;
-    font-size: 0.78rem;
-    background: transparent;
-    text-align: center;
-  }
-  table.consumos-table input:focus {
-    border-color: var(--accent-border);
-    background: #FFFFFF;
-    outline: none;
-  }
-  .compras-row {
-    display: grid;
-    grid-template-columns: 1fr 124px 32px;
-    gap: 6px;
-    align-items: center;
-    border-bottom: 1px dotted var(--accent-border);
-    padding: 4px 4px;
-    background: #FFFFFF;
-  }
-  .compras-row.head {
-    grid-template-columns: 1fr 124px 32px;
-    background: var(--accent-soft);
-  }
-  .compras-row input {
-    border: 1px solid transparent;
-    background: transparent;
-    padding: 4px 6px;
-    font-size: 0.8rem;
-    border-radius: 7px;
-  }
-
-  .task-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 7px 10px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    margin-top: 6px;
-    font-size: 0.84rem;
-    background: #FFFFFF;
-  }
-
-  .task-item.done span {
-    text-decoration: line-through;
-    color: var(--muted);
-  }
-
-  .status-banner {
-    display: none;
-    margin-bottom: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    border: 1.5px solid var(--accent-border);
-    color: var(--accent-text);
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: var(--title-size);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-  .status-banner.visible { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
-  .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    background: var(--accent-soft);
-    backdrop-filter: blur(8px);
-    border-top: 2px solid var(--accent-border);
-    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
-  .nav-btn {
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted);
-    border-radius: 12px;
-    padding: 7px 6px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .nav-btn.active {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    border-color: var(--accent-border);
-  }
-
-  .annual-cal-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  @media (max-width: 780px) {
-    .annual-cal-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 500px) {
-    .annual-cal-grid { grid-template-columns: 1fr; }
-  }
-  .annual-month-card {
-    border: 1px solid var(--accent-border);
-    border-radius: 14px;
-    padding: 8px;
-    background: #FFFFFF;
-  }
-  .annual-month-title {
-    margin: 0 0 6px;
-    font-family: var(--title-font);
-    font-style: italic;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--accent-text);
-    text-align: center;
-  }
-  .annual-month-card .cal-grid {
-    gap: 3px;
-    margin-top: 0;
-  }
-  .annual-month-card .cal-dow {
-    font-size: 0.64rem;
-    padding: 2px 0;
-  }
-  .annual-month-card .cal-day {
-    min-height: 42px;
-    padding: 3px 2px;
-    border-radius: 8px;
-    font-size: 0.68rem;
-    justify-content: flex-start;
-  }
-  .annual-month-card .cal-day.has-note {
-    min-height: 54px;
-    background: var(--accent-soft);
-    border-color: var(--accent);
-  }
-  .annual-month-card .cal-tag-dot {
-    font-size: 0.5rem;
-    line-height: 1.12;
-    padding: 1.5px 3.5px;
-    border-radius: 5px;
-    margin-top: 1px;
-    font-weight: 600;
-  }
-  .cc-date-pair {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-  }
-  .cc-date-pair input {
-    width: 34px !important;
-    padding: 3px 2px !important;
-    font-size: 0.74rem !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 6px !important;
-    background: #FFFFFF !important;
-  }
-  .cc-date-sep {
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 0.78rem;
-    user-select: none;
-  }
-  .compra-date-pair {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-  }
-  .compra-date-pair input {
-    width: 42px !important;
-    padding: 3px 3px !important;
-    font-size: 0.76rem !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 6px !important;
-    background: #FFFFFF !important;
-    text-align: center;
-  }
-  .sync-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-    padding: 6px 8px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid var(--accent-border);
-    font-size: 0.74rem;
-  }
-  .sync-bar input {
-    width: auto !important;
-    flex: 1 1 140px;
-    min-width: 110px;
-    padding: 4px 8px !important;
-    font-size: 0.75rem !important;
-    border-radius: 8px !important;
-  }
-  .sync-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #9E9E9E;
-    margin-right: 4px;
-  }
-  .sync-dot.ok { background: #2E7D32; }
-  .sync-dot.busy { background: #EF6C00; }
-  .sync-dot.err { background: #C62828; }
-
-  .storage-path-box {
-    background: #FFFFFF;
-    border: 1px solid var(--accent-border);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .cal-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    background: rgba(42, 25, 34, 0.45);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-  .cal-modal-backdrop.open { display: flex; }
-  .cal-modal-card {
-    width: 100%;
-    max-width: 420px;
-    background: #FFFFFF;
-    border: 2px solid var(--accent-border);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-  }
-  .cal-note-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 8px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    margin-top: 6px;
-    font-size: 0.82rem;
-  }
-  .color-swatches {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-  .color-swatch {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    border: 2px solid transparent;
-    cursor: pointer;
-  }
-  .color-swatch.active {
-    border-color: var(--ink);
-    transform: scale(1.1);
-  }
-  .measures-banner,
-  .bloom-heading {
-    text-align: center;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Diario Personal y Bienestar 2027</title>
+  <style>
+    :root {
+      --lotus: #F2C7DB;
+      --lotus-soft: #FBE9F1;
+      --sun: #FCF0B9;
+      --sun-soft: #FEF9E2;
+      --lily: #CBB7F5;
+      --lily-soft: #F1ECFC;
+      --mint: #BFE8C8;
+      --mint-soft: #E9F7EC;
+      --aqua: #B8E8EE;
+      --aqua-soft: #E7F7F9;
+      --lagoon: #7ADDF2;
+      --lagoon-soft: #E0F6FB;
+      --ink-teal: #245E68;
+      --ink: #2C3E44;
+      --muted: #6A7D84;
+      --white: #FFFFFF;
+      --radius: 18px;
+      --shadow: 0 6px 18px rgba(36, 94, 104, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FBF9FC;
+      background-image:
+        radial-gradient(2px 2px at 14% 18%, rgba(255, 255, 255, 0.95), transparent 65%),
+        radial-gradient(3px 3px at 78% 14%, rgba(255, 255, 255, 0.9), transparent 65%),
+        radial-gradient(2px 2px at 36% 42%, rgba(255, 245, 250, 0.95), transparent 65%),
+        radial-gradient(circle at 12% 10%, rgba(242, 199, 219, 0.45), transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(184, 232, 238, 0.48), transparent 46%),
+        radial-gradient(circle at 20% 82%, rgba(191, 232, 200, 0.45), transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(203, 183, 245, 0.45), transparent 46%),
+        radial-gradient(circle at 50% 48%, rgba(252, 240, 185, 0.35), transparent 55%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Cabecera */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--lotus);
+      padding: 12px 14px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand-title,
+    .card-title,
+    .cap-title-script,
+    .consumos-title,
+    .summary-month-title,
+    .annual-month-title,
+    .measures-banner,
+    .bloom-heading {
+      width: 100%;
+      text-align: center !important;
+      color: var(--ink-teal);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    /* Tira de meses */
+    .month-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .month-strip::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex: 0 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .pill.active {
+      box-shadow: 0 0 0 2px rgba(36, 94, 104, 0.25);
+      transform: translateY(-1px);
+    }
+
+    #monthStrip .pill:nth-child(1) { background: var(--lotus); border-color: #E3A7C2; color: #5E2942; }
+    #monthStrip .pill:nth-child(2) { background: var(--mint); border-color: #9BD3A8; color: #265433; }
+    #monthStrip .pill:nth-child(3) { background: var(--aqua); border-color: #8FD2DC; color: #1F535C; }
+    #monthStrip .pill:nth-child(4) { background: var(--lily); border-color: #AE95E6; color: #3E2A6B; }
+    #monthStrip .pill:nth-child(5) { background: var(--lagoon); border-color: #55CBE5; color: #124C59; }
+    #monthStrip .pill:nth-child(6) { background: var(--sun); border-color: #EBDA8A; color: #635318; }
+    #monthStrip .pill:nth-child(7) { background: var(--lotus-soft); border-color: var(--lotus); color: #5E2942; }
+    #monthStrip .pill:nth-child(8) { background: var(--mint-soft); border-color: var(--mint); color: #265433; }
+    #monthStrip .pill:nth-child(9) { background: var(--aqua-soft); border-color: var(--aqua); color: #1F535C; }
+    #monthStrip .pill:nth-child(10) { background: var(--lily-soft); border-color: var(--lily); color: #3E2A6B; }
+    #monthStrip .pill:nth-child(11) { background: var(--lagoon-soft); border-color: var(--lagoon); color: #124C59; }
+    #monthStrip .pill:nth-child(12) { background: var(--sun-soft); border-color: var(--sun); color: #635318; }
+
+    /* Contenedor */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--aqua);
+    }
+
+    #tab-diario .card:nth-of-type(1) { background: var(--sun-soft); border-color: var(--sun); }
+    #tab-diario .card:nth-of-type(2) { background: var(--lily-soft); border-color: var(--lily); }
+    #tab-diario .card:nth-of-type(3) { background: var(--mint-soft); border-color: var(--mint); }
+    #tab-diario .card:nth-of-type(4) { background: var(--aqua-soft); border-color: var(--aqua); }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--lily);
+      color: var(--ink-teal);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #DCE7EB;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--lagoon); }
+
+    .row-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #CBDCE2;
+      background: var(--white);
+      color: var(--ink-teal);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn.sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn.pink { background: var(--lotus); border-color: #E3A7C2; color: #5E2942; }
+    .btn.lagoon { background: var(--lagoon); border-color: #55CBE5; color: #124C59; }
+    .btn.sun { background: var(--sun); border-color: #EBDA8A; color: #635318; }
+    .btn.mint { background: var(--mint); border-color: #9BD3A8; color: #265433; }
+    .btn.lily { background: var(--lily); border-color: #AE95E6; color: #3E2A6B; }
+
+    /* Chips de ánimo */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .mood-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+    .mood-chip.selected {
+      opacity: 1;
+      box-shadow: 0 0 0 2px rgba(36, 94, 104, 0.28);
+    }
+    .mood-chip:nth-child(6n+1) { background: var(--lotus); border-color: #E3A7C2; color: #5E2942; }
+    .mood-chip:nth-child(6n+2) { background: var(--lagoon); border-color: #55CBE5; color: #124C59; }
+    .mood-chip:nth-child(6n+3) { background: var(--sun); border-color: #EBDA8A; color: #635318; }
+    .mood-chip:nth-child(6n+4) { background: var(--lily); border-color: #AE95E6; color: #3E2A6B; }
+    .mood-chip:nth-child(6n+5) { background: var(--mint); border-color: #9BD3A8; color: #265433; }
+    .mood-chip:nth-child(6n)   { background: var(--aqua); border-color: #8FD2DC; color: #1F535C; }
+
+    /* Tabla de registro (28 actividades) */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #EDF3F5;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    th:first-child, td:first-child { text-align: left; padding-left: 10px; }
+    .heart-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      color: #D2BCC7;
+    }
+    .heart-btn.on { color: #E25B91; }
+    .del-x {
+      background: none;
+      border: none;
+      color: #9AAAB0;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    /* Subpestañas Anual */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .subtab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--lily);
+      background: var(--white);
+      color: var(--ink-teal);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--lily);
+      color: #3E2A6B;
+    }
+    .subtab-panel { display: none; flex-direction: column; gap: 12px; }
+    .subtab-panel.active { display: flex; }
+
+    /* Medidas */
+    .measures-banner {
+      background: var(--lotus-soft);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin: 8px 0 6px;
+    }
+    .measures-cols-head {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink-teal);
+      margin-bottom: 4px;
+    }
+    .measure-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed #E2ECF0;
+    }
+    .measure-row.single {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .measure-label { font-size: 0.88rem; }
+    .measure-cell {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .measure-cell input {
+      padding: 5px 8px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .measure-paren { font-size: 0.75rem; color: var(--muted); }
+
+    /* Capricornio */
+    .cap-group {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid #E5EEF2;
+      margin-bottom: 10px;
+    }
+    .cap-group-title {
+      font-weight: 700;
+      color: var(--ink-teal);
+      text-align: center;
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+    }
+    .cap-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      justify-content: center;
+    }
+    .cap-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sun-soft);
+      border: 1px solid var(--sun);
+      color: #635318;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Barra inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--lotus);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px;
+      gap: 8px;
+      z-index: 30;
+    }
+    .nav-btn {
+      flex: 1;
+      max-width: 180px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .nav-btn:nth-child(1) { background: var(--lotus-soft); border-color: var(--lotus); color: #5E2942; }
+    .nav-btn:nth-child(2) { background: var(--sun-soft); border-color: var(--sun); color: #635318; }
+    .nav-btn:nth-child(3) { background: var(--aqua-soft); border-color: var(--aqua); color: #1F535C; }
+    .nav-btn.active { box-shadow: 0 0 0 2px rgba(36, 94, 104, 0.25); }
+
+    .hidden { display: none !important; }
+    .muted-note { font-size: 0.82rem; color: var(--muted); text-align: center; margin: 4px 0 0; }
+  </style>
 </head>
 <body>
-<header class="app-header">
-  <div class="header-top">
-    <h1 class="brand-title">Mi Diario Personal y Bienestar</h1>
-  </div>
-  <div class="month-strip" id="monthStrip"></div>
-</header>
-
-<main class="main-container">
-  <div class="status-banner" id="statusBanner">
-    <span id="statusMessage"></span>
-    <button type="button" class="btn sm secondary" data-action="restore-view">Restaurar vista</button>
-  </div>
-
-  <!-- PESTAÑA 1: DIARIO Y HÁBITOS -->
-  <section class="tab-panel active" id="panel-hoy">
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Fecha del día</h2>
-      </div>
-      <input type="date" id="activeDateInput" />
+  <header class="app-header">
+    <div class="header-top">
+      <h1 class="brand-title">Mi Diario Personal y Bienestar</h1>
     </div>
+    <div class="month-strip" id="monthStrip"></div>
+  </header>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Estado de Ánimo</h2>
-        <span class="badge" id="moodValueBadge">Sin marcar</span>
-      </div>
-      <div class="mood-grid" id="moodGrid"></div>
-      <div class="row-inline" style="margin-top:8px;">
-        <input type="text" id="newMoodInput" placeholder="Agregar estado de ánimo..." style="flex:1;" />
-        <button type="button" class="btn sm secondary" data-action="add-mood">Agregar</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Mis Pasos</h2>
-        <span class="badge" id="stepsTotalMonthBadge">0 pasos</span>
-      </div>
-      <div class="steps-box">
-        <input type="number" id="stepsInput" min="0" step="1" placeholder="Ej. 1.459" />
-        <button type="button" class="btn" data-action="save-steps">Guardar</button>
-      </div>
-    </div>
-
- <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Registro</h2>
-        <span class="badge" id="trackerMonthBadge">Corazones</span>
-      </div>
-      <div class="filter-strip" id="trackerFilterStrip"></div>
-      <div class="tracker-wrap">
-        <table class="tracker-table" id="trackerTable"></table>
-      </div>
-      <div class="tracker-add-box">
-        <div class="tracker-add-row">
-          <input type="text" id="newTrackerItemInput" placeholder="Agregar nuevo registro..." />
-          <button type="button" class="btn secondary" data-action="add-tracker-item">Agregar</button>
-        </div>
-      </div>
-      <div class="hair-grid" id="hairTrackerBox" style="display:none;">
-        <div class="hair-box-title">Registro de Mi Cabello (mensual)</div>
-        <div>
-          <label for="hairLengthInput" style="font-size:0.78rem;font-weight:600;color:var(--muted);">Largo Actual (cm)</label>
-          <input type="number" id="hairLengthInput" step="0.1" placeholder="Ej. 45.5" />
-        </div>
-        <div>
-          <label for="hairGrowthInput" style="font-size:0.78rem;font-weight:600;color:var(--muted);">Ha Crecido (cm)</label>
-          <input type="number" id="hairGrowthInput" step="0.1" placeholder="Ej. 1.2" />
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="cap-card">
-        <div class="cap-header">
-          <h2 class="cap-title-script">Signo Zodiacal · Capricornio</h2>
-        </div>
-        <div class="cap-body">
-          <div class="cap-rows" id="capricornioRowsHoy"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="consumos-card">
-      <div class="card-head" style="margin-bottom:4px;">
-        <h2 class="consumos-title" style="margin:0;text-align:left;flex:1;">Control de Consumos de Productos</h2>
-      </div>
-      <div id="consumosSectionsContainer"></div>
-
-      <div class="consumos-section-title">Compras del Mes</div>
-      <div class="compras-row head" style="font-weight:700;color:var(--accent-text);font-size:0.8rem;border-bottom:1px solid var(--accent-border);">
-        <span style="padding-left:6px;">Producto</span>
-        <span style="text-align:center;">Comprado</span>
-        <span></span>
-      </div>
-      <div id="comprasMesList"></div>
-      <div class="row-inline" style="margin-top:8px;">
-        <input type="text" id="newCompraInput" placeholder="Agregar producto a compras del mes..." style="flex:1;" />
-        <button type="button" class="btn sm secondary" data-action="add-compra">Agregar</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">Notas</h2>
-      </div>
-      <div class="row-inline">
-        <input type="text" id="newTaskInput" placeholder="Nueva tarea o recordatorio..." style="flex:1;" />
-        <button type="button" class="btn" data-action="add-task">Agregar</button>
-      </div>
-      <div id="tasksList"></div>
-      <textarea id="dayNotesInput" rows="5" placeholder="Notas libres del día y del mes..." style="margin-top:10px;"></textarea>
-    </div>
-  </section>
-
-  <!-- PESTAÑA 2: ANUAL -->
-  <section class="tab-panel" id="panel-anual">
-    <div class="subtabs" id="annualSubtabs">
-      <button type="button" class="subtab-btn active" data-subtab="medidas">Medidas</button>
-      <button type="button" class="subtab-btn" data-subtab="metas">2027 · Florecer</button>
-      <button type="button" class="subtab-btn" data-subtab="calendario">Calendario Anual</button>
-    </div>
-
-    <div id="subtab-medidas" class="annual-subpanel">
-      <div class="measures-sheet">
-        <div class="measures-grid">
-          <div class="measures-col">
-            <div class="measures-banner">MEDIDAS CORPORALES</div>
-            <div class="measures-cols-head">
-              <span></span>
-              <span><input type="text" id="measureDatePrevBody" placeholder="Antes" /></span>
-              <span><input type="text" id="measureDateCurrBody" placeholder="Ahora" /></span>
-            </div>
-            <div id="bodyMeasuresList"></div>
-          </div>
-          <div class="measures-col">
-            <div class="measures-banner">MEDIDAS PRENDAS</div>
-            <div class="measures-cols-head">
-              <span></span>
-              <span><input type="text" id="measureDatePrevGarment" placeholder="Antes" /></span>
-              <span><input type="text" id="measureDateCurrGarment" placeholder="Ahora" /></span>
-            </div>
-            <div id="garmentMeasuresList"></div>
-            <div class="measures-banner" style="margin-top:auto;">MEDIDAS CALZADO</div>
-            <div class="measures-cols-head">
-              <span></span>
-              <span><input type="text" id="measureDatePrevFootwear" placeholder="Antes" /></span>
-              <span><input type="text" id="measureDateCurrFootwear" placeholder="Ahora" /></span>
-            </div>
-            <div id="footwearMeasuresList"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="subtab-metas" class="annual-subpanel" style="display:none;">
-      <div class="bloom-card">
-        <div class="bloom-heading">
-          <span class="bloom-year">2027: El año en que todo comienza a florecer</span>
-        </div>
-        <div id="bloomList"></div>
-      </div>
-    </div>
-
-    <div id="subtab-calendario" class="annual-subpanel" style="display:none;">
+  <main class="container">
+    <!-- TAB 1: DIARIO Y HÁBITOS -->
+    <section id="tab-diario" class="tab-panel active">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Calendario Anual</h2>
-          <span class="badge" id="calYearBadge">2027</span>
+          <h2 class="card-title">Fecha del día</h2>
         </div>
-        <div class="annual-cal-grid" id="annualCalendarGrid"></div>
+        <input type="date" id="dateInput" />
       </div>
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Eventos y notas del año</h2>
-          <span class="badge" id="annualNotesCountBadge">0 notas</span>
-        </div>
-        <div id="annualNotesSummary"></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PESTAÑA 3: HISTORIAL -->
-  <section class="tab-panel" id="panel-historial">
-    <div class="subtabs" id="historySubtabs">
-      <button type="button" class="subtab-btn active" data-hsubtab="resumen">Resumen</button>
-      <button type="button" class="subtab-btn" data-hsubtab="respaldo">Respaldo y pasos</button>
-    </div>
-
-    <div id="hsubtab-resumen" class="history-subpanel">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Resumen general de registros</h2>
-          <span class="badge" id="summaryTotalBadge">0 veces</span>
+          <h2 class="card-title">Estado de Ánimo</h2>
+          <span class="badge" id="moodBadge">Sin elegir</span>
         </div>
-        <div class="filter-strip" id="summaryMonthStrip"></div>
-        <div id="monthlySummaryContainer"></div>
-      </div>
-    </div>
-
-    <div id="hsubtab-respaldo" class="history-subpanel" style="display:none;">
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Sincronización en la nube</h2>
-          <span class="badge"><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">Sync local</span></span>
-        </div>
-        <div class="storage-path-box" id="storageLocationsBox"></div>
-        <button type="button" class="btn sm secondary" id="toggleSyncSettingsBtn" style="margin-bottom:8px;">Mostrar ajustes de sincronización</button>
-        <div class="sync-bar" id="syncBar" style="display:none;margin-top:0;">
-          <input type="text" id="syncRoomInput" placeholder="Clave de sala (ej. Tam123)" />
-          <input type="text" id="syncUrlInput" placeholder="URL Firebase RTDB" />
-          <button type="button" class="btn sm" id="syncConnectBtn">Conectar</button>
-          <button type="button" class="btn sm secondary" id="syncPullBtn">Actualizar</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Resumen y Respaldo</h2>
-        </div>
-        <p id="historySummaryText" style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);"></p>
+        <div class="chips-wrap" id="moodChips"></div>
         <div class="row-inline">
-          <button type="button" class="btn" id="saveNowBackupBtn">Guardar ahora</button>
-          <button type="button" class="btn" data-action="export-json">Exportar JSON</button>
-          <label class="btn secondary" style="cursor:pointer;">
-            Importar JSON
-            <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
-          </label>
-          <button type="button" class="btn danger" data-action="clear-month">Limpiar mes</button>
+          <input type="text" id="newMoodInput" placeholder="Agregar estado de ánimo..." />
+          <button type="button" class="btn pink" id="addMoodBtn">Agregar</button>
         </div>
-        <div id="stepsHistoryList" style="margin-top:12px;"></div>
       </div>
-    </div>
-  </section>
-</main>
 
-<!-- MODAL NOTAS DEL CALENDARIO ANUAL -->
-<div class="cal-modal-backdrop" id="calNoteModal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
-  <div class="cal-modal-card">
-    <div class="card-head" style="margin-bottom:8px;">
-      <h3 class="card-title" id="calModalTitle">Nota del día</h3>
-      <button type="button" class="btn sm secondary" id="closeCalModalBtn">Cerrar</button>
-    </div>
-    <div id="calModalNotesList"></div>
-    <div style="margin-top:10px;">
-      <input type="text" id="calModalInput" placeholder="Escribe una nota o evento..." />
-      <div class="color-swatches" id="calColorSwatches"></div>
-      <div class="row-inline" style="margin-top:10px;justify-content:flex-end;">
-        <button type="button" class="btn sm" id="saveCalNoteBtn">Guardar nota</button>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Mis Pasos</h2>
+          <span class="badge" id="stepsBadge">0 pasos</span>
+        </div>
+        <div class="row-inline">
+          <input type="number" id="stepsInput" placeholder="Ej. 1459" min="0" />
+          <button type="button" class="btn lagoon" id="saveStepsBtn">Guardar</button>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
 
-<nav class="bottom-nav" aria-label="Navegación principal">
-  <button type="button" class="nav-btn active" data-tab="hoy">Diario y Hábitos</button>
-  <button type="button" class="nav-btn" data-tab="anual">Anual</button>
-  <button type="button" class="nav-btn" data-tab="historial">Historial</button>
-</nav>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Registro de Actividades</h2>
+          <span class="badge" id="activitiesBadge">28 ítems</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ítem</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesBody"></tbody>
+          </table>
+        </div>
+        <div class="row-inline" style="margin-top:10px;">
+          <input type="text" id="newActivityInput" placeholder="Nueva actividad..." />
+          <button type="button" class="btn mint" id="addActivityBtn">Agregar</button>
+        </div>
+      </div>
+    </section>
 
-<script>
-(function() {
-  "use strict";
+    <!-- TAB 2: ANUAL -->
+    <section id="tab-anual" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">2027 · Anual</h2>
+        </div>
+        <div class="subtabs">
+          <button type="button" class="subtab-btn active" data-subtab="medidas">Medidas</button>
+          <button type="button" class="subtab-btn" data-subtab="capricornio">Signo Zodiacal · Capricornio</button>
+        </div>
+      </div>
 
-  const STORAGE_KEY = "agenda_bienestar_v4";
-  const ANNUAL_BACKUP_KEY = "agenda_bienestar_annual_backup_v1";
-  const SYNC_CFG_KEY = "agenda_bienestar_sync_cfg_v1";
-  const DEFAULT_FIREBASE_URL = "https://mi-diario-personal-86401-default-rtdb.firebaseio.com";
-  const DEFAULT_ROOM_KEY = "Tam123";
-  const DEFAULT_YEAR = 2027;
+      <!-- SUBTAB MEDIDAS -->
+      <div id="subtab-medidas" class="subtab-panel active">
+        <div class="card">
+          <div class="measures-banner">MEDIDAS CORPORALES</div>
+          <div class="measures-cols-head">
+            <span></span>
+            <span>Antes</span>
+            <span>Ahora</span>
+          </div>
+          <div id="bodyMeasures"></div>
 
-  const MONTHS = [
-    { name: "Enero", accent: "#D81B60", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
-    { name: "Febrero", accent: "#689F38", soft: "#F1F8E9", border: "#C5E1A5", text: "#33691E" },
-    { name: "Marzo", accent: "#00838F", soft: "#E0F7FA", border: "#80DEEA", text: "#006064" },
-    { name: "Abril", accent: "#E64A19", soft: "#FBE9E7", border: "#FFAB91", text: "#BF360C" },
-    { name: "Mayo", accent: "#6A1B9A", soft: "#F3E5F5", border: "#CE93D8", text: "#4A148C" },
-    { name: "Junio", accent: "#C2185B", soft: "#FCE4EC", border: "#F48FB1", text: "#880E4F" },
-    { name: "Julio", accent: "#00796B", soft: "#E0F2F1", border: "#80CBC4", text: "#004D40" },
-    { name: "Agosto", accent: "#8E24AA", soft: "#F3E5F5", border: "#E1BEE7", text: "#6A148C" },
-    { name: "Septiembre", accent: "#0277BD", soft: "#E1F5FE", border: "#81D4FA", text: "#01579B" },
-    { name: "Octubre", accent: "#EF6C00", soft: "#FFF3E0", border: "#FFCC80", text: "#E65100" },
-    { name: "Noviembre", accent: "#1565C0", soft: "#E3F2FD", border: "#90CAF9", text: "#0D47A1" },
-    { name: "Diciembre", accent: "#AD1457", soft: "#FCE4EC", border: "#F48FB1", text: "#6A144D" }
-  ];
+          <div class="measures-banner">MEDIDAS PRENDAS</div>
+          <div id="garmentMeasures"></div>
 
-  const NOTE_COLORS = ["#C2185B", "#E64A19", "#689F38", "#0277BD", "#6A1B9A", "#00796B"];
+          <div class="measures-banner">MEDIDAS CALZADO</div>
+          <div id="footwearMeasures"></div>
+        </div>
+      </div>
 
-  const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada"];
-  const BASE_CATEGORIES = [
-    { id: "actividades", name: "Mis Actividades", items: ["Salida", "Cine", "Mall", "Parque", "Gym", "Fiesta", "Bar", "Juntas", "Conciertos", "Cerro", "Camping", "Caminatas", "Playa", "Viaje", "Desayuno", "Almuerzo", "Once", "Cena", "Café", "Dulces", "Trámite", "Trabajo", "Horas Extra", "Vacaciones", "Médico", "Exámenes", "Compras", "Pedidos"] },
-    { id: "salud", name: "Mi Salud", items: ["Dolor de Cabeza", "Resfriado", "Dolor de Ovarios", "Dolor Muscular", "Vómitos", "Alergias"] },
-    { id: "medicamentos", name: "Mis Medicamentos", items: ["Desloratadina", "Celecoxib", "Tensoliv", "Paracetamol", "Ibuprofeno", "Diclofenaco", "Ácido Mefenámico"] },
-    { id: "habitos", name: "Mis Hábitos", items: ["7 Horas de Sueño", "Levantarse Temprano", "SkinCare AM", "Tomar Agua 1.L", "Ir al Baño", "Comer Sano", "Tomar 10min De Sol", "Lectura", "Meditación", "Registro Diario", "SkinCare PM", "Ordenar la Pieza"] },
-    { id: "cabello", name: "Mi Cabello", items: ["Seco", "Opaco", "Frizz/Esponjado", "Con Brillo", "Suave/Hidratado", "Caída Normal", "Caída Excesiva", "Puntas Partidas", "Quebradizo", "Sano", "Sensible", "Picazón/Caspa", "Graso"] },
-    { id: "rostro", name: "Mi Rostro", items: ["Deshidratada", "Seca", "Mixta/Grasa", "Normal", "Áspera", "Luminosa", "Suave", "Acné", "Sensible", "Enrojecimiento", "Manchas", "Poros Dilatados", "Piel Calmada"] },
-    { id: "intimidad", name: "Mi Intimidad", items: ["Encuentros", "Protección", "Deseo"] },
-    { id: "sueno_energia", name: "Mi Sueño y Energía", items: ["Alta", "Estable", "Cansada", "Fatiga Física", "Agotadora", "Reparador", "Interrumpido", "Insomnio"] },
-    { id: "abdomen", name: "Mi Abdomen", items: ["Ligero", "Hinchado", "Pesado", "Gases", "Tensión Corporal", "Fatiga"] },
-    { id: "periodo", name: "Mi Periodo", items: ["Periodo", "Flujo Bajo", "Flujo Medio", "Flujo Alto", "Ovulando", "Sin Periodo"] },
-    { id: "autocuidado", name: "Mi Autocuidado", items: ["Corte de Pelo", "Tratamiento Capilar", "Aceite Capilar", "Uñas", "Pestañas", "Depilación", "Mascarilla Facial", "Mascarilla Capilar", "Exfoliación", "Otros"] },
-    { id: "clima", name: "El Clima", items: ["Soleado", "Nublado", "Viento", "Lluvioso", "Trueno", "Relámpagos", "Granizos", "Arco Iris", "Nieve"] },
-    { id: "ciclo_lunar", name: "Ciclo Lunar", items: ["Luna Nueva", "Luna Creciente", "Luna Llena", "Luna Menguante"] }
-  ];
-  const CAPRICORN_FIELDS = ["Energía", "Elemento", "Predicción", "Símbolo", "Amuleto", "Arcano", "Afirmación", "Fase Lunar", "Número", "Día", "Salud", "Amor", "Dinero", "Trabajo", "Animal", "Flor", "Color", "Cristal", "Piedra"];
+      <!-- SUBTAB CAPRICORNIO -->
+      <div id="subtab-capricornio" class="subtab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title cap-title-script">Signo Zodiacal · Capricornio</h2>
+          </div>
+          <div id="capricornContainer"></div>
+        </div>
+      </div>
+    </section>
 
-  const BODY_MEASURE_FIELDS = [
-    { key: "hombro", label: "Hombro", unit: "cm" },
-    { key: "busto", label: "Busto", unit: "cm" },
-    { key: "busto_bajo", label: "Busto Bajo", unit: "cm" },
-    { key: "largo_brazo", label: "Largo Brazo", unit: "cm" },
-    { key: "ancho_brazo", label: "Ancho Brazo", unit: "cm" },
-    { key: "muneca", label: "Muñeca", unit: "cm" },
-    { key: "cintura", label: "Cintura", unit: "cm" },
-    { key: "cadera", label: "Cadera", unit: "cm" },
-    { key: "largo_pierna", label: "Largo Pierna", unit: "cm" },
-    { key: "entre_pierna", label: "Entre Pierna", unit: "cm" },
-    { key: "muslo", label: "Muslo", unit: "cm" },
-    { key: "cabeza", label: "Cabeza", unit: "cm" }
-  ];
-  const GARMENT_MEASURE_FIELDS = [
-    { key: "largo_vestido", label: "Largo Vestido", unit: "cm" },
-    { key: "largo_polera", label: "Largo Polera", unit: "cm" },
-    { key: "largo_falda", label: "Largo Falda", unit: "cm" },
-    { key: "largo_short", label: "Largo Short", unit: "cm" },
-    { key: "largo_pantalones", label: "Largo Pantalones", unit: "cm" },
-    { key: "largo_total", label: "Largo Total", unit: "cm" },
-    { key: "sosten", label: "Sosten", unit: "cm" },
-    { key: "calzones", label: "Calzones", unit: "cm" },
-    { key: "calcetines", label: "Calcetines", unit: "cm" }
-  ];
-  const FOOTWEAR_MEASURE_FIELDS = [
-    { key: "ancho", label: "Ancho", unit: "cm" },
-    { key: "largo", label: "Largo", unit: "cm" }
-  ];
+    <!-- TAB 3: HISTORIAL -->
+    <section id="tab-historial" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Respaldo y pasos</h2>
+        </div>
+        <div class="row-inline" style="justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn pink" id="saveNowBackupBtn">Guardar ahora</button>
+          <button type="button" class="btn lily" id="toggleSyncSettingsBtn">Mostrar sincronización y ajustes</button>
+        </div>
 
-  function normalizeMoods(day) {
-    if (!day || typeof day !== "object") return [];
-    if (Array.isArray(day.moods)) {
-      return [...new Set(day.moods.map(m => String(m || "").trim()).filter(Boolean))];
-    }
-    if (day.mood) return [String(day.mood).trim()].filter(Boolean);
-    return [];
-  }
+        <!-- Sincronización y ajustes ocultos por defecto -->
+        <div id="syncBar" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px dashed #D8E4E8; display:flex; flex-direction:column; gap:8px;">
+          <p class="muted-note" id="syncStatusText">Estado: Guardado automático local + Firebase activo.</p>
+          <input type="text" id="syncRoomInput" placeholder="Sala (ej. Tam123)" />
+          <input type="text" id="syncURLInput" placeholder="URL Firebase RTDB (opcional)" />
+          <div class="row-inline" style="justify-content:center;">
+            <button type="button" class="btn lagoon sm" id="syncConnectBtn">Conectar / Guardar sala</button>
+            <button type="button" class="btn mint sm" id="syncPullBtn">Traer datos de la nube</button>
+          </div>
+        </div>
+      </div>
 
-  function hasAnnualData(annualObj) {
-    if (!annualObj || typeof annualObj !== "object") return false;
-    const hasBloom = Array.isArray(annualObj.bloom2027) &&
-      annualObj.bloom2027.some(v => String(v || "").trim() !== "");
-    const m = annualObj.measures || {};
-    const hasMeasures = ["body", "garment", "footwear"].some(sec =>
-      Object.values(m[sec] || {}).some(row =>
-        row && (String(row.prev || "").trim() !== "" || String(row.curr || "").trim() !== "")
-      )
-    );
-    return hasBloom || hasMeasures;
-  }
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title summary-month-title">Resumen de pasos guardados</h2>
+        </div>
+        <div id="stepsHistoryList" class="muted-note">Sin registros aún.</div>
+      </div>
+    </section>
+  </main>
 
-  function saveAnnualBackup(annualObj, monthsObj) {
-    if (!hasAnnualData(annualObj)) return;
-    try {
-      const calendarNotesByMonth = {};
-      if (monthsObj && typeof monthsObj === "object") {
-        Object.entries(monthsObj).forEach(([k, md]) => {
-          if (md && md.calendarNotes && Object.keys(md.calendarNotes).length) {
-            calendarNotesByMonth[k] = md.calendarNotes;
-          }
-        });
-      }
-      localStorage.setItem(ANNUAL_BACKUP_KEY, JSON.stringify({
-        savedAt: Date.now(),
-        annual: annualObj,
-        calendarNotesByMonth
-      }));
-    } catch (_) {}
-  }
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="diario">Diario y Hábitos</button>
+    <button type="button" class="nav-btn" data-tab="anual">Anual</button>
+    <button type="button" class="nav-btn" data-tab="historial">Historial</button>
+  </nav>
 
-  function rescueAnnualIfEmpty(targetState, prevState) {
-    const incomingAnnual = targetState && targetState.annual;
-    if (hasAnnualData(incomingAnnual)) {
-      saveAnnualBackup(incomingAnnual, targetState.months);
-      return;
-    }
-    if (prevState && hasAnnualData(prevState.annual)) {
-      targetState.annual = JSON.parse(JSON.stringify(prevState.annual));
-      return;
-    }
-    try {
-      const raw = localStorage.getItem(ANNUAL_BACKUP_KEY);
-      if (!raw) return;
-      const backup = JSON.parse(raw);
-      if (backup && hasAnnualData(backup.annual)) {
-        targetState.annual = JSON.parse(JSON.stringify(backup.annual));
-        if (backup.calendarNotesByMonth && targetState.months) {
-          Object.entries(backup.calendarNotesByMonth).forEach(([k, notes]) => {
-            if (!targetState.months[k]) targetState.months[k] = {};
-            if (!targetState.months[k].calendarNotes || !Object.keys(targetState.months[k].calendarNotes).length) {
-              targetState.months[k].calendarNotes = JSON.parse(JSON.stringify(notes));
-            }
-          });
-        }
-      }
-    } catch (_) {}
-  }
+  <script>
+    const STORAGE_KEY = "agenda_bienestar_v4";
+    const BACKUP_KEY = "agenda_bienestar_annual_backup_v1";
+    const MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 
-  function createDefaultState() {
-    return {
-      activeYear: DEFAULT_YEAR,
-      activeMonth: 0,
-      activeDate: DEFAULT_YEAR + "-01-01",
-      activeTab: "hoy",
-      activeSubtab: "medidas",
-      activeHistorySubtab: "resumen",
-      summaryMonthFilter: "all",
-      activeFilter: "all",
-      lastTrackerCat: "actividades",
-      days: { [DEFAULT_YEAR + "-01-01"]: { mood: "Tranquila", moods: ["Tranquila"], steps: 0, notes: "", tasks: [] } },
-      months: {},
-      customTrackers: [],
-      customCategoryItems: {},
-      customMoods: [],
-      customConsumosItems: {},
-      deletedConsumosItems: {},
-      deletedCategoryItems: {},
-      customMeasures: { body: [], garment: [], footwear: [] },
-      customCapricornio: [],
-      customColors: [],
-      annual: {
-        revision: "",
-        measures: { body: {}, garment: {}, footwear: {} },
-        bloom2027: Array.from({ length: 13 }, () => ""),
-        bloom2027Done: Array.from({ length: 13 }, () => false),
-        goals: [],
-        birthdays: [],
-        extras: { consumos: "", estampillas: "", entretenimiento: "", stamps: [] }
-      }
+    const DEFAULT_ACTIVITIES = [
+      "Desloratadina", "Vitaminas", "Tomar agua", "Cuidar piel mañana",
+      "Cuidar piel noche", "Protector solar", "Cepillar dientes", "Hilo dental",
+      "Caminar / pasos", "Estiramiento", "Ejercicio", "Comer fruta",
+      "Comer verduras", "Evitar chatarra", "Dormir 8 horas", "Leer",
+      "Meditar / respirar", "Ordenar pieza", "Lavar ropa", "Aseo personal",
+      "Mascarilla cabello", "Aceite en puntas", "Cuidar uñas", "Beber té / infusión",
+      "Anotar gastos", "Agradecimiento", "Sin pantallas antes de dormir", "Avanzar proyecto"
+    ];
+
+    const DEFAULT_MOODS = ["Feliz", "Tranquila", "Energética", "Cansada", "Sensible", "Estresada", "Sin Ánimos"];
+
+    const BODY_FIELDS = [
+      { key: "cuello", label: "Cuello", unit: "cm" },
+      { key: "hombros", label: "Hombros", unit: "cm" },
+      { key: "busto", label: "Busto", unit: "cm" },
+      { key: "cintura", label: "Cintura", unit: "cm" },
+      { key: "cadera", label: "Cadera", unit: "cm" },
+      { key: "muslo", label: "Muslo", unit: "cm" },
+      { key: "brazo", label: "Brazo", unit: "cm" }
+    ];
+
+    const GARMENT_FIELDS = [
+      { key: "largoVestido", label: "Largo Vestido", unit: "cm" },
+      { key: "largoPolera", label: "Largo Polera", unit: "cm" },
+      { key: "largoFalda", label: "Largo Falda", unit: "cm" },
+      { key: "largoShort", label: "Largo Short", unit: "cm" },
+      { key: "largoPantalones", label: "Largo Pantalones", unit: "cm" },
+      { key: "largoTotal", label: "Largo Total", unit: "cm" },
+      { key: "sosten", label: "Sostén", unit: "cm" },
+      { key: "calzones", label: "Calzones", unit: "cm" },
+      { key: "calcetines", label: "Calcetines", unit: "cm" }
+    ];
+
+    const FOOTWEAR_FIELDS = [
+      { key: "ancho", label: "Ancho", unit: "cm" },
+      { key: "largo", label: "Largo", unit: "cm" }
+    ];
+
+    const DEFAULT_CAPRICORN = {
+      colores: ["Negro", "Gris", "Marrón", "Verde oscuro"],
+      numeros: ["4", "8", "13", "22"],
+      piedras: ["Ónice", "Granate", "Obsidiana", "Cuarzo ahumado"],
+      joyeria: ["Plata", "Acero", "Aros pequeños"]
     };
-  }
 
-  let state = loadState();
-  if (state.deletedCategoryItems && state.deletedCategoryItems.actividades) {
-    state.deletedCategoryItems.actividades = [];
-  }
+    const CAP_LABELS = {
+      colores: "Colores de la suerte",
+      numeros: "Números",
+      piedras: "Piedras y cristales",
+      joyeria: "Joyería y detalles"
+    };
 
-  let editingCalTarget = null;
-  let selectedNoteColor = NOTE_COLORS[0];
-  let lastLocalEditAt = 0;
-  let lastLocalSaveStr = "";
-  let lastCloudSaveStr = "";
+    function todayISO() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
 
-  function getCategories() {
-    const extraMap = (state && state.customCategoryItems && typeof state.customCategoryItems === "object") ? state.customCategoryItems : {};
-    const deletedMap = (state && state.deletedCategoryItems && typeof state.deletedCategoryItems === "object") ? state.deletedCategoryItems : {};
-    return BASE_CATEGORIES.map(cat => {
-      const extra = Array.isArray(extraMap[cat.id]) ? extraMap[cat.id] : [];
-      const deleted = cat.id === "actividades" ? [] : (Array.isArray(deletedMap[cat.id]) ? deletedMap[cat.id] : []);
-      const merged = [...cat.items, ...extra].filter((item, idx, arr) => arr.indexOf(item) === idx && !deleted.includes(item));
-      return { id: cat.id, name: cat.name, items: merged };
-    });
-  }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
 
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
-      const base = createDefaultState();
-      const annualParsed = (parsed && parsed.annual && typeof parsed.annual === "object") ? parsed.annual : {};
-      const bloomArr = Array.isArray(annualParsed.bloom2027)
-        ? Array.from({ length: 13 }, (_, i) => annualParsed.bloom2027[i] || "")
-        : Array.from({ length: 13 }, (_, i) => (Array.isArray(annualParsed.goals) && annualParsed.goals[i]) || "");
-      const bloomDoneArr = Array.isArray(annualParsed.bloom2027Done)
-        ? Array.from({ length: bloomArr.length }, (_, i) => !!annualParsed.bloom2027Done[i])
-        : Array.from({ length: bloomArr.length }, () => false);
-      const normalizedDays = {};
-      if (parsed && parsed.days && typeof parsed.days === "object") {
-        Object.entries(parsed.days).forEach(([k, v]) => {
-          const moods = normalizeMoods(v);
-          normalizedDays[k] = {
-            mood: moods[0] || "",
-            moods,
-            steps: Number(v && v.steps) || 0,
-            notes: (v && v.notes) || "",
-            tasks: Array.isArray(v && v.tasks) ? v.tasks : []
-          };
-        });
-      }
-      const activeMonth = Number.isInteger(parsed && parsed.activeMonth) ? parsed.activeMonth : base.activeMonth;
-      const activeYear = DEFAULT_YEAR;
-      const activeDate = ymKey(activeYear, activeMonth) + "-01";
-      const loaded = {
-        ...base,
-        ...parsed,
-        activeYear,
-        activeMonth,
-        activeDate,
-        lastTrackerCat: parsed && parsed.lastTrackerCat ? String(parsed.lastTrackerCat) : "actividades",
-        activeHistorySubtab: parsed && parsed.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen",
-        summaryMonthFilter: parsed && parsed.summaryMonthFilter ? String(parsed.summaryMonthFilter) : "all",
-        days: Object.keys(normalizedDays).length ? normalizedDays : base.days,
-        months: parsed && parsed.months && typeof parsed.months === "object" ? parsed.months : {},
-        customTrackers: Array.isArray(parsed && parsed.customTrackers) ? parsed.customTrackers : [],
-        customCategoryItems: parsed && parsed.customCategoryItems && typeof parsed.customCategoryItems === "object" ? parsed.customCategoryItems : {},
-        customMoods: Array.isArray(parsed && parsed.customMoods) ? parsed.customMoods : [],
-        customConsumosItems: parsed && parsed.customConsumosItems && typeof parsed.customConsumosItems === "object" ? parsed.customConsumosItems : {},
-        deletedConsumosItems: parsed && parsed.deletedConsumosItems && typeof parsed.deletedConsumosItems === "object" ? parsed.deletedConsumosItems : {},
-        deletedCategoryItems: parsed && parsed.deletedCategoryItems && typeof parsed.deletedCategoryItems === "object" ? parsed.deletedCategoryItems : {},
-        customMeasures: {
-          body: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.body) ? parsed.customMeasures.body : [],
-          garment: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.garment) ? parsed.customMeasures.garment : [],
-          footwear: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.footwear) ? parsed.customMeasures.footwear : []
-        },
-        customCapricornio: Array.isArray(parsed && parsed.customCapricornio) ? parsed.customCapricornio : [],
-        customColors: Array.isArray(parsed && parsed.customColors) ? parsed.customColors : [],
-        annual: {
-          ...base.annual,
-          ...annualParsed,
-          measures: {
-            body: (annualParsed.measures && typeof annualParsed.measures.body === "object" && annualParsed.measures.body) || {},
-            garment: (annualParsed.measures && typeof annualParsed.measures.garment === "object" && annualParsed.measures.garment) || {},
-            footwear: (annualParsed.measures && typeof annualParsed.measures.footwear === "object" && annualParsed.measures.footwear) || {}
-          },
-          bloom2027: bloomArr,
-          bloom2027Done: bloomDoneArr,
-          goals: Array.isArray(annualParsed.goals) ? annualParsed.goals : [],
-          birthdays: Array.isArray(annualParsed.birthdays) ? annualParsed.birthdays : [],
-          extras: {
-            ...base.annual.extras,
-            ...(annualParsed.extras || {}),
-            stamps: Array.isArray(annualParsed.extras && annualParsed.extras.stamps) ? annualParsed.extras.stamps : []
-          }
-        }
+    function defaultState() {
+      return {
+        month: 0,
+        date: todayISO(),
+        moods: [...DEFAULT_MOODS],
+        activities: [...DEFAULT_ACTIVITIES],
+        days: {},
+        measures: { body: {}, garment: {}, footwear: {} },
+        capricorn: JSON.parse(JSON.stringify(DEFAULT_CAPRICORN)),
+        sync: { room: "Tam123", dbUrl: "" }
       };
-      rescueAnnualIfEmpty(loaded, null);
-      return loaded;
-    } catch (err) {
-      showError("No se pudo leer el almacenamiento local. Se usará una vista segura.");
-      return createDefaultState();
     }
-  }
 
-  let isApplyingRemote = false;
-  let syncSeq = 0;
-  let pushTimer = null;
-  let pollTimer = null;
-
-  function formatTimeNow() {
-    return new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  }
-
-  function saveState() {
-    state.activeYear = DEFAULT_YEAR;
-    state._updatedAt = Date.now() + (++syncSeq % 1000) * 0.001;
-    lastLocalEditAt = Date.now();
-    saveAnnualBackup(state.annual, state.months);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      lastLocalSaveStr = formatTimeNow();
-      renderStorageLocationsBox();
-    } catch (err) {
-      showError("No se pudo guardar en localStorage.");
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          measures: { body: {}, garment: {}, footwear: {}, ...(parsed.measures || {}) },
+          capricorn: { ...DEFAULT_CAPRICORN, ...(parsed.capricorn || {}) },
+          sync: { room: "Tam123", dbUrl: "", ...(parsed.sync || {}) }
+        };
+      } catch (e) {
+        return defaultState();
+      }
     }
-    if (!isApplyingRemote) {
+
+    let state = loadState();
+    let pushTimer = null;
+
+    function getDayData(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = { moods: [], steps: 0, checks: {} };
+      }
+      return state.days[dateStr];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(BACKUP_KEY, JSON.stringify({ measures: state.measures, capricorn: state.capricorn, savedAt: new Date().toISOString() }));
+      } catch (e) {}
       scheduleCloudPush();
     }
-  }
 
-  function showError(msg) {
-    const banner = document.getElementById("statusBanner");
-    const text = document.getElementById("statusMessage");
-    if (banner && text) {
-      text.textContent = msg;
-      banner.classList.add("visible");
-    }
-  }
-
-  function hideError() {
-    const banner = document.getElementById("statusBanner");
-    if (banner) banner.classList.remove("visible");
-  }
-
-  function ymKey(year, monthIdx) {
-    return year + "-" + String(monthIdx + 1).padStart(2, "0");
-  }
-
-  function ensureMonthData(key) {
-    if (!state.months || typeof state.months !== "object") state.months = {};
-    if (!state.months[key] || typeof state.months[key] !== "object") {
-      state.months[key] = {};
-    }
-    const md = state.months[key];
-    if (!md.hearts || typeof md.hearts !== "object") md.hearts = {};
-    if (!md.hair || typeof md.hair !== "object") md.hair = { length: "", growth: "" };
-    if (!md.calendar || typeof md.calendar !== "object") md.calendar = {};
-    if (!md.calendarNotes || typeof md.calendarNotes !== "object") md.calendarNotes = {};
-    if (!md.capricornio || typeof md.capricornio !== "object") md.capricornio = {};
-    if (!md.customCategoryItems || typeof md.customCategoryItems !== "object") md.customCategoryItems = {};
-    if (!md.deletedCategoryItems || typeof md.deletedCategoryItems !== "object") md.deletedCategoryItems = {};
-    return md;
-  }
-
-  function ensureDayData(dateKey) {
-    if (!state.days || typeof state.days !== "object") state.days = {};
-    if (!state.days[dateKey] || typeof state.days[dateKey] !== "object") {
-      state.days[dateKey] = { mood: "", moods: [], steps: 0, notes: "", tasks: [] };
-    }
-    const d = state.days[dateKey];
-    d.moods = normalizeMoods(d);
-    d.mood = d.moods[0] || "";
-    if (!Array.isArray(d.tasks)) d.tasks = [];
-    return d;
-  }
-
-  function ensureMeasuresState() {
-    if (!state.annual || typeof state.annual !== "object") state.annual = {};
-    if (!state.annual.measures || typeof state.annual.measures !== "object") {
-      state.annual.measures = {};
-    }
-    ["body", "garment", "footwear"].forEach(sec => {
-      if (!state.annual.measures[sec] || typeof state.annual.measures[sec] !== "object") {
-        state.annual.measures[sec] = {};
-      }
-    });
-    return state.annual.measures;
-  }
-
-  function buildMonthPattern(accentHex, softHex) {
-    const c = encodeURIComponent(accentHex);
-    const s = encodeURIComponent(softHex);
-    const svg =
-      "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>" +
-        "<g fill='none' stroke='" + c + "' stroke-opacity='0.22' stroke-width='1.15'>" +
-          "<circle cx='38' cy='28' r='5.5'/><circle cx='38' cy='46' r='5.5'/><circle cx='29' cy='37' r='5.5'/><circle cx='47' cy='37' r='5.5'/>" +
-          "<circle cx='38' cy='37' r='3.5' fill='" + s + "' fill-opacity='0.85'/>" +
-          "<path d='M118 106c-4.5-5.5-13-5.5-16.5 0-3.5 5.5 1 13 8.25 19.5 7.25-6.5 11.75-14 8.25-19.5z' fill='" + s + "' fill-opacity='0.75'/>" +
-        "</g>" +
-      "</svg>";
-    return "url(\"data:image/svg+xml," + svg.replace(/"/g, "'") + "\")";
-  }
-
-  function applyPalette() {
-    const m = MONTHS[state.activeMonth] || MONTHS[0];
-    const root = document.documentElement;
-    root.style.setProperty("--accent", m.accent);
-    root.style.setProperty("--accent-soft", m.soft);
-    root.style.setProperty("--accent-border", m.border);
-    root.style.setProperty("--accent-text", m.text);
-    root.style.setProperty("--bg", "#FFFFFF");
-    root.style.setProperty("--bg-pattern", buildMonthPattern(m.accent, "#FFFFFF"));
-    const calBadge = document.getElementById("calYearBadge");
-    if (calBadge) calBadge.textContent = String(DEFAULT_YEAR);
-  }
-
-  function heartSvg(filled) {
-    const fill = filled ? "var(--accent)" : "none";
-    return '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + fill + '" stroke="var(--accent)" stroke-width="1.8"/></svg>';
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
-  }
-  function escapeAttr(str) { return escapeHtml(str); }
-
-  function calcConsumoDuration(inicioStr, terminoStr, year) {
-    const parseDM = (str) => {
-      const m = String(str || "").trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})$/);
-      if (!m) return null;
-      const d = parseInt(m[1], 10);
-      const mo = parseInt(m[2], 10);
-      if (d < 1 || d > 31 || mo < 1 || mo > 12) return null;
-      return { d, mo };
-    };
-    const a = parseDM(inicioStr);
-    const b = parseDM(terminoStr);
-    if (!a || !b) return "";
-    const startYear = Number(year) || DEFAULT_YEAR;
-    const endYear = (b.mo < a.mo || (b.mo === a.mo && b.d < a.d)) ? startYear + 1 : startYear;
-    const diffDays = Math.round((Date.UTC(endYear, b.mo - 1, b.d) - Date.UTC(startYear, a.mo - 1, a.d)) / 86400000);
-    if (diffDays < 0) return "";
-    const days = diffDays + 1;
-    return days === 1 ? "1 día" : days + " días";
-  }
-
-  function renderAll() {
-    applyPalette();
-    renderMonthStrip();
-    renderTabs();
-    renderHoy();
-    renderTrackers();
-    renderConsumosControl();
-    renderAnnual();
-    renderHistory();
-  }
-
-  function renderMonthStrip() {
-    const strip = document.getElementById("monthStrip");
-    if (!strip) return;
-    strip.innerHTML = MONTHS.map((m, idx) =>
-      '<button type="button" class="month-pill ' + (idx === state.activeMonth ? "active" : "") + '" data-action="select-month" data-month="' + idx + '">' + m.name + "</button>"
-    ).join("");
-  }
-
-  function renderTabs() {
-    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.activeTab));
-    document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === "panel-" + state.activeTab));
-  }
-
-  const CONSUMOS_SECTIONS = [
-    { id: "higiene", title: "Higiene y Baño", items: ["Shampoo", "Acondicionador", "Mascarilla", "Jabón Cuerpo", "Jabón Rostro", "Esponja", "Pasta de Dientes", "Cepillo de Dientes", "Enjuague Bucal", "Toallas Húmedas", "Papel Higiénico", "Papel Rostro", "Desodorante"] },
-    { id: "facial", title: "Cuidado Facial", items: ["Desmaquillante", "Limpiador", "Tónico", "Serum", "Crema", "Protector Solar", "Exfoliante", "Pétalos"] },
-    { id: "maquillaje_cabello", title: "Maquillaje y Cabello", items: ["Máscara Pestañas", "Rubor", "Labial", "Termoprotector", "Crema", "Aceite", "Otros"] },
-    { id: "cuerpo", title: "Cuerpo", items: ["Crema", "C. Reafirmante", "Exfoliante", "Perfumes", "Otros"] },
-    { id: "cuidado_intimo", title: "Cuidado Íntimo", items: ["Protectores Diarios", "Toallas Higiénicas", "Otros"] }
-  ];
-
-  function createDefaultConsumosMonth() {
-    const rows = {};
-    CONSUMOS_SECTIONS.forEach(sec => {
-      const extraSec = (state.customConsumosItems && Array.isArray(state.customConsumosItems[sec.id])) ? state.customConsumosItems[sec.id] : [];
-      [...sec.items, ...extraSec].forEach((item, idx) => {
-        rows[sec.id + "::" + idx + "::" + item] = { frecuencia: "", inicio: "", termino: "", duracion: "" };
-      });
-    });
-    return { rows, reponer: Array.from({ length: 24 }, () => ({ checked: false, text: "" })), compras: Array.from({ length: 12 }, () => ({ producto: "", comprado: "" })) };
-  }
-
-  function ensureConsumosMonth(monthData) {
-    const def = createDefaultConsumosMonth();
-    if (!monthData.consumosControl || typeof monthData.consumosControl !== "object") {
-      monthData.consumosControl = def;
-      return monthData.consumosControl;
-    }
-    const cc = monthData.consumosControl;
-    cc.rows = Object.assign({}, def.rows, cc.rows || {});
-    cc.reponer = Array.from({ length: 24 }, (_, i) => ({ checked: !!(cc.reponer && cc.reponer[i] && cc.reponer[i].checked), text: (cc.reponer && cc.reponer[i] && cc.reponer[i].text) || "" }));
-    cc.compras = (Array.isArray(cc.compras) && cc.compras.length ? cc.compras : Array.from({ length: 12 }, () => ({}))).map(item => ({ producto: (item && item.producto) || "", comprado: (item && item.comprado) || "" }));
-    return cc;
-  }
-
-  function renderConsumosControl() {
-    const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
-    const monthData = ensureMonthData(mKey);
-    const cc = ensureConsumosMonth(monthData);
-
-    const container = document.getElementById("consumosSectionsContainer");
-    if (container) {
-      let html = "";
-      CONSUMOS_SECTIONS.forEach(sec => {
-        html += '<div class="consumos-section-title">' + escapeHtml(sec.title) + "</div><div class='consumos-wrap'><table class='consumos-table'><thead><tr><th style='text-align:left;padding-left:8px;'>Producto</th><th>Frecuencia</th><th>Inicio</th><th>Término</th><th>Cuánto Duró?</th><th></th></tr></thead><tbody>";
-        const extraSec = (state.customConsumosItems && Array.isArray(state.customConsumosItems[sec.id])) ? state.customConsumosItems[sec.id] : [];
-        const deletedSec = (state.deletedConsumosItems && Array.isArray(state.deletedConsumosItems[sec.id])) ? state.deletedConsumosItems[sec.id] : [];
-        [...sec.items, ...extraSec].forEach((item, idx) => {
-          const key = sec.id + "::" + idx + "::" + item;
-          if (deletedSec.includes(key)) return;
-          const row = cc.rows[key] || { frecuencia: "", inicio: "", termino: "", duracion: "" };
-          const [iniD = "", iniM = ""] = String(row.inicio || "").split("/");
-          const [termD = "", termM = ""] = String(row.termino || "").split("/");
-          const autoDur = calcConsumoDuration(row.inicio, row.termino, DEFAULT_YEAR);
-          const durDisplay = row.duracion || autoDur || "";
-          html += '<tr><td class="prod-name">' + escapeHtml(item) + '</td>' +
-            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="frecuencia" value="' + escapeAttr(row.frecuencia) + '" placeholder="-" /></td>' +
-            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(iniM) + '" placeholder="MM" /></div></td>' +
-            '<td><div class="cc-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(termM) + '" placeholder="MM" /></div></td>' +
-            '<td><input type="text" data-cc-key="' + escapeAttr(key) + '" data-cc-field="duracion" value="' + escapeAttr(durDisplay) + '" placeholder="-" /></td>' +
-            '<td><button type="button" class="del-row-btn" data-action="delete-cc-item" data-sec="' + escapeAttr(sec.id) + '" data-key="' + escapeAttr(key) + '" data-item="' + escapeAttr(item) + '" title="Eliminar">×</button></td></tr>';
-        });
-        html += "</tbody></table></div>" +
-          '<div class="row-inline" style="margin-top:6px;">' +
-            '<input type="text" id="newConsumoInput-' + escapeAttr(sec.id) + '" placeholder="Agregar producto a ' + escapeAttr(sec.title) + '..." style="flex:1;" />' +
-            '<button type="button" class="btn sm secondary" data-action="add-cc-item" data-sec="' + escapeAttr(sec.id) + '">Agregar</button>' +
-          '</div>';
-      });
-      container.innerHTML = html;
+    function setSyncStatus(msg) {
+      const el = document.getElementById("syncStatusText");
+      if (el) el.textContent = "Estado: " + msg;
     }
 
-    const compList = document.getElementById("comprasMesList");
-    if (compList) {
-      compList.innerHTML = cc.compras.map((item, idx) => {
-        const [cD = "", cM = ""] = String(item.comprado || "").split("/");
-        return '<div class="compras-row">' +
-          '<input type="text" data-compra-idx="' + idx + '" data-compra-field="producto" value="' + escapeAttr(item.producto) + '" placeholder="Producto..." />' +
-          '<div class="compra-date-pair"><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cD) + '" placeholder="DD" /><span class="cc-date-sep">/</span><input type="text" maxlength="2" inputmode="numeric" value="' + escapeAttr(cM) + '" placeholder="MM" /></div>' +
-          '<button type="button" class="del-row-btn" data-action="delete-compra" data-index="' + idx + '" title="Eliminar">×</button>' +
-        '</div>';
-      }).join("");
-    }
-  }
-
-  function renderHoy() {
-    const day = ensureDayData(state.activeDate);
-    const dateInput = document.getElementById("activeDateInput");
-    if (dateInput) dateInput.value = state.activeDate;
-
-    const moodGrid = document.getElementById("moodGrid");
-    const moodBadge = document.getElementById("moodValueBadge");
-    const selectedMoods = day.moods || [];
-    if (moodBadge) {
-      moodBadge.textContent = selectedMoods.length
-        ? (selectedMoods.length === 1 ? selectedMoods[0] : selectedMoods.length + " marcadas")
-        : "Sin marcar";
-    }
-    const allMoods = [...DEFAULT_MOODS, ...(state.customMoods || [])];
-    if (moodGrid) {
-      moodGrid.innerHTML = allMoods.map(m => {
-        const active = selectedMoods.includes(m);
-        return '<button type="button" class="mood-btn ' + (active ? "active" : "") + '" aria-pressed="' + (active ? "true" : "false") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>";
-      }).join("");
+    function getCloudUrl() {
+      const base = (state.sync.dbUrl || "").trim().replace(/\/$/, "");
+      const room = (state.sync.room || "Tam123").trim();
+      if (!base) return null;
+      return base + "/rooms/" + encodeURIComponent(room) + ".json";
     }
 
-    const stepsInput = document.getElementById("stepsInput");
-    if (stepsInput) stepsInput.value = day.steps ? String(day.steps) : "";
-
-    const prefix = ymKey(DEFAULT_YEAR, state.activeMonth);
-    const monthSteps = Object.entries(state.days).filter(([k]) => k.startsWith(prefix)).reduce((acc, [, v]) => acc + (Number(v && v.steps) || 0), 0);
-    const stepsBadge = document.getElementById("stepsTotalMonthBadge");
-    if (stepsBadge) stepsBadge.textContent = monthSteps.toLocaleString("es-CL") + " pasos";
-
-    renderCapricornioInto("capricornioRowsHoy");
-
-    const tasksList = document.getElementById("tasksList");
-    if (tasksList) {
-      tasksList.innerHTML = day.tasks.map((t, i) => '<div class="task-item ' + (t.done ? "done" : "") + '"><span data-action="toggle-task" data-index="' + i + '" style="cursor:pointer;flex:1;">' + escapeHtml(t.text) + '</span><button type="button" class="btn sm danger" data-action="delete-task" data-index="' + i + '">×</button></div>').join("");
-    }
-    const notesInput = document.getElementById("dayNotesInput");
-    if (notesInput) notesInput.value = day.notes || "";
-  }
-
-  function getActiveTrackerTargetCat(categories) {
-    if (state.activeFilter !== "all" && categories.some(c => c.id === state.activeFilter)) {
-      return state.activeFilter;
-    }
-    if (state.lastTrackerCat && categories.some(c => c.id === state.lastTrackerCat)) {
-      return state.lastTrackerCat;
-    }
-    return (categories[0] && categories[0].id) || "actividades";
-  }
-
-  function renderTrackers() {
-    const categories = getCategories();
-    const filterStrip = document.getElementById("trackerFilterStrip");
-    if (filterStrip) {
-      filterStrip.innerHTML = [{ id: "all", name: "Todos" }, ...categories].map(f => '<button type="button" class="filter-chip ' + (state.activeFilter === f.id ? "active" : "") + '" data-action="set-filter" data-filter="' + f.id + '">' + f.name + "</button>").join("");
+    function scheduleCloudPush() {
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(pushToCloud, 600);
     }
 
-    const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
-    const monthData = ensureMonthData(mKey);
-    const daysInMonth = new Date(DEFAULT_YEAR, state.activeMonth + 1, 0).getDate();
-    const table = document.getElementById("trackerTable");
-    if (table) {
-      const visibleCats = state.activeFilter === "all" ? categories : categories.filter(c => c.id === state.activeFilter);
-      let html = "<thead><tr><th>Ítem</th>" +
-        Array.from({ length: daysInMonth }, (_, i) => "<th>" + (i + 1) + "</th>").join("") +
-        "</tr></thead><tbody>";
-      visibleCats.forEach(cat => {
-        html += '<tr class="cat-header-row"><td colspan="' + (daysInMonth + 1) + '">' + escapeHtml(cat.name) + "</td></tr>";
-        cat.items.forEach(item => {
-          const key = cat.id + "::" + item;
-          const vals = Array.isArray(monthData.hearts[key]) ? monthData.hearts[key] : [];
-          const cells = Array.from({ length: daysInMonth }, (_, i) => {
-            const filled = !!vals[i];
-            return '<td><button type="button" class="heart-btn" data-action="toggle-heart" data-key="' + escapeAttr(key) + '" data-slot="' + i + '">' + heartSvg(filled) + "</button></td>";
-          }).join("");
-          html += '<tr><td><div class="tracker-item-cell"><span>' + escapeHtml(item) + '</span><button type="button" class="del-row-btn" data-action="delete-tracker-item" data-cat="' + escapeAttr(cat.id) + '" data-item="' + escapeAttr(item) + '" title="Eliminar">×</button></div></td>' + cells + "</tr>";
-        });
-      });
-      table.innerHTML = html + "</tbody>";
-    }
-
-    const hairBox = document.getElementById("hairTrackerBox");
-    const hairLen = document.getElementById("hairLengthInput");
-    const hairGrowth = document.getElementById("hairGrowthInput");
-    if (hairBox) {
-      hairBox.style.display = state.activeFilter === "cabello" ? "grid" : "none";
-    }
-    if (hairLen) hairLen.value = monthData.hair.length || "";
-    if (hairGrowth) hairGrowth.value = monthData.hair.growth || "";
-  }
-
-  function renderMeasureGroup(containerId, section, fields) {
-    const el = document.getElementById(containerId);
-    if (!el) return;
-    const measures = ensureMeasuresState()[section];
-    el.innerHTML = fields.map(f => {
-      const row = measures[f.key] || { prev: "", curr: "" };
-      const unitHtml = f.unit ? '<span class="measure-paren">' + escapeHtml(f.unit) + "</span>" : "";
-      return '<div class="measure-row">' +
-        '<span class="measure-label">' + escapeHtml(f.label) + "</span>" +
-        '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(section) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="prev" value="' + escapeAttr(row.prev || "") + '" placeholder="-" />' + unitHtml + "</div>" +
-        '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(section) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="curr" value="' + escapeAttr(row.curr || "") + '" placeholder="-" />' + unitHtml + "</div>" +
-      "</div>";
-    }).join("");
-  }
-
-  function autoResizeTextarea(ta) {
-    if (!ta) return;
-    ta.style.height = "auto";
-    ta.style.height = Math.max(30, ta.scrollHeight) + "px";
-  }
-
-  function renderBloom() {
-    const list = document.getElementById("bloomList");
-    if (!list) return;
-    const texts = Array.isArray(state.annual.bloom2027) ? state.annual.bloom2027 : Array.from({ length: 13 }, () => "");
-    const done = Array.isArray(state.annual.bloom2027Done) ? state.annual.bloom2027Done : Array.from({ length: 13 }, () => false);
-    list.innerHTML = Array.from({ length: 13 }, (_, idx) => {
-      const isDone = !!done[idx];
-      return '<div class="bloom-row ' + (isDone ? "done" : "") + '">' +
-        '<button type="button" class="bloom-check ' + (isDone ? "done" : "") + '" data-action="toggle-bloom" data-index="' + idx + '">' + (isDone ? "✓" : "") + "</button>" +
-        '<span class="bloom-num">' + (idx + 1) + ".</span>" +
-        '<textarea rows="1" data-bloom-index="' + idx + '" placeholder="Escribe tu propósito ' + (idx + 1) + '...">' + escapeHtml(texts[idx] || "") + "</textarea>" +
-      "</div>";
-    }).join("");
-    list.querySelectorAll("textarea").forEach(autoResizeTextarea);
-  }
-
-  function renderAnnual() {
-    document.querySelectorAll(".subtab-btn[data-subtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
-    document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
-    renderMeasureGroup("bodyMeasuresList", "body", BODY_MEASURE_FIELDS);
-    renderMeasureGroup("garmentMeasuresList", "garment", GARMENT_MEASURE_FIELDS);
-    renderMeasureGroup("footwearMeasuresList", "footwear", FOOTWEAR_MEASURE_FIELDS);
-    renderBloom();
-    renderAnnualCalendar();
-  }
-
-  function renderAnnualCalendar() {
-    const grid = document.getElementById("annualCalendarGrid");
-    const summary = document.getElementById("annualNotesSummary");
-    if (!grid) return;
-    const dows = ["L", "M", "M", "J", "V", "S", "D"];
-    let html = "";
-    let notesTotal = 0;
-    const summaryItems = [];
-
-    MONTHS.forEach((m, mIdx) => {
-      const mKey = ymKey(DEFAULT_YEAR, mIdx);
-      const monthData = ensureMonthData(mKey);
-      const notesMap = monthData.calendarNotes || {};
-      const firstDay = new Date(DEFAULT_YEAR, mIdx, 1).getDay();
-      const offset = (firstDay + 6) % 7;
-      const daysInMonth = new Date(DEFAULT_YEAR, mIdx + 1, 0).getDate();
-      html += '<div class="annual-month-card"><h3 class="annual-month-title">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow">' + d + "</div>").join("");
-      for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const raw = notesMap[d];
-        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
-        notesTotal += list.length;
-        list.forEach(it => {
-          summaryItems.push({ mIdx, d, label: m.name + " " + d, text: (it && it.text) || "", color: (it && it.color) || "#C2185B" });
-        });
-        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || "#C2185B") + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
-      }
-      html += "</div></div>";
-    });
-    grid.innerHTML = html;
-
-    const badge = document.getElementById("annualNotesCountBadge");
-    if (badge) badge.textContent = notesTotal + (notesTotal === 1 ? " nota" : " notas");
-
-    if (summary) {
-      summary.innerHTML = summaryItems.length
-        ? summaryItems.map(item => '<div class="bday-item"><span><strong style="color:' + escapeAttr(item.color) + ';">' + escapeHtml(item.label) + ":</strong> " + escapeHtml(item.text) + '</span><button type="button" class="btn sm secondary" data-action="edit-annual-day" data-month="' + item.mIdx + '" data-day="' + item.d + '">Editar</button></div>').join("")
-        : '<p style="margin:0;font-size:0.84rem;color:var(--muted);">Toca cualquier día del calendario para agregar una nota o evento.</p>';
-    }
-  }
-
-  function renderCalModal() {
-    if (!editingCalTarget) return;
-    const { monthIdx, day } = editingCalTarget;
-    const mKey = ymKey(DEFAULT_YEAR, monthIdx);
-    const md = ensureMonthData(mKey);
-    const raw = md.calendarNotes[day];
-    const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
-
-    const titleEl = document.getElementById("calModalTitle");
-    if (titleEl) titleEl.textContent = MONTHS[monthIdx].name + " " + day + ", " + DEFAULT_YEAR;
-
-    const listEl = document.getElementById("calModalNotesList");
-    if (listEl) {
-      listEl.innerHTML = list.length
-        ? list.map((it, idx) => '<div class="cal-note-row"><span style="color:' + escapeAttr(it.color || "#C2185B") + ';font-weight:600;">' + escapeHtml(it.text || "") + '</span><button type="button" class="btn sm danger" data-action="delete-cal-note" data-note-idx="' + idx + '">×</button></div>').join("")
-        : '<p style="margin:0;font-size:0.82rem;color:var(--muted);">Sin notas en este día.</p>';
-    }
-
-    const swatchesEl = document.getElementById("calColorSwatches");
-    if (swatchesEl) {
-      swatchesEl.innerHTML = NOTE_COLORS.map(c => '<button type="button" class="color-swatch ' + (c === selectedNoteColor ? "active" : "") + '" style="background:' + c + ';" data-note-color="' + c + '" aria-label="Color ' + c + '"></button>').join("");
-    }
-  }
-
-  function openCalModal(monthIdx, day) {
-    editingCalTarget = { monthIdx, day };
-    selectedNoteColor = MONTHS[monthIdx].accent || NOTE_COLORS[0];
-    const input = document.getElementById("calModalInput");
-    if (input) input.value = "";
-    renderCalModal();
-    const modal = document.getElementById("calNoteModal");
-    if (modal) {
-      modal.classList.add("open");
-      if (input) input.focus();
-    }
-  }
-
-  function closeCalModal() {
-    editingCalTarget = null;
-    const modal = document.getElementById("calNoteModal");
-    if (modal) modal.classList.remove("open");
-  }
-
-  function renderCapricornioInto(containerId) {
-    const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
-    const monthData = ensureMonthData(mKey);
-    const cap = monthData.capricornio && typeof monthData.capricornio === "object" ? monthData.capricornio : {};
-    const rows = document.getElementById(containerId);
-    if (!rows) return;
-    rows.innerHTML = CAPRICORN_FIELDS.map(field => '<div class="cap-row"><label>' + escapeHtml(field) + '</label><input type="text" data-cap-field="' + escapeAttr(field) + '" value="' + escapeAttr(cap[field] || "") + '" placeholder="············" /></div>').join("");
-  }
-
-  function renderMonthlySummary() {
-    const categories = getCategories();
-    const monthStrip = document.getElementById("summaryMonthStrip");
-    const container = document.getElementById("monthlySummaryContainer");
-    const totalBadge = document.getElementById("summaryTotalBadge");
-    if (!container) return;
-
-    if (monthStrip) {
-      const mOpts = [{ id: "all", name: "Todos los meses" }, ...MONTHS.map((m, i) => ({ id: String(i), name: m.name }))];
-      monthStrip.innerHTML = mOpts.map(o => '<button type="button" class="filter-chip ' + (state.summaryMonthFilter === o.id ? "active" : "") + '" data-action="set-summary-month" data-smonth="' + o.id + '">' + escapeHtml(o.name) + "</button>").join("");
-    }
-
-    const monthIndices = state.summaryMonthFilter === "all"
-      ? MONTHS.map((_, i) => i)
-      : [Number(state.summaryMonthFilter)].filter(i => Number.isInteger(i) && i >= 0 && i < 12);
-
-    let grandTotal = 0;
-    let html = "";
-
-    monthIndices.forEach(mIdx => {
-      const mKey = ymKey(DEFAULT_YEAR, mIdx);
-      const md = ensureMonthData(mKey);
-      const hearts = md.hearts || {};
-      let monthTotal = 0;
-      let catsHtml = "";
-
-      categories.forEach(cat => {
-        const pills = [];
-        cat.items.forEach(item => {
-          const key = cat.id + "::" + item;
-          const arr = Array.isArray(hearts[key]) ? hearts[key] : [];
-          const count = arr.filter(Boolean).length;
-          if (count > 0) {
-            monthTotal += count;
-            pills.push('<span class="summary-item-pill">' + escapeHtml(item) + ' <span class="summary-item-count">' + count + (count === 1 ? " vez" : " veces") + "</span></span>");
-          }
-        });
-        if (cat.id === "cabello" && (md.hair.length || md.hair.growth)) {
-          const hairLabel = "Largo: " + (md.hair.length || "-") + " cm · Creció: " + (md.hair.growth || "-") + " cm";
-          pills.push('<span class="summary-item-pill">' + escapeHtml(hairLabel) + "</span>");
-        }
-        if (pills.length) {
-          catsHtml += '<div class="summary-cat-label">' + escapeHtml(cat.name) + '</div><div class="summary-pills">' + pills.join("") + "</div>";
-        }
-      });
-
-      grandTotal += monthTotal;
-      html += '<div class="summary-month-card">' +
-        '<div class="summary-month-head"><h3 class="summary-month-title">' + escapeHtml(MONTHS[mIdx].name) + '</h3><span class="badge">' + monthTotal + (monthTotal === 1 ? " registro" : " registros") + "</span></div>" +
-        (catsHtml || '<p style="margin:0;font-size:0.82rem;color:var(--muted);">Sin registros marcados en ' + escapeHtml(MONTHS[mIdx].name) + ".</p>") +
-      "</div>";
-    });
-
-    if (totalBadge) totalBadge.textContent = grandTotal + (grandTotal === 1 ? " vez" : " veces");
-    container.innerHTML = html;
-  }
-
-  function renderStorageLocationsBox() {
-    const box = document.getElementById("storageLocationsBox");
-    if (!box) return;
-    const room = sanitizeRoom(syncCfg.room);
-    const endpoint = getRemoteEndpoint();
-    box.innerHTML =
-      "<div><strong>Navegador (localStorage):</strong> clave <code>" + escapeHtml(STORAGE_KEY) + "</code> (respaldo Anual: <code>" + escapeHtml(ANNUAL_BACKUP_KEY) + "</code>) · último guardado: <strong>" + escapeHtml(lastLocalSaveStr || "al cargar") + "</strong></div>" +
-      "<div><strong>Nube (Firebase RTDB):</strong> <code>" + escapeHtml(endpoint) + "</code> · último PUT OK: <strong>" + escapeHtml(lastCloudSaveStr || "pendiente") + "</strong></div>" +
-      "<div><strong>Respaldo seguro:</strong> usa <em>Exportar JSON</em> antes de cambiar de dispositivo o limpiar caché (sala activa: <code>" + escapeHtml(room) + "</code>).</div>";
-  }
-
-  function renderHistory() {
-    const hSub = state.activeHistorySubtab === "respaldo" ? "respaldo" : "resumen";
-    document.querySelectorAll(".subtab-btn[data-hsubtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.hsubtab === hSub));
-    document.querySelectorAll(".history-subpanel").forEach(p => { p.style.display = p.id === "hsubtab-" + hSub ? "block" : "none"; });
-
-    renderMonthlySummary();
-    renderStorageLocationsBox();
-
-    const prefix = ymKey(DEFAULT_YEAR, state.activeMonth);
-    const monthData = ensureMonthData(prefix);
-    const heartsCount = Object.values(monthData.hearts || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.filter(Boolean).length : 0), 0);
-    const stepEntries = Object.entries(state.days).filter(([k, v]) => k.startsWith(prefix) && Number(v && v.steps) > 0).sort(([a], [b]) => a.localeCompare(b));
-    const totalSteps = stepEntries.reduce((acc, [, v]) => acc + Number(v.steps), 0);
-    const summary = document.getElementById("historySummaryText");
-    if (summary) summary.textContent = "Corazones marcados en " + MONTHS[state.activeMonth].name + ": " + heartsCount + " · Pasos acumulados: " + totalSteps.toLocaleString("es-CL") + ".";
-    const list = document.getElementById("stepsHistoryList");
-    if (list) list.innerHTML = stepEntries.map(([date, v]) => '<div class="bday-item"><span>' + date + "</span><strong>" + Number(v.steps).toLocaleString("es-CL") + " pasos</strong></div>").join("");
-  }
-
-  document.addEventListener("input", (e) => {
-    if (e.target && (e.target.id === "hairLengthInput" || e.target.id === "hairGrowthInput")) {
-      const md = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
-      md.hair.length = (document.getElementById("hairLengthInput").value || "").trim();
-      md.hair.growth = (document.getElementById("hairGrowthInput").value || "").trim();
-      saveState();
-      renderMonthlySummary();
-      return;
-    }
-    const mInput = e.target.closest("input[data-measure-sec]");
-    if (mInput) {
-      const measures = ensureMeasuresState();
-      const sec = mInput.dataset.measureSec;
-      const key = mInput.dataset.measureKey;
-      const col = mInput.dataset.measureCol;
-      measures[sec][key] = Object.assign({ prev: "", curr: "" }, measures[sec][key] || {}, { [col]: mInput.value });
-      saveState();
-      return;
-    }
-    const bloomTa = e.target.closest("textarea[data-bloom-index]");
-    if (bloomTa) {
-      const idx = Number(bloomTa.dataset.bloomIndex);
-      if (!Array.isArray(state.annual.bloom2027)) state.annual.bloom2027 = Array.from({ length: 13 }, () => "");
-      state.annual.bloom2027[idx] = bloomTa.value;
-      autoResizeTextarea(bloomTa);
-      saveState();
-      return;
-    }
-    const capInput = e.target.closest("input[data-cap-field]");
-    if (capInput) {
-      const md = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
-      md.capricornio[capInput.dataset.capField] = capInput.value;
-      saveState();
-      return;
-    }
-    const compraInput = e.target.closest("input[data-compra-idx]");
-    if (compraInput) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
-      const idx = Number(compraInput.dataset.compraIdx);
-      const field = compraInput.dataset.compraField;
-      if (cc.compras[idx]) cc.compras[idx][field] = compraInput.value;
-      saveState();
-      return;
-    }
-    const compraPair = e.target.closest(".compra-date-pair");
-    if (compraPair) {
-      const row = compraPair.closest(".compras-row");
-      const prodInput = row ? row.querySelector('input[data-compra-field="producto"]') : null;
-      const inputs = compraPair.querySelectorAll("input");
-      if (prodInput && inputs.length >= 2) {
-        const idx = Number(prodInput.dataset.compraIdx);
-        const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
-        if (cc.compras[idx]) cc.compras[idx].comprado = [inputs[0].value.trim(), inputs[1].value.trim()].filter(Boolean).join("/");
-        saveState();
-      }
-      return;
-    }
-    const ccText = e.target.closest("input[data-cc-key]");
-    if (ccText) {
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
-      const key = ccText.dataset.ccKey;
-      const field = ccText.dataset.ccField;
-      cc.rows[key] = Object.assign({ frecuencia: "", inicio: "", termino: "", duracion: "" }, cc.rows[key] || {}, { [field]: ccText.value });
-      saveState();
-      return;
-    }
-    const pair = e.target.closest(".cc-date-pair");
-    if (pair) {
-      const tr = pair.closest("tr");
-      const inputs = tr ? tr.querySelectorAll(".cc-date-pair input") : [];
-      const freqInput = tr ? tr.querySelector('input[data-cc-field="frecuencia"]') : null;
-      const durInput = tr ? tr.querySelector('input[data-cc-field="duracion"]') : null;
-      if (inputs.length >= 4 && freqInput) {
-        const ini = [inputs[0].value.trim(), inputs[1].value.trim()].filter(Boolean).join("/");
-        const term = [inputs[2].value.trim(), inputs[3].value.trim()].filter(Boolean).join("/");
-        const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
-        const key = freqInput.dataset.ccKey;
-        cc.rows[key] = Object.assign({ frecuencia: "", inicio: "", termino: "", duracion: "" }, cc.rows[key] || {}, { inicio: ini, termino: term });
-        const autoDur = calcConsumoDuration(ini, term, DEFAULT_YEAR);
-        if (autoDur && durInput) {
-          cc.rows[key].duracion = autoDur;
-          durInput.value = autoDur;
-        }
-        saveState();
-      }
-      return;
-    }
-    if (e.target && e.target.id === "dayNotesInput") {
-      ensureDayData(state.activeDate).notes = e.target.value;
-      saveState();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target && e.target.id === "newTrackerItemInput") {
-      e.preventDefault();
-      const btn = document.querySelector('[data-action="add-tracker-item"]');
-      if (btn) btn.click();
-    }
-  });
-
-  const importInput = document.getElementById("importJsonInput");
-  if (importInput) {
-    importInput.addEventListener("change", (e) => {
-      const file = e.target && e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || "{}"));
-          const candidate = (parsed && parsed.state && typeof parsed.state === "object") ? parsed.state : parsed;
-          if (!candidate || typeof candidate !== "object") return;
-          const prevState = state;
-          const merged = Object.assign({}, candidate, { activeYear: DEFAULT_YEAR });
-          rescueAnnualIfEmpty(merged, prevState);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-          state = loadState();
-          if (state.deletedCategoryItems && state.deletedCategoryItems.actividades) {
-            state.deletedCategoryItems.actividades = [];
-          }
-          saveState();
-          renderAll();
-          hideError();
-        } catch (_) {
-          showError("No se pudo importar el archivo JSON.");
-        }
-        importInput.value = "";
-      };
-      reader.readAsText(file);
-    });
-  }
-
-  document.addEventListener("click", (e) => {
-    const swatch = e.target.closest("[data-note-color]");
-    if (swatch) {
-      selectedNoteColor = swatch.dataset.noteColor;
-      renderCalModal();
-      return;
-    }
-    if (e.target && e.target.id === "closeCalModalBtn") {
-      closeCalModal();
-      return;
-    }
-    if (e.target && e.target.id === "calNoteModal") {
-      closeCalModal();
-      return;
-    }
-    if (e.target && e.target.id === "saveCalNoteBtn") {
-      if (!editingCalTarget) return;
-      const input = document.getElementById("calModalInput");
-      const text = (input && input.value || "").trim();
-      if (!text) return;
-      const { monthIdx, day } = editingCalTarget;
-      const md = ensureMonthData(ymKey(DEFAULT_YEAR, monthIdx));
-      const raw = md.calendarNotes[day];
-      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
-      list.push({ text, color: selectedNoteColor });
-      md.calendarNotes[day] = list;
-      input.value = "";
-      saveState();
-      renderCalModal();
-      renderAnnualCalendar();
-      return;
-    }
-
-    const tabBtn = e.target.closest(".nav-btn");
-    if (tabBtn) { state.activeTab = tabBtn.dataset.tab; saveState(); renderTabs(); if (state.activeTab === "historial") renderHistory(); return; }
-    const subBtn = e.target.closest(".subtab-btn[data-subtab]");
-    if (subBtn) { state.activeSubtab = subBtn.dataset.subtab; saveState(); renderAnnual(); return; }
-    const hSubBtn = e.target.closest(".subtab-btn[data-hsubtab]");
-    if (hSubBtn) { state.activeHistorySubtab = hSubBtn.dataset.hsubtab; saveState(); renderHistory(); return; }
-    const el = e.target.closest("[data-action]");
-    if (!el) return;
-    const action = el.dataset.action;
-    if (action === "select-month") {
-      state.activeMonth = Number(el.dataset.month);
-      state.activeDate = ymKey(DEFAULT_YEAR, state.activeMonth) + "-01";
-      saveState(); renderAll();
-    } else if (action === "set-summary-month") {
-      state.summaryMonthFilter = el.dataset.smonth;
-      saveState(); renderMonthlySummary();
-    } else if (action === "edit-annual-day") {
-      openCalModal(Number(el.dataset.month), Number(el.dataset.day));
-    } else if (action === "delete-cal-note") {
-      if (!editingCalTarget) return;
-      const { monthIdx, day } = editingCalTarget;
-      const md = ensureMonthData(ymKey(DEFAULT_YEAR, monthIdx));
-      const raw = md.calendarNotes[day];
-      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: "#C2185B" }] : []);
-      list.splice(Number(el.dataset.noteIdx), 1);
-      if (list.length) md.calendarNotes[day] = list;
-      else delete md.calendarNotes[day];
-      saveState();
-      renderCalModal();
-      renderAnnualCalendar();
-    } else if (action === "set-mood") {
-      const day = ensureDayData(state.activeDate);
-      const mood = el.dataset.mood;
-      const idx = day.moods.indexOf(mood);
-      if (idx >= 0) day.moods.splice(idx, 1);
-      else day.moods.push(mood);
-      day.mood = day.moods[0] || "";
-      saveState(); renderHoy();
-    } else if (action === "add-mood") {
-      const input = document.getElementById("newMoodInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!DEFAULT_MOODS.includes(val) && !state.customMoods.includes(val)) state.customMoods.push(val);
-      const day = ensureDayData(state.activeDate);
-      if (!day.moods.includes(val)) day.moods.push(val);
-      day.mood = day.moods[0] || "";
-      input.value = "";
-      saveState(); renderHoy();
-    } else if (action === "save-steps") {
-      const input = document.getElementById("stepsInput");
-      ensureDayData(state.activeDate).steps = Math.max(0, parseInt((input && input.value) || "0", 10) || 0);
-      saveState(); renderHoy(); renderHistory();
-    } else if (action === "set-filter") {
-      state.activeFilter = el.dataset.filter;
-      if (state.activeFilter !== "all") state.lastTrackerCat = state.activeFilter;
-      saveState();
-      renderTrackers();
-    } else if (action === "add-tracker-item") {
-      const categories = getCategories();
-      const catId = getActiveTrackerTargetCat(categories);
-      const input = document.getElementById("newTrackerItemInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      if (!state.customCategoryItems[catId]) state.customCategoryItems[catId] = [];
-      if (!state.customCategoryItems[catId].includes(val)) state.customCategoryItems[catId].push(val);
-      if (Array.isArray(state.deletedCategoryItems[catId])) {
-        state.deletedCategoryItems[catId] = state.deletedCategoryItems[catId].filter(x => x !== val);
-      }
-      state.lastTrackerCat = catId;
-      input.value = "";
-      saveState(); renderTrackers(); renderMonthlySummary();
-    } else if (action === "delete-tracker-item") {
-      const catId = el.dataset.cat;
-      const item = el.dataset.item;
-      if (!catId || !item) return;
-      if (Array.isArray(state.customCategoryItems[catId])) {
-        state.customCategoryItems[catId] = state.customCategoryItems[catId].filter(x => x !== item);
-      }
-      if (!Array.isArray(state.deletedCategoryItems[catId])) state.deletedCategoryItems[catId] = [];
-      if (!state.deletedCategoryItems[catId].includes(item)) state.deletedCategoryItems[catId].push(item);
-      saveState(); renderTrackers(); renderMonthlySummary();
-    } else if (action === "add-cc-item") {
-      const secId = el.dataset.sec;
-      const input = document.getElementById("newConsumoInput-" + secId);
-      const val = (input && input.value || "").trim();
-      if (!secId || !val) return;
-      if (!Array.isArray(state.customConsumosItems[secId])) state.customConsumosItems[secId] = [];
-      state.customConsumosItems[secId].push(val);
-      input.value = "";
-      saveState(); renderConsumosControl();
-    } else if (action === "delete-cc-item") {
-      const secId = el.dataset.sec;
-      const key = el.dataset.key;
-      const item = el.dataset.item;
-      if (!secId || !key) return;
-      if (Array.isArray(state.customConsumosItems[secId]) && item) {
-        state.customConsumosItems[secId] = state.customConsumosItems[secId].filter(x => x !== item);
-      }
-      if (!Array.isArray(state.deletedConsumosItems[secId])) state.deletedConsumosItems[secId] = [];
-      if (!state.deletedConsumosItems[secId].includes(key)) state.deletedConsumosItems[secId].push(key);
-      saveState(); renderConsumosControl();
-    } else if (action === "add-compra") {
-      const input = document.getElementById("newCompraInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
-      cc.compras.push({ producto: val, comprado: "" });
-      input.value = "";
-      saveState(); renderConsumosControl();
-    } else if (action === "delete-compra") {
-      const idx = Number(el.dataset.index);
-      const cc = ensureConsumosMonth(ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth)));
-      cc.compras.splice(idx, 1);
-      saveState(); renderConsumosControl();
-    } else if (action === "toggle-heart") {
-      const monthData = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
-      const key = el.dataset.key;
-      const slot = Number(el.dataset.slot);
-      const daysInMonth = new Date(DEFAULT_YEAR, state.activeMonth + 1, 0).getDate();
-      const arr = Array.from({ length: daysInMonth }, (_, i) => !!(monthData.hearts[key] && monthData.hearts[key][i]));
-      arr[slot] = !arr[slot];
-      monthData.hearts[key] = arr;
-      saveState(); renderTrackers(); renderHistory();
-    } else if (action === "toggle-bloom") {
-      const idx = Number(el.dataset.index);
-      if (!Array.isArray(state.annual.bloom2027Done)) state.annual.bloom2027Done = Array.from({ length: 13 }, () => false);
-      state.annual.bloom2027Done[idx] = !state.annual.bloom2027Done[idx];
-      saveState(); renderBloom();
-    } else if (action === "add-task") {
-      const input = document.getElementById("newTaskInput");
-      const val = (input && input.value || "").trim();
-      if (!val) return;
-      ensureDayData(state.activeDate).tasks.push({ text: val, done: false });
-      input.value = "";
-      saveState(); renderHoy();
-    } else if (action === "toggle-task") {
-      const day = ensureDayData(state.activeDate);
-      const t = day.tasks[Number(el.dataset.index)];
-      if (t) { t.done = !t.done; saveState(); renderHoy(); }
-    } else if (action === "delete-task") {
-      ensureDayData(state.activeDate).tasks.splice(Number(el.dataset.index), 1);
-      saveState(); renderHoy();
-    } else if (action === "export-json") {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "mi_diario_bienestar_respaldo.json"; a.click();
-      URL.revokeObjectURL(url);
-    } else if (action === "clear-month") {
-      const mKey = ymKey(DEFAULT_YEAR, state.activeMonth);
-      delete state.months[mKey];
-      Object.keys(state.days).forEach(k => { if (k.startsWith(mKey)) delete state.days[k]; });
-      saveState(); renderAll();
-    } else if (action === "restore-view") {
-      hideError(); state.activeTab = "hoy"; state.activeFilter = "all"; renderAll();
-    }
-  });
-
-  // --- SINCRONIZACIÓN FIREBASE RTDB ---
-  function normalizeDbUrl(url) {
-    const cleaned = String(url || "").trim().replace(/\/+$/, "");
-    if (!/^https:\/\/[a-z0-9.-]+firebaseio\.com$/i.test(cleaned)) return DEFAULT_FIREBASE_URL;
-    return cleaned;
-  }
-
-  function sanitizeRoom(room) {
-    const cleaned = String(room || "").trim().replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64);
-    return cleaned || DEFAULT_ROOM_KEY;
-  }
-
-  function sanitizeFirebasePayload(value) {
-    if (Array.isArray(value)) return value.map(sanitizeFirebasePayload);
-    if (value && typeof value === "object") {
-      const out = {};
-      Object.entries(value).forEach(([k, v]) => {
-        const safeKey = String(k || "_").replace(/[.$#[\]/]/g, "_");
-        out[safeKey] = sanitizeFirebasePayload(v);
-      });
-      return out;
-    }
-    return value;
-  }
-
-  function loadSyncCfg() {
-    try {
-      const raw = localStorage.getItem(SYNC_CFG_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return { room: sanitizeRoom(parsed && parsed.room), dbUrl: normalizeDbUrl(parsed && parsed.dbUrl), enabled: true };
-      }
-    } catch (_) {}
-    return { room: DEFAULT_ROOM_KEY, dbUrl: DEFAULT_FIREBASE_URL, enabled: true };
-  }
-
-  let syncCfg = loadSyncCfg();
-
-  function setSyncUi(kind, label) {
-    const dot = document.getElementById("syncDot");
-    const txt = document.getElementById("syncStatusText");
-    if (dot) dot.className = "sync-dot " + (kind || "");
-    if (txt) txt.textContent = label;
-  }
-
-  function getRemoteEndpoint() {
-    return normalizeDbUrl(syncCfg.dbUrl) + "/agendas/" + encodeURIComponent(sanitizeRoom(syncCfg.room)) + ".json";
-  }
-
-  function getRemotePayloadTs(remote) {
-    return Number((remote && (remote.updatedAt || (remote.state && remote.state._updatedAt))) || 0) || 0;
-  }
-
-  function applyRemotePayload(remote) {
-    if (!remote || typeof remote !== "object" || !remote.state) return false;
-    const remoteTs = getRemotePayloadTs(remote);
-    const localTs = Number(state._updatedAt || 0) || 0;
-    if (remoteTs <= localTs) return false;
-    const prevState = state;
-    isApplyingRemote = true;
-    try {
-      const merged = Object.assign({}, remote.state, { activeYear: DEFAULT_YEAR, _updatedAt: remoteTs });
-      rescueAnnualIfEmpty(merged, prevState);
-      saveAnnualBackup(merged.annual, merged.months);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-      state = loadState();
-      if (state.deletedCategoryItems && state.deletedCategoryItems.actividades) {
-        state.deletedCategoryItems.actividades = [];
-      }
-      state._updatedAt = remoteTs;
-      renderAll();
-      return true;
-    } finally {
-      isApplyingRemote = false;
-    }
-  }
-
-  async function pushToCloud({ force = false } = {}) {
-    if (!syncCfg.enabled) return false;
-    const endpoint = getRemoteEndpoint();
-    const ts = force ? Math.max(Date.now(), Number(state._updatedAt || 0) + 1) : Number(state._updatedAt || Date.now());
-    state._updatedAt = ts;
-    const payload = sanitizeFirebasePayload({ updatedAt: ts, state: Object.assign({}, state, { activeYear: DEFAULT_YEAR, _updatedAt: ts }) });
-    try {
-      setSyncUi("busy", "Guardando...");
-      const res = await fetch(endpoint, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      if (!res.ok) {
-        const bodyTxt = await res.text().catch(() => "");
-        setSyncUi("err", "PUT " + res.status);
-        showError("Firebase rechazó escritura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
-        return false;
-      }
-      hideError();
-      lastCloudSaveStr = formatTimeNow();
-      setSyncUi("ok", "Sincronizado");
-      renderStorageLocationsBox();
-      return true;
-    } catch (err) {
-      setSyncUi("err", "Red/CORS");
-      showError("Error de red al guardar en Firebase (queda en este navegador): " + (err && err.message ? err.message : "Failed to fetch"));
-      return false;
-    }
-  }
-
-  async function pullFromCloud({ manual = false } = {}) {
-    if (!syncCfg.enabled) return;
-    const endpoint = getRemoteEndpoint();
-    let remote = null;
-    try {
-      const res = await fetch(endpoint, { cache: "no-store" });
-      if (!res.ok) {
-        const bodyTxt = await res.text().catch(() => "");
-        setSyncUi("err", "GET " + res.status);
-        showError("Firebase rechazó lectura (HTTP " + res.status + "): " + bodyTxt.slice(0, 120));
+    async function pushToCloud() {
+      const url = getCloudUrl();
+      if (!url) {
+        setSyncStatus("Guardado local automático activo (agrega URL Firebase si deseas nube).");
         return;
       }
-      remote = await res.json();
-    } catch (err) {
-      setSyncUi("err", "Red/CORS");
-      showError("Error de red al leer Firebase: " + (err && err.message ? err.message : "Failed to fetch"));
-      return;
-    }
-
-    try {
-      if (remote && typeof remote === "object" && remote.state) {
-        const remoteTs = getRemotePayloadTs(remote);
-        const localTs = Number(state._updatedAt || 0) || 0;
-        const recentlyEdited = (Date.now() - lastLocalEditAt) < 15000;
-        if (remoteTs > localTs && recentlyEdited && !manual) {
-          showError("Hay cambios más recientes en la nube. Pulsa 'Guardar ahora' para subir lo tuyo o 'Actualizar' para bajar lo de la nube.");
-          return;
-        }
-        applyRemotePayload(remote);
-        hideError();
-        setSyncUi("ok", "Sincronizado");
-        renderStorageLocationsBox();
-      } else {
-        await pushToCloud();
+      try {
+        await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        setSyncStatus("Sincronizado con la nube (" + state.sync.room + ") · " + new Date().toLocaleTimeString());
+      } catch (e) {
+        setSyncStatus("Guardado local ok (sin conexión a la nube).");
       }
-    } catch (err) {
-      setSyncUi("err", "Datos");
-      showError("Error al aplicar datos remotos: " + (err && err.message ? err.message : String(err)));
     }
-  }
 
-  async function saveNowExplicitly() {
-    state.activeYear = DEFAULT_YEAR;
-    state._updatedAt = Math.max(Date.now(), Number(state._updatedAt || 0) + 1);
-    lastLocalEditAt = Date.now();
-    saveAnnualBackup(state.annual, state.months);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      lastLocalSaveStr = formatTimeNow();
-    } catch (_) {}
-    await pushToCloud({ force: true });
-    renderStorageLocationsBox();
-  }
+    async function pullFromCloud() {
+      const url = getCloudUrl();
+      if (!url) {
+        setSyncStatus("Ingresa una URL de Firebase RTDB primero.");
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          state = { ...defaultState(), ...data };
+          saveState();
+          renderAll();
+          setSyncStatus("Datos descargados de " + state.sync.room + ".");
+        } else {
+          setSyncStatus("No había datos aún en " + state.sync.room + ".");
+        }
+      } catch (e) {
+        setSyncStatus("No se pudo conectar con la nube.");
+      }
+    }
 
-  function scheduleCloudPush() { clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 500); }
-  function startSyncLoop() { clearInterval(pollTimer); pullFromCloud(); pollTimer = setInterval(pullFromCloud, 8000); }
-
-  function initSyncBar() {
-    const roomEl = document.getElementById("syncRoomInput");
-    const urlEl = document.getElementById("syncUrlInput");
-    const btnConnect = document.getElementById("syncConnectBtn");
-    const btnPull = document.getElementById("syncPullBtn");
-    const toggleBtn = document.getElementById("toggleSyncSettingsBtn");
-    const syncBarEl = document.getElementById("syncBar");
-    const saveNowBtn = document.getElementById("saveNowBtn");
-    const saveNowBackupBtn = document.getElementById("saveNowBackupBtn");
-
-    if (saveNowBtn) saveNowBtn.addEventListener("click", saveNowExplicitly);
-    if (saveNowBackupBtn) saveNowBackupBtn.addEventListener("click", saveNowExplicitly);
-
-    if (toggleBtn && syncBarEl) {
-      toggleBtn.addEventListener("click", () => {
-        const isHidden = syncBarEl.style.display === "none";
-        syncBarEl.style.display = isHidden ? "flex" : "none";
-        toggleBtn.textContent = isHidden ? "Ocultar ajustes de sincronización" : "Mostrar ajustes de sincronización";
+    function renderMonths() {
+      const el = document.getElementById("monthStrip");
+      el.innerHTML = MONTHS.map((m, i) =>
+        `<button type="button" class="pill ${i === state.month ? "active" : ""}" data-month="${i}">${m}</button>`
+      ).join("");
+      el.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.month = Number(btn.dataset.month);
+          saveState();
+          renderMonths();
+        });
       });
     }
-    if (roomEl) roomEl.value = syncCfg.room;
-    if (urlEl) urlEl.value = syncCfg.dbUrl;
-    if (btnConnect) {
-      btnConnect.addEventListener("click", () => {
-        syncCfg = {
-          room: sanitizeRoom(roomEl ? roomEl.value : DEFAULT_ROOM_KEY),
-          dbUrl: normalizeDbUrl(urlEl ? urlEl.value : DEFAULT_FIREBASE_URL),
-          enabled: true
-        };
-        if (roomEl) roomEl.value = syncCfg.room;
-        if (urlEl) urlEl.value = syncCfg.dbUrl;
-        try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); } catch (_) {}
-        startSyncLoop();
+
+    function renderMoods() {
+      const day = getDayData(state.date);
+      const wrap = document.getElementById("moodChips");
+      wrap.innerHTML = state.moods.map(m => {
+        const sel = day.moods.includes(m);
+        return `<button type="button" class="mood-chip ${sel ? "selected" : ""}" data-mood="${escapeHtml(m)}">${escapeHtml(m)}</button>`;
+      }).join("");
+
+      document.getElementById("moodBadge").textContent = day.moods.length ? day.moods.join(", ") : "Sin elegir";
+
+      wrap.querySelectorAll(".mood-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mood = btn.dataset.mood;
+          const idx = day.moods.indexOf(mood);
+          if (idx >= 0) day.moods.splice(idx, 1);
+          else day.moods.push(mood);
+          saveState();
+          renderMoods();
+        });
       });
     }
-    if (btnPull) btnPull.addEventListener("click", () => pullFromCloud({ manual: true }));
-    startSyncLoop();
-  }
 
-  initSyncBar();
-  renderAll();
-})();
-</script>
+    function renderSteps() {
+      const day = getDayData(state.date);
+      document.getElementById("stepsInput").value = day.steps || "";
+      document.getElementById("stepsBadge").textContent = (day.steps || 0) + " pasos";
+
+      const list = document.getElementById("stepsHistoryList");
+      const entries = Object.entries(state.days)
+        .filter(([, d]) => d.steps > 0)
+        .sort(([a], [b]) => b.localeCompare(a));
+      list.innerHTML = entries.length
+        ? entries.map(([dt, d]) => `<div style="padding:4px 0; border-bottom:1px solid #EEF4F6;"><strong>${dt}</strong>: ${d.steps} pasos</div>`).join("")
+        : "Sin registros aún.";
+    }
+
+    function renderActivities() {
+      const day = getDayData(state.date);
+      const body = document.getElementById("activitiesBody");
+      document.getElementById("activitiesBadge").textContent = state.activities.length + " ítems";
+      body.innerHTML = state.activities.map((act, idx) => {
+        const count = day.checks[act] || 0;
+        const hearts = [1, 2, 3, 4].map(n =>
+          `<td><button type="button" class="heart-btn ${n <= count ? "on" : ""}" data-act="${escapeHtml(act)}" data-n="${n}">${n <= count ? "❤" : "♡"}</button></td>`
+        ).join("");
+        return `<tr><td>${escapeHtml(act)}<button type="button" class="del-x" data-del-act="${idx}" title="Eliminar">×</button></td>${hearts}</tr>`;
+      }).join("");
+
+      body.querySelectorAll(".heart-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.act;
+          const n = Number(btn.dataset.n);
+          day.checks[act] = (day.checks[act] === n) ? n - 1 : n;
+          saveState();
+          renderActivities();
+        });
+      });
+
+      body.querySelectorAll(".del-x").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.delAct);
+          state.activities.splice(idx, 1);
+          saveState();
+          renderActivities();
+        });
+      });
+    }
+
+    function renderMeasureGroup(containerId, section, fields) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const isSingle = section === "garment" || section === "footwear";
+      const data = state.measures[section] || {};
+
+      el.innerHTML = fields.map(f => {
+        const row = data[f.key] || { prev: "", curr: "" };
+        if (isSingle) {
+          const val = row.curr || row.prev || "";
+          return `
+            <div class="measure-row single">
+              <span class="measure-label">${escapeHtml(f.label)}</span>
+              <div class="measure-cell">
+                <input type="text" data-msec="${section}" data-mkey="${f.key}" data-mcol="curr" value="${escapeHtml(val)}" placeholder="-" />
+                <span class="measure-paren">${f.unit}</span>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="measure-row">
+            <span class="measure-label">${escapeHtml(f.label)}</span>
+            <div class="measure-cell">
+              <input type="text" data-msec="${section}" data-mkey="${f.key}" data-mcol="prev" value="${escapeHtml(row.prev || "")}" placeholder="-" />
+              <span class="measure-paren">${f.unit}</span>
+            </div>
+            <div class="measure-cell">
+              <input type="text" data-msec="${section}" data-mkey="${f.key}" data-mcol="curr" value="${escapeHtml(row.curr || "")}" placeholder="-" />
+              <span class="measure-paren">${f.unit}</span>
+            </div>
+          </div>`;
+      }).join("");
+
+      el.querySelectorAll("input[data-msec]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const sec = inp.dataset.msec;
+          const key = inp.dataset.mkey;
+          const col = inp.dataset.mcol;
+          if (!state.measures[sec]) state.measures[sec] = {};
+          if (!state.measures[sec][key]) state.measures[sec][key] = { prev: "", curr: "" };
+          state.measures[sec][key][col] = inp.value;
+          saveState();
+        });
+      });
+    }
+
+    function renderCapricorn() {
+      const container = document.getElementById("capricornContainer");
+      container.innerHTML = Object.keys(CAP_LABELS).map(key => {
+        const items = state.capricorn[key] || [];
+        const chips = items.map((item, idx) =>
+          `<span class="cap-item">${escapeHtml(item)} <button type="button" class="del-x" data-cap-del="${key}" data-idx="${idx}">×</button></span>`
+        ).join("");
+        return `
+          <div class="cap-group">
+            <h3 class="cap-group-title">${CAP_LABELS[key]}</h3>
+            <div class="cap-list">${chips || '<span class="muted-note">Sin elementos</span>'}</div>
+            <div class="row-inline">
+              <input type="text" id="cap-in-${key}" placeholder="Agregar a ${CAP_LABELS[key]}..." />
+              <button type="button" class="btn sun sm" data-cap-add="${key}">Agregar</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      container.querySelectorAll("[data-cap-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.capAdd;
+          const inp = document.getElementById("cap-in-" + key);
+          const val = (inp.value || "").trim();
+          if (!val) return;
+          if (!state.capricorn[key]) state.capricorn[key] = [];
+          state.capricorn[key].push(val);
+          inp.value = "";
+          saveState();
+          renderCapricorn();
+        });
+      });
+
+      container.querySelectorAll("[data-cap-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.capDel;
+          const idx = Number(btn.dataset.idx);
+          state.capricorn[key].splice(idx, 1);
+          saveState();
+          renderCapricorn();
+        });
+      });
+    }
+
+    function renderAll() {
+      document.getElementById("dateInput").value = state.date;
+      document.getElementById("syncRoomInput").value = state.sync.room || "Tam123";
+      document.getElementById("syncURLInput").value = state.sync.dbUrl || "";
+      renderMonths();
+      renderMoods();
+      renderSteps();
+      renderActivities();
+      renderMeasureGroup("bodyMeasures", "body", BODY_FIELDS);
+      renderMeasureGroup("garmentMeasures", "garment", GARMENT_FIELDS);
+      renderMeasureGroup("footwearMeasures", "footwear", FOOTWEAR_FIELDS);
+      renderCapricorn();
+    }
+
+    // Eventos principales
+    document.getElementById("dateInput").addEventListener("change", e => {
+      state.date = e.target.value || todayISO();
+      saveState();
+      renderMoods();
+      renderSteps();
+      renderActivities();
+    });
+
+    document.getElementById("addMoodBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newMoodInput");
+      const val = inp.value.trim();
+      if (!val || state.moods.includes(val)) return;
+      state.moods.push(val);
+      inp.value = "";
+      saveState();
+      renderMoods();
+    });
+
+    document.getElementById("saveStepsBtn").addEventListener("click", () => {
+      const day = getDayData(state.date);
+      day.steps = Math.max(0, Number(document.getElementById("stepsInput").value) || 0);
+      saveState();
+      renderSteps();
+    });
+
+    document.getElementById("addActivityBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newActivityInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      state.activities.push(val);
+      inp.value = "";
+      saveState();
+      renderActivities();
+    });
+
+    // Navegación inferior
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+      });
+    });
+
+    // Subpestañas Anual
+    document.querySelectorAll(".subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.subtab;
+        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".subtab-panel").forEach(p => p.classList.toggle("active", p.id === "subtab-" + target));
+      });
+    });
+
+    // Historial / Sincronización
+    document.getElementById("saveNowBackupBtn").addEventListener("click", () => {
+      saveState();
+      pushToCloud();
+    });
+
+    document.getElementById("toggleSyncSettingsBtn").addEventListener("click", function () {
+      const bar = document.getElementById("syncBar");
+      const isHidden = bar.classList.contains("hidden");
+      bar.classList.toggle("hidden", !isHidden);
+      this.textContent = isHidden ? "Ocultar sincronización y ajustes" : "Mostrar sincronización y ajustes";
+    });
+
+    document.getElementById("syncConnectBtn").addEventListener("click", () => {
+      state.sync.room = (document.getElementById("syncRoomInput").value || "Tam123").trim();
+      state.sync.dbUrl = (document.getElementById("syncURLInput").value || "").trim();
+      saveState();
+      pushToCloud();
+    });
+
+    document.getElementById("syncPullBtn").addEventListener("click", pullFromCloud);
+
+    renderAll();
+  </script>
 </body>
 </html>
