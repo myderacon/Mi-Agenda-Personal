@@ -568,7 +568,7 @@
   }
   .measure-row {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr 0.95fr;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr 24px;
     gap: 6px;
     align-items: center;
     padding: 7px 12px;
@@ -577,7 +577,7 @@
     font-size: 0.84rem;
   }
   .measure-row.single {
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.35fr 1fr 24px;
     border-bottom-color: var(--blk6-bd);
   }
   .measure-label { color: var(--ink); font-size: 0.86rem; font-weight: 500; }
@@ -598,6 +598,21 @@
     min-width: 0;
   }
   .measure-paren { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+  .measure-add-box {
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--accent-border);
+  }
+  .measure-add-grid {
+    display: grid;
+    grid-template-columns: 1fr 78px auto;
+    gap: 7px;
+    align-items: center;
+  }
+  .measure-add-grid select {
+    padding: 7px 8px !important;
+    font-size: 0.82rem !important;
+  }
 
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
   .cal-dow { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); padding: 4px 0; }
@@ -1211,11 +1226,30 @@
             <span><input type="text" id="measureDateCurrBody" placeholder="Ahora" /></span>
           </div>
           <div id="bodyMeasuresList"></div>
+          <div class="measure-add-box">
+            <div class="measure-add-grid">
+              <input type="text" id="newBodyMeasureInput" placeholder="Agregar nueva medida corporal..." />
+              <select id="newBodyMeasureUnit">
+                <option value="cm">cm</option>
+                <option value="kg">kg</option>
+              </select>
+              <button type="button" class="btn sm secondary" data-action="add-measure-item" data-target="body">Agregar</button>
+            </div>
+          </div>
         </div>
 
         <div class="measures-sheet garment-sheet">
           <div class="measures-banner">MEDIDAS PRENDAS</div>
           <div id="garmentMeasuresList"></div>
+          <div class="measure-add-box">
+            <div class="measure-add-grid">
+              <input type="text" id="newGarmentMeasureInput" placeholder="Agregar nueva medida de prenda..." />
+              <select id="newGarmentMeasureUnit">
+                <option value="cm">cm</option>
+              </select>
+              <button type="button" class="btn sm secondary" data-action="add-measure-item" data-target="garment">Agregar</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1732,7 +1766,25 @@
         state.annual.measures[sec] = {};
       }
     });
+    if (!state.customMeasures || typeof state.customMeasures !== "object") {
+      state.customMeasures = { body: [], garment: [], footwear: [] };
+    }
+    ["body", "garment", "footwear"].forEach(sec => {
+      if (!Array.isArray(state.customMeasures[sec])) state.customMeasures[sec] = [];
+    });
     return state.annual.measures;
+  }
+
+  function getMeasureFields(section) {
+    ensureMeasuresState();
+    const base = section === "body" ? BODY_MEASURE_FIELDS : GARMENT_MEASURE_FIELDS;
+    const custom = (state.customMeasures[section] || []).map(item => ({
+      key: item.key,
+      label: item.label,
+      unit: item.unit || "cm",
+      isCustom: true
+    }));
+    return [...base, ...custom];
   }
 
   function applyPalette() {
@@ -1992,17 +2044,22 @@
       const sourceMeasures = allMeasures[sourceSec] || measures;
       const row = sourceMeasures[f.key] || { prev: "", curr: "" };
       const unitHtml = f.unit ? '<span class="measure-paren">' + escapeHtml(f.unit) + "</span>" : "";
+      const delBtn = f.isCustom
+        ? '<button type="button" class="del-row-btn" data-action="delete-measure-item" data-sec="' + escapeAttr(sourceSec) + '" data-key="' + escapeAttr(f.key) + '" title="Eliminar">×</button>'
+        : '<span></span>';
       if (isSingle) {
         const val = row.curr || row.prev || "";
         return '<div class="measure-row single">' +
           '<span class="measure-label">' + escapeHtml(f.label) + "</span>" +
           '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(sourceSec) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="curr" value="' + escapeAttr(val) + '" placeholder="-" />' + unitHtml + "</div>" +
+          delBtn +
         "</div>";
       }
       return '<div class="measure-row">' +
         '<span class="measure-label">' + escapeHtml(f.label) + "</span>" +
         '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(sourceSec) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="prev" value="' + escapeAttr(row.prev || "") + '" placeholder="-" />' + unitHtml + "</div>" +
         '<div class="measure-cell"><input type="text" data-measure-sec="' + escapeAttr(sourceSec) + '" data-measure-key="' + escapeAttr(f.key) + '" data-measure-col="curr" value="' + escapeAttr(row.curr || "") + '" placeholder="-" />' + unitHtml + "</div>" +
+        delBtn +
       "</div>";
     }).join("");
   }
@@ -2035,9 +2092,9 @@
   function renderAnnual() {
     document.querySelectorAll(".subtab-btn[data-subtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
     document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
-    renderMeasureGroup("bodyMeasuresList", "body", BODY_MEASURE_FIELDS);
+    renderMeasureGroup("bodyMeasuresList", "body", getMeasureFields("body"));
     const combinedGarmentFields = [
-      ...GARMENT_MEASURE_FIELDS.map(f => Object.assign({}, f, { _sec: "garment" })),
+      ...getMeasureFields("garment").map(f => Object.assign({}, f, { _sec: "garment" })),
       ...FOOTWEAR_MEASURE_FIELDS.map(f => Object.assign({}, f, { _sec: "footwear" }))
     ];
     renderMeasureGroup("garmentMeasuresList", "garment", combinedGarmentFields);
@@ -2356,6 +2413,16 @@
       const btn = document.querySelector('[data-action="add-cap-field"]');
       if (btn) btn.click();
     }
+    if (e.key === "Enter" && e.target && e.target.id === "newBodyMeasureInput") {
+      e.preventDefault();
+      const btn = document.querySelector('[data-action="add-measure-item"][data-target="body"]');
+      if (btn) btn.click();
+    }
+    if (e.key === "Enter" && e.target && e.target.id === "newGarmentMeasureInput") {
+      e.preventDefault();
+      const btn = document.querySelector('[data-action="add-measure-item"][data-target="garment"]');
+      if (btn) btn.click();
+    }
   });
 
   const importInput = document.getElementById("importJsonInput");
@@ -2430,6 +2497,33 @@
           });
         }
       }
+    } else if (action === "add-measure-item") {
+      const target = el.dataset.target === "garment" ? "garment" : "body";
+      const input = document.getElementById(target === "garment" ? "newGarmentMeasureInput" : "newBodyMeasureInput");
+      const unitSelect = document.getElementById(target === "garment" ? "newGarmentMeasureUnit" : "newBodyMeasureUnit");
+      const label = (input && input.value || "").trim();
+      if (!label) return;
+      const unit = (unitSelect && unitSelect.value) || "cm";
+      ensureMeasuresState();
+      const slug = label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "medida";
+      const key = "custom_" + slug + "_" + Date.now().toString(36);
+      state.customMeasures[target].push({ key, label, unit });
+      input.value = "";
+      saveState();
+      renderAnnual();
+    } else if (action === "delete-measure-item") {
+      const sec = el.dataset.sec;
+      const key = el.dataset.key;
+      if (!sec || !key) return;
+      ensureMeasuresState();
+      if (Array.isArray(state.customMeasures[sec])) {
+        state.customMeasures[sec] = state.customMeasures[sec].filter(item => item.key !== key);
+      }
+      if (state.annual.measures[sec] && state.annual.measures[sec][key]) {
+        delete state.annual.measures[sec][key];
+      }
+      saveState();
+      renderAnnual();
     } else if (action === "set-summary-month") {
       state.summaryMonthFilter = el.dataset.smonth;
       saveState(); renderMonthlySummary();
@@ -2757,4 +2851,3 @@
 </script>
 </body>
 </html>
-
