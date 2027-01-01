@@ -568,7 +568,7 @@
   }
   .measure-row {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr 0.95fr 24px;
+    grid-template-columns: 1.35fr 0.85fr 0.95fr 28px;
     gap: 6px;
     align-items: center;
     padding: 7px 12px;
@@ -577,7 +577,7 @@
     font-size: 0.84rem;
   }
   .measure-row.single {
-    grid-template-columns: 1.35fr 1fr 24px;
+    grid-template-columns: 1.35fr 1fr 28px;
     border-bottom-color: var(--blk6-bd);
   }
   .measure-label { color: var(--ink); font-size: 0.86rem; font-weight: 500; }
@@ -1563,6 +1563,7 @@
       deletedConsumosItems: {},
       deletedCategoryItems: {},
       customMeasures: { body: [], garment: [], footwear: [] },
+      deletedMeasures: { body: [], garment: [], footwear: [] },
       customCapricornio: [],
       deletedCapricornio: [],
       customColors: [],
@@ -1652,6 +1653,11 @@
           body: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.body) ? parsed.customMeasures.body : [],
           garment: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.garment) ? parsed.customMeasures.garment : [],
           footwear: Array.isArray(parsed && parsed.customMeasures && parsed.customMeasures.footwear) ? parsed.customMeasures.footwear : []
+        },
+        deletedMeasures: {
+          body: Array.isArray(parsed && parsed.deletedMeasures && parsed.deletedMeasures.body) ? parsed.deletedMeasures.body : [],
+          garment: Array.isArray(parsed && parsed.deletedMeasures && parsed.deletedMeasures.garment) ? parsed.deletedMeasures.garment : [],
+          footwear: Array.isArray(parsed && parsed.deletedMeasures && parsed.deletedMeasures.footwear) ? parsed.deletedMeasures.footwear : []
         },
         customCapricornio: Array.isArray(parsed && parsed.customCapricornio) ? parsed.customCapricornio : [],
         deletedCapricornio: Array.isArray(parsed && parsed.deletedCapricornio) ? parsed.deletedCapricornio : [],
@@ -1769,8 +1775,12 @@
     if (!state.customMeasures || typeof state.customMeasures !== "object") {
       state.customMeasures = { body: [], garment: [], footwear: [] };
     }
+    if (!state.deletedMeasures || typeof state.deletedMeasures !== "object") {
+      state.deletedMeasures = { body: [], garment: [], footwear: [] };
+    }
     ["body", "garment", "footwear"].forEach(sec => {
       if (!Array.isArray(state.customMeasures[sec])) state.customMeasures[sec] = [];
+      if (!Array.isArray(state.deletedMeasures[sec])) state.deletedMeasures[sec] = [];
     });
     return state.annual.measures;
   }
@@ -1778,13 +1788,14 @@
   function getMeasureFields(section) {
     ensureMeasuresState();
     const base = section === "body" ? BODY_MEASURE_FIELDS : GARMENT_MEASURE_FIELDS;
+    const deleted = state.deletedMeasures[section] || [];
     const custom = (state.customMeasures[section] || []).map(item => ({
       key: item.key,
       label: item.label,
       unit: item.unit || "cm",
       isCustom: true
     }));
-    return [...base, ...custom];
+    return [...base, ...custom].filter(f => !deleted.includes(f.key));
   }
 
   function applyPalette() {
@@ -2044,9 +2055,7 @@
       const sourceMeasures = allMeasures[sourceSec] || measures;
       const row = sourceMeasures[f.key] || { prev: "", curr: "" };
       const unitHtml = f.unit ? '<span class="measure-paren">' + escapeHtml(f.unit) + "</span>" : "";
-      const delBtn = f.isCustom
-        ? '<button type="button" class="del-row-btn" data-action="delete-measure-item" data-sec="' + escapeAttr(sourceSec) + '" data-key="' + escapeAttr(f.key) + '" title="Eliminar">×</button>'
-        : '<span></span>';
+      const delBtn = '<button type="button" class="del-row-btn" data-action="delete-measure-item" data-sec="' + escapeAttr(sourceSec) + '" data-key="' + escapeAttr(f.key) + '" title="Eliminar">×</button>';
       if (isSingle) {
         const val = row.curr || row.prev || "";
         return '<div class="measure-row single">' +
@@ -2093,9 +2102,10 @@
     document.querySelectorAll(".subtab-btn[data-subtab]").forEach(btn => btn.classList.toggle("active", btn.dataset.subtab === state.activeSubtab));
     document.querySelectorAll(".annual-subpanel").forEach(p => { p.style.display = p.id === "subtab-" + state.activeSubtab ? "block" : "none"; });
     renderMeasureGroup("bodyMeasuresList", "body", getMeasureFields("body"));
+    const deletedFootwear = (state.deletedMeasures && state.deletedMeasures.footwear) || [];
     const combinedGarmentFields = [
       ...getMeasureFields("garment").map(f => Object.assign({}, f, { _sec: "garment" })),
-      ...FOOTWEAR_MEASURE_FIELDS.map(f => Object.assign({}, f, { _sec: "footwear" }))
+      ...FOOTWEAR_MEASURE_FIELDS.filter(f => !deletedFootwear.includes(f.key)).map(f => Object.assign({}, f, { _sec: "footwear" }))
     ];
     renderMeasureGroup("garmentMeasuresList", "garment", combinedGarmentFields);
     renderBloom();
@@ -2508,6 +2518,7 @@
       const slug = label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "medida";
       const key = "custom_" + slug + "_" + Date.now().toString(36);
       state.customMeasures[target].push({ key, label, unit });
+      state.deletedMeasures[target] = state.deletedMeasures[target].filter(k => k !== key);
       input.value = "";
       saveState();
       renderAnnual();
@@ -2518,6 +2529,9 @@
       ensureMeasuresState();
       if (Array.isArray(state.customMeasures[sec])) {
         state.customMeasures[sec] = state.customMeasures[sec].filter(item => item.key !== key);
+      }
+      if (!state.deletedMeasures[sec].includes(key)) {
+        state.deletedMeasures[sec].push(key);
       }
       if (state.annual.measures[sec] && state.annual.measures[sec][key]) {
         delete state.annual.measures[sec][key];
