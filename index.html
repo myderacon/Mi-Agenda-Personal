@@ -611,12 +611,12 @@
     border-radius: 7px;
     border: 1px solid rgba(58, 47, 56, 0.12);
     max-width: 100%;
-    white-space: normal;
-    word-break: normal;
-    overflow-wrap: anywhere;
-    hyphens: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: center;
     font-weight: 700;
+    display: block;
   }
 
   .bday-item {
@@ -866,19 +866,19 @@
   .annual-cal-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
-  @media (max-width: 820px) {
-    .annual-cal-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  }
-  @media (max-width: 420px) {
-    .annual-cal-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  @media (max-width: 900px) {
+    .annual-cal-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 
   .annual-month-card {
     border: 1.5px solid var(--accent-border);
-    border-radius: 14px;
-    padding: 8px;
+    border-radius: 16px;
+    padding: 12px;
     background: #FFFFFF;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
@@ -887,52 +887,55 @@
     transform: translateY(-1px);
   }
   .annual-month-title {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-family: var(--title-font);
     font-style: italic;
-    font-size: 0.92rem;
+    font-size: 1rem;
     font-weight: 700;
     text-align: center;
   }
   .annual-month-card .cal-grid {
-    gap: 3px;
+    gap: 5px;
     margin-top: 0;
   }
   .annual-month-card .cal-dow {
-    font-size: 0.62rem;
-    padding: 1px 0;
+    font-size: 0.72rem;
+    padding: 2px 0;
   }
   .annual-month-card .cal-day {
-    min-height: 40px;
-    padding: 2px 2px;
-    border-radius: 7px;
-    font-size: 0.68rem;
-    line-height: 1.1;
+    min-height: 54px;
+    padding: 5px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    line-height: 1.2;
     justify-content: flex-start;
     overflow: hidden;
   }
   .annual-month-card .cal-day-num {
-    font-size: 0.68rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.15;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
   }
   .annual-month-card .cal-day.has-note {
-    min-height: 52px;
+    min-height: 62px;
   }
   .annual-month-card .cal-tag-dot {
-    font-size: 0.54rem;
-    line-height: 1.12;
-    padding: 1.5px 3px;
-    border-radius: 5px;
-    margin-top: 1px;
+    font-size: 0.66rem;
+    line-height: 1.25;
+    padding: 2px 6px;
+    border-radius: 7px;
+    margin-top: 2px;
     font-weight: 700;
     border: 1px solid rgba(58, 47, 56, 0.12);
     max-width: 100%;
-    white-space: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     word-break: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    display: block;
   }
 
   .cc-date-pair { display: flex; align-items: center; justify-content: center; gap: 2px; }
