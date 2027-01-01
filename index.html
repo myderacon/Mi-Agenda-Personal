@@ -14,25 +14,25 @@
     --aqua: #B8E8EE;
     --lagoon: #7ADDF2;
 
-    --accent: #B87A96;
-    --accent-soft: #F7ECF1;
+    --accent: #C77FA3;
+    --accent-soft: #FCEEF4;
     --accent-border: #F2C7DB;
-    --accent-text: #5E3A4C;
+    --accent-text: #8C4E6E;
     --bg: #FFFFFF;
     --card: #FFFFFF;
-    --ink: #2A2129;
-    --muted: #6E5D68;
+    --ink: #3A2F38;
+    --muted: #7C6D78;
     --line: #F2C7DB;
     --title-font: "Playfair Display", "Libre Baskerville", Georgia, "Times New Roman", serif;
     --title-size: 1.08rem;
 
-    --blk1-bg: #FCF0B9; --blk1-bd: #E5CE6B; --blk1-tx: #66500A;
-    --blk2-bg: #CBB7F5; --blk2-bd: #A58CE3; --blk2-tx: #422B73;
-    --blk3-bg: #BFE8C8; --blk3-bd: #8CCB9B; --blk3-tx: #235832;
-    --blk4-bg: #B8E8EE; --blk4-bd: #7CCBD6; --blk4-tx: #1A5561;
-    --blk5-bg: #7ADDF2; --blk5-bd: #4BB8D1; --blk5-tx: #124B59;
-    --blk6-bg: #F2C7DB; --blk6-bd: #DC9CB8; --blk6-tx: #6E2948;
-    --blk7-bg: #FDC2C9; --blk7-bd: #E4939D; --blk7-tx: #6D2934;
+    --blk1-bg: #FFFBE6; --blk1-bd: #F3E5A8; --blk1-tx: #8A7122;
+    --blk2-bg: #F3EEFF; --blk2-bd: #D8C9FA; --blk2-tx: #6B52A8;
+    --blk3-bg: #EBF9EE; --blk3-bd: #BDE5C6; --blk3-tx: #3E7A52;
+    --blk4-bg: #E8F7FA; --blk4-bd: #B8E8EE; --blk4-tx: #2F7A8A;
+    --blk5-bg: #EAF9FC; --blk5-bd: #AEE6F2; --blk5-tx: #26788C;
+    --blk6-bg: #FCEEF4; --blk6-bd: #F2C7DB; --blk6-tx: #9E4F76;
+    --blk7-bg: #FFF0F2; --blk7-bd: #FDC2C9; --blk7-tx: #A45263;
   }
 
   * {
@@ -43,14 +43,14 @@
   html, body {
     margin: 0;
     padding: 0;
-    background-color: var(--accent-soft);
+    background-color: #FDF7FA;
     background-image: linear-gradient(
       165deg,
-      rgba(242, 199, 219, 0.55) 0%,
-      rgba(252, 240, 185, 0.48) 36%,
-      rgba(191, 232, 200, 0.48) 68%,
-      rgba(203, 183, 245, 0.42) 86%,
-      rgba(122, 221, 242, 0.48) 100%
+      rgba(242, 199, 219, 0.30) 0%,
+      rgba(252, 240, 185, 0.28) 36%,
+      rgba(191, 232, 200, 0.26) 68%,
+      rgba(203, 183, 245, 0.26) 86%,
+      rgba(184, 232, 238, 0.30) 100%
     );
     background-attachment: fixed;
     color: var(--ink);
@@ -63,9 +63,9 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--accent-border);
+    border-bottom: 1.5px solid var(--accent-border);
     padding: 12px 14px 10px;
   }
 
@@ -100,19 +100,19 @@
 
   .month-pill {
     flex: 0 0 auto;
-    border: 1px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     background: var(--card);
     color: var(--ink);
     border-radius: 999px;
-    padding: 5px 12px;
+    padding: 5px 13px;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .month-pill.active {
-    box-shadow: 0 0 0 2px var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-border);
   }
 
   .main-container {
@@ -131,7 +131,7 @@
     border-radius: 20px;
     padding: 15px;
     margin-bottom: 14px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 14px rgba(140, 78, 110, 0.05);
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .card::before {
@@ -140,8 +140,8 @@
     top: 8px;
     right: 12px;
     font-size: 0.78rem;
-    color: var(--accent-border);
-    opacity: 0.85;
+    color: var(--accent);
+    opacity: 0.55;
     pointer-events: none;
   }
 
@@ -187,8 +187,8 @@
   select,
   textarea {
     width: 100%;
-    border: 1px solid var(--accent-border);
-    border-radius: 10px;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 12px;
     padding: 8px 10px;
     font-size: 0.88rem;
     color: var(--ink);
@@ -197,31 +197,30 @@
   }
 
   input:focus, select:focus, textarea:focus {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-border);
     outline-offset: 1px;
   }
 
   .mood-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
+    justify-content: center;
   }
 
   .mood-btn {
-    border: 1px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     background: var(--card);
     color: var(--ink);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 6px 13px;
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
 
   .mood-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   .steps-box {
@@ -232,13 +231,13 @@
   }
 
   .btn {
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #FFFFFF;
-    border-radius: 10px;
-    padding: 8px 12px;
+    border: 1.5px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-radius: 12px;
+    padding: 8px 14px;
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
 
@@ -249,15 +248,15 @@
   }
 
   .btn.danger {
-    background: #FFFFFF;
+    background: var(--blk7-bg);
     color: var(--blk7-tx);
     border-color: var(--blk7-bd);
   }
 
   .btn.sm {
-    padding: 5px 9px;
+    padding: 5px 10px;
     font-size: 0.76rem;
-    border-radius: 8px;
+    border-radius: 9px;
   }
 
   .filter-strip {
@@ -272,26 +271,25 @@
 
   .filter-chip {
     flex: 0 0 auto;
-    border: 1px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     background: #FFFFFF;
-    color: var(--ink);
+    color: var(--accent-text);
     border-radius: 999px;
-    padding: 5px 11px;
+    padding: 5px 12px;
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
 
   .filter-chip.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 1.5px var(--accent);
   }
 
   .tracker-wrap {
     overflow-x: auto;
-    border: 1px solid var(--accent-border);
-    border-radius: 12px;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 14px;
     background: #FFFFFF;
   }
 
@@ -329,7 +327,7 @@
   }
 
   table.tracker-table thead th {
-    background: var(--accent-soft);
+    background: #FFFFFF;
     color: var(--accent-text);
     font-weight: 700;
   }
@@ -368,15 +366,15 @@
   .tracker-add-row input[type="text"] {
     flex: 1;
     min-width: 0;
-    border-radius: 16px;
-    padding: 10px 14px;
-    font-size: 0.92rem;
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
   }
   .tracker-add-row .btn {
     flex: 0 0 auto;
-    border-radius: 16px;
-    padding: 10px 16px;
-    font-size: 0.9rem;
+    border-radius: 14px;
+    padding: 9px 16px;
+    font-size: 0.88rem;
     white-space: nowrap;
   }
 
@@ -387,7 +385,7 @@
     margin-top: 10px;
     padding: 12px;
     background: #FFFFFF;
-    border: 1px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     border-radius: 14px;
   }
   .hair-box-title {
@@ -411,25 +409,24 @@
 
   .subtab-btn {
     flex: 0 0 auto;
-    border: 1px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     background: #FFFFFF;
-    color: var(--ink);
+    color: var(--accent-text);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 6px 13px;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
 
   .subtab-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 1.5px var(--accent);
   }
 
   .summary-month-card {
     background: #FFFFFF;
-    border: 1px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     border-radius: 16px;
     padding: 13px 14px;
     margin-bottom: 12px;
@@ -474,26 +471,26 @@
     font-weight: 600;
   }
   .summary-item-count {
-    background: var(--accent);
-    color: #FFFFFF;
+    background: #FFFFFF;
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
     border-radius: 999px;
     padding: 1px 7px;
     font-size: 0.72rem;
     font-weight: 700;
   }
 
-  /* Medidas separadas en tarjetas independientes */
   .measures-stack {
     display: grid;
     grid-template-columns: 1fr;
     gap: 14px;
   }
   .measures-sheet {
-    border: 2px solid var(--accent-border);
+    border: 1.5px solid var(--accent-border);
     border-radius: 18px;
     background: var(--accent-soft);
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
   }
   .measures-sheet.body-sheet {
     background: var(--blk4-bg);
@@ -504,14 +501,14 @@
     border-color: var(--blk6-bd);
   }
   .measures-banner {
-    background: rgba(255, 255, 255, 0.65);
+    background: transparent;
     color: var(--accent-text);
     font-family: var(--title-font);
     font-style: italic;
     font-weight: 700;
     font-size: var(--title-size);
     text-align: center;
-    padding: 9px 12px;
+    padding: 10px 12px;
     letter-spacing: 0.01em;
     border-bottom: 1px solid var(--accent-border);
   }
@@ -599,8 +596,9 @@
     line-height: 1.2;
     padding: 2px 6px;
     border-radius: 8px;
-    background: var(--accent);
-    color: #FFFFFF;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -625,7 +623,7 @@
     border-radius: 18px;
     background: var(--blk1-bg);
     padding: 18px 16px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
   }
   .bloom-heading { text-align: center; margin: 0 0 14px; color: var(--blk1-tx); }
   .bloom-year {
@@ -650,9 +648,9 @@
     width: 24px;
     height: 24px;
     border-radius: 999px;
-    border: 1.5px solid var(--accent);
+    border: 1.5px solid var(--accent-border);
     background: #FFFFFF;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.78rem;
     font-weight: 700;
     display: inline-flex;
@@ -661,10 +659,10 @@
     cursor: pointer;
     padding: 0;
   }
-  .bloom-check.done { background: var(--accent); color: #FFFFFF; }
+  .bloom-check.done { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
   .bloom-row.done .bloom-num,
   .bloom-row.done textarea { text-decoration: line-through; opacity: 0.65; }
-  .bloom-num { font-weight: 700; color: var(--accent); font-size: 0.94rem; text-align: right; }
+  .bloom-num { font-weight: 700; color: var(--accent-text); font-size: 0.94rem; text-align: right; }
   .bloom-row textarea {
     border: none;
     background: transparent;
@@ -719,7 +717,7 @@
     background: var(--accent-soft);
     padding: 15px;
     margin-bottom: 14px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .consumos-card::before {
@@ -728,8 +726,8 @@
     top: 8px;
     right: 14px;
     font-size: 0.78rem;
-    color: var(--accent-border);
-    opacity: 0.85;
+    color: var(--accent);
+    opacity: 0.55;
     pointer-events: none;
   }
   .consumos-title {
@@ -742,19 +740,18 @@
     color: var(--accent-text);
   }
   .consumos-section-title {
-    background: var(--accent-soft);
+    background: transparent;
     color: var(--accent-text);
-    border: 1px solid var(--accent-border);
-    border-radius: 10px;
-    padding: 6px 10px;
+    border: none;
+    padding: 8px 10px 4px;
     font-family: var(--title-font);
     font-style: italic;
     font-weight: 700;
     font-size: var(--title-size);
     text-align: center;
-    margin: 12px 0 6px;
+    margin: 10px 0 4px;
   }
-  .consumos-wrap { overflow-x: auto; border: 1px solid var(--accent-border); border-radius: 12px; background: #FFFFFF; }
+  .consumos-wrap { overflow-x: auto; border: 1.5px solid var(--accent-border); border-radius: 14px; background: #FFFFFF; }
   table.consumos-table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 0.8rem; }
   table.consumos-table th {
     background: var(--accent-soft);
@@ -786,7 +783,7 @@
     padding: 4px 4px;
     background: #FFFFFF;
   }
-  .compras-row.head { background: var(--accent-soft); }
+  .compras-row.head { background: var(--accent-soft); border-radius: 10px 10px 0 0; }
   .compras-row input { border: 1px solid transparent; background: transparent; padding: 4px 6px; font-size: 0.8rem; border-radius: 7px; }
 
   .task-item {
@@ -824,20 +821,20 @@
     right: 0;
     bottom: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
-    border-top: 2px solid var(--accent-border);
+    border-top: 1.5px solid var(--accent-border);
     padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
   .nav-btn {
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted);
-    border-radius: 12px;
-    padding: 7px 6px;
+    border: 1.5px solid var(--accent-border);
+    background: #FFFFFF;
+    color: var(--accent-text);
+    border-radius: 14px;
+    padding: 8px 6px;
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
@@ -846,16 +843,17 @@
     text-overflow: ellipsis;
   }
   .bottom-nav .nav-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
+    background: var(--accent-soft);
+    color: var(--accent-text);
     border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
   }
 
   .annual-cal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   @media (max-width: 780px) { .annual-cal-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 500px) { .annual-cal-grid { grid-template-columns: 1fr; } }
   .annual-month-card { border: 1.5px solid var(--accent-border); border-radius: 14px; padding: 8px; background: #FFFFFF; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-  .annual-month-card.selected-month { box-shadow: 0 0 0 2.5px var(--accent); transform: translateY(-1px); }
+  .annual-month-card.selected-month { box-shadow: 0 0 0 2px var(--accent); transform: translateY(-1px); }
   .annual-month-title { margin: 0 0 6px; font-family: var(--title-font); font-style: italic; font-size: 0.92rem; font-weight: 700; text-align: center; }
   .annual-month-card .cal-grid { gap: 3px; margin-top: 0; }
   .annual-month-card .cal-dow { font-size: 0.64rem; padding: 2px 0; }
@@ -865,7 +863,7 @@
 
   .cc-date-pair { display: flex; align-items: center; justify-content: center; gap: 2px; }
   .cc-date-pair input { width: 34px !important; padding: 3px 2px !important; font-size: 0.74rem !important; border: 1px solid var(--line) !important; border-radius: 6px !important; background: #FFFFFF !important; }
-  .cc-date-sep { color: var(--accent); font-weight: 700; font-size: 0.78rem; }
+  .cc-date-sep { color: var(--accent-text); font-weight: 700; font-size: 0.78rem; }
   .compra-date-pair { display: flex; align-items: center; justify-content: center; gap: 3px; }
   .compra-date-pair input { width: 42px !important; padding: 3px 3px !important; font-size: 0.76rem !important; border: 1px solid var(--line) !important; border-radius: 6px !important; background: #FFFFFF !important; text-align: center; }
 
@@ -877,26 +875,25 @@
     margin-top: 8px;
     padding: 6px 8px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid var(--accent-border);
     font-size: 0.74rem;
   }
   .sync-bar input { width: auto !important; flex: 1 1 140px; min-width: 110px; padding: 4px 8px !important; font-size: 0.75rem !important; border-radius: 8px !important; }
-  .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: #9E9E9E; margin-right: 4px; }
+  .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: #B8AEC0; margin-right: 4px; }
   .sync-dot.ok { background: var(--blk3-bd); }
   .sync-dot.busy { background: var(--blk1-bd); }
   .sync-dot.err { background: var(--blk7-bd); }
   .storage-path-box { background: #FFFFFF; border: 1px solid var(--accent-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.8rem; line-height: 1.5; }
 
-  .cal-modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(42, 33, 41, 0.45); display: none; align-items: center; justify-content: center; padding: 14px; }
+  .cal-modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(58, 47, 56, 0.35); display: none; align-items: center; justify-content: center; padding: 14px; }
   .cal-modal-backdrop.open { display: flex; }
-  .cal-modal-card { width: 100%; max-width: 420px; background: #FFFFFF; border: 2px solid var(--accent-border); border-radius: 18px; padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2); }
+  .cal-modal-card { width: 100%; max-width: 420px; background: #FFFFFF; border: 1.5px solid var(--accent-border); border-radius: 18px; padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14); }
   .cal-note-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 10px; background: var(--accent-soft); margin-top: 6px; font-size: 0.82rem; }
   .color-swatches { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-  .color-swatch { width: 24px; height: 24px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+  .color-swatch { width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--accent-border); cursor: pointer; }
   .color-swatch.active { border-color: var(--ink); transform: scale(1.1); }
 
-  /* Bloques en Diario con la paleta exacta */
   #panel-hoy > .card:nth-of-type(1) { background: var(--blk1-bg); border-color: var(--blk1-bd); }
   #panel-hoy > .card:nth-of-type(1) .card-title { color: var(--blk1-tx); }
 
@@ -920,7 +917,6 @@
   #panel-hoy > .consumos-card .consumos-title,
   #panel-hoy > .consumos-card .consumos-section-title,
   #panel-hoy > .consumos-card table.consumos-table th { color: var(--blk5-tx); border-color: var(--blk5-bd); }
-  #panel-hoy > .consumos-card .consumos-section-title,
   #panel-hoy > .consumos-card table.consumos-table th,
   #panel-hoy > .consumos-card .compras-row.head { background: var(--blk5-bg); color: var(--blk5-tx); }
   #panel-hoy > .consumos-card .consumos-wrap,
@@ -1109,6 +1105,13 @@
         </div>
         <div id="bloomList"></div>
       </div>
+
+      <div class="card" id="bloomNotesCard" style="margin-top:12px;">
+        <div class="card-head">
+          <h3 class="card-title">Notas · 2027</h3>
+        </div>
+        <textarea id="bloomNotesInput" rows="5" placeholder="Escribe reflexiones, ideas o recordatorios de tu 2027..."></textarea>
+      </div>
     </div>
   </section>
 
@@ -1203,13 +1206,13 @@
   const DEFAULT_YEAR = 2027;
 
   const PALETTE_SWATCHES = [
-    { bg: "#B8E8EE", bd: "#7CCBD6", tx: "#1A5561", pill: "#3C8F9E" },
-    { bg: "#7ADDF2", bd: "#4BB8D1", tx: "#124B59", pill: "#1C7A91" },
-    { bg: "#F2C7DB", bd: "#DC9CB8", tx: "#6E2948", pill: "#B45680" },
-    { bg: "#CBB7F5", bd: "#A58CE3", tx: "#422B73", pill: "#785AC4" },
-    { bg: "#BFE8C8", bd: "#8CCB9B", tx: "#235832", pill: "#468C5A" },
-    { bg: "#FCF0B9", bd: "#E5CE6B", tx: "#66500A", pill: "#A88416" },
-    { bg: "#FDC2C9", bd: "#E4939D", tx: "#6D2934", pill: "#B95666" }
+    { bg: "#E8F7FA", bd: "#B8E8EE", tx: "#2F7A8A", pill: "#D2EFF4" },
+    { bg: "#EAF9FC", bd: "#AEE6F2", tx: "#26788C", pill: "#C8F0F8" },
+    { bg: "#FCEEF4", bd: "#F2C7DB", tx: "#9E4F76", pill: "#F7D9E7" },
+    { bg: "#F3EEFF", bd: "#D8C9FA", tx: "#6B52A8", pill: "#E5DDFC" },
+    { bg: "#EBF9EE", bd: "#BDE5C6", tx: "#3E7A52", pill: "#D7F2DE" },
+    { bg: "#FFFBE6", bd: "#F3E5A8", tx: "#8A7122", pill: "#FCF0B9" },
+    { bg: "#FFF0F2", bd: "#FDC2C9", tx: "#A45263", pill: "#FED8DD" }
   ];
 
   function rotateBlocks(offset) {
@@ -1228,7 +1231,8 @@
     const sw = PALETTE_SWATCHES[idx % PALETTE_SWATCHES.length];
     return {
       name,
-      accent: sw.pill,
+      accent: sw.bd,
+      pillBg: sw.pill,
       soft: sw.bg,
       border: sw.bd,
       text: sw.tx,
@@ -1301,13 +1305,14 @@
     if (!annualObj || typeof annualObj !== "object") return false;
     const hasBloom = Array.isArray(annualObj.bloom2027) &&
       annualObj.bloom2027.some(v => String(v || "").trim() !== "");
+    const hasBloomNotes = String(annualObj.bloomNotes || "").trim() !== "";
     const m = annualObj.measures || {};
     const hasMeasures = ["body", "garment", "footwear"].some(sec =>
       Object.values(m[sec] || {}).some(row =>
         row && (String(row.prev || "").trim() !== "" || String(row.curr || "").trim() !== "")
       )
     );
-    return hasBloom || hasMeasures;
+    return hasBloom || hasBloomNotes || hasMeasures;
   }
 
   function saveAnnualBackup(annualObj, monthsObj) {
@@ -1385,6 +1390,7 @@
         measures: { body: {}, garment: {}, footwear: {} },
         bloom2027: Array.from({ length: 13 }, () => ""),
         bloom2027Done: Array.from({ length: 13 }, () => false),
+        bloomNotes: "",
         goals: [],
         birthdays: [],
         extras: { consumos: "", estampillas: "", entretenimiento: "", stamps: [] }
@@ -1479,6 +1485,7 @@
           },
           bloom2027: bloomArr,
           bloom2027Done: bloomDoneArr,
+          bloomNotes: typeof annualParsed.bloomNotes === "string" ? annualParsed.bloomNotes : "",
           goals: Array.isArray(annualParsed.goals) ? annualParsed.goals : [],
           birthdays: Array.isArray(annualParsed.birthdays) ? annualParsed.birthdays : [],
           extras: {
@@ -1599,8 +1606,8 @@
   }
 
   function heartSvg(filled) {
-    const fill = filled ? "var(--accent)" : "none";
-    return '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + fill + '" stroke="var(--accent)" stroke-width="1.8"/></svg>';
+    const fill = filled ? "var(--accent-border)" : "none";
+    return '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + fill + '" stroke="var(--accent-text)" stroke-width="1.8"/></svg>';
   }
 
   function escapeHtml(str) {
@@ -1645,7 +1652,7 @@
     strip.innerHTML = MONTHS.map((m, idx) => {
       const isActive = idx === state.activeMonth;
       const style = isActive
-        ? "background:" + m.accent + ";border-color:" + m.accent + ";color:#FFFFFF;"
+        ? "background:" + m.pillBg + ";border-color:" + m.text + ";color:" + m.text + ";"
         : "background:" + m.soft + ";border-color:" + m.border + ";color:" + m.text + ";";
       return '<button type="button" class="month-pill ' + (isActive ? "active" : "") + '" style="' + style + '" data-action="select-month" data-month="' + idx + '">' + m.name + "</button>";
     }).join("");
@@ -1751,7 +1758,7 @@
         const active = selectedMoods.includes(m);
         const blk = mBlocks[idx % mBlocks.length];
         const style = active
-          ? "background:var(--accent);border-color:var(--accent);color:#FFFFFF;"
+          ? "background:" + blk.bd + ";border-color:" + blk.tx + ";color:" + blk.tx + ";"
           : "background:" + blk.bg + ";border-color:" + blk.bd + ";color:" + blk.tx + ";";
         return '<button type="button" class="mood-btn ' + (active ? "active" : "") + '" style="' + style + '" aria-pressed="' + (active ? "true" : "false") + '" data-action="set-mood" data-mood="' + escapeAttr(m) + '">' + escapeHtml(m) + "</button>";
       }).join("");
@@ -1867,6 +1874,9 @@
       "</div>";
     }).join("");
     list.querySelectorAll("textarea").forEach(autoResizeTextarea);
+
+    const bloomNotesEl = document.getElementById("bloomNotesInput");
+    if (bloomNotesEl) bloomNotesEl.value = state.annual.bloomNotes || "";
   }
 
   function renderAnnual() {
@@ -1899,20 +1909,20 @@
       const offset = (firstDay + 6) % 7;
       const daysInMonth = new Date(DEFAULT_YEAR, mIdx + 1, 0).getDate();
       const isSelected = mIdx === state.activeMonth;
-      const cardStyle = "background:" + m.soft + ";border-color:" + (isSelected ? m.accent : m.border) + ";";
+      const cardStyle = "background:" + m.soft + ";border-color:" + (isSelected ? m.text : m.border) + ";";
       const titleStyle = "color:" + m.text + ";";
 
       html += '<div class="annual-month-card ' + (isSelected ? "selected-month" : "") + '" style="' + cardStyle + '"><h3 class="annual-month-title" style="' + titleStyle + '">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow" style="color:' + m.text + ';">' + d + "</div>").join("");
       for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
         const raw = notesMap[d];
-        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: m.accent }] : []);
+        const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: m.pillBg }] : []);
         notesTotal += list.length;
         list.forEach(it => {
-          summaryItems.push({ mIdx, d, label: m.name + " " + d, text: (it && it.text) || "", color: (it && it.color) || m.accent });
+          summaryItems.push({ mIdx, d, label: m.name + " " + d, text: (it && it.text) || "", color: (it && it.color) || m.pillBg });
         });
-        const dayStyle = list.length ? "background:#FFFFFF;border-color:" + m.accent + ";" : "background:#FFFFFF;border-color:" + m.border + ";";
-        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" style="' + dayStyle + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || m.accent) + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
+        const dayStyle = list.length ? "background:#FFFFFF;border-color:" + m.text + ";" : "background:#FFFFFF;border-color:" + m.border + ";";
+        html += '<button type="button" class="cal-day' + (list.length ? " has-note" : "") + '" style="' + dayStyle + '" data-action="edit-annual-day" data-month="' + mIdx + '" data-day="' + d + '"><span>' + d + "</span>" + list.map(it => '<span class="cal-tag-dot" style="background:' + escapeAttr((it && it.color) || m.pillBg) + ';color:' + escapeAttr(m.text) + ';">' + escapeHtml((it && it.text) || "") + "</span>").join("") + "</button>";
       }
       html += "</div></div>";
     });
@@ -1923,7 +1933,7 @@
 
     if (summary) {
       summary.innerHTML = summaryItems.length
-        ? summaryItems.map(item => '<div class="bday-item"><span><strong style="color:' + escapeAttr(item.color) + ';">' + escapeHtml(item.label) + ":</strong> " + escapeHtml(item.text) + '</span><button type="button" class="btn sm secondary" data-action="edit-annual-day" data-month="' + item.mIdx + '" data-day="' + item.d + '">Editar</button></div>').join("")
+        ? summaryItems.map(item => '<div class="bday-item"><span><strong style="color:var(--accent-text);">' + escapeHtml(item.label) + ":</strong> " + escapeHtml(item.text) + '</span><button type="button" class="btn sm secondary" data-action="edit-annual-day" data-month="' + item.mIdx + '" data-day="' + item.d + '">Editar</button></div>').join("")
         : '<p style="margin:0;font-size:0.84rem;color:var(--muted);">Toca cualquier día del calendario para agregar una nota o evento.</p>';
     }
   }
@@ -1934,7 +1944,7 @@
     const mKey = ymKey(DEFAULT_YEAR, monthIdx);
     const md = ensureMonthData(mKey);
     const raw = md.calendarNotes[day];
-    const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].accent }] : []);
+    const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].pillBg }] : []);
 
     const titleEl = document.getElementById("calModalTitle");
     if (titleEl) titleEl.textContent = MONTHS[monthIdx].name + " " + day + ", " + DEFAULT_YEAR;
@@ -1942,7 +1952,7 @@
     const listEl = document.getElementById("calModalNotesList");
     if (listEl) {
       listEl.innerHTML = list.length
-        ? list.map((it, idx) => '<div class="cal-note-row"><span style="color:' + escapeAttr(it.color || MONTHS[monthIdx].accent) + ';font-weight:600;">' + escapeHtml(it.text || "") + '</span><button type="button" class="btn sm danger" data-action="delete-cal-note" data-note-idx="' + idx + '">×</button></div>').join("")
+        ? list.map((it, idx) => '<div class="cal-note-row"><span style="color:var(--accent-text);font-weight:600;">' + escapeHtml(it.text || "") + '</span><button type="button" class="btn sm danger" data-action="delete-cal-note" data-note-idx="' + idx + '">×</button></div>').join("")
         : '<p style="margin:0;font-size:0.82rem;color:var(--muted);">Sin notas en este día.</p>';
     }
 
@@ -1954,7 +1964,7 @@
 
   function openCalModal(monthIdx, day) {
     editingCalTarget = { monthIdx, day };
-    selectedNoteColor = MONTHS[monthIdx].accent || NOTE_COLORS[0];
+    selectedNoteColor = MONTHS[monthIdx].pillBg || NOTE_COLORS[0];
     const input = document.getElementById("calModalInput");
     if (input) input.value = "";
     renderCalModal();
@@ -2108,6 +2118,12 @@
       saveState();
       return;
     }
+    if (e.target && e.target.id === "bloomNotesInput") {
+      if (!state.annual || typeof state.annual !== "object") state.annual = {};
+      state.annual.bloomNotes = e.target.value;
+      saveState();
+      return;
+    }
     const capInput = e.target.closest("input[data-cap-field]");
     if (capInput) {
       const md = ensureMonthData(ymKey(DEFAULT_YEAR, state.activeMonth));
@@ -2229,7 +2245,7 @@
       const { monthIdx, day } = editingCalTarget;
       const md = ensureMonthData(ymKey(DEFAULT_YEAR, monthIdx));
       const raw = md.calendarNotes[day];
-      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].accent }] : []);
+      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].pillBg }] : []);
       list.push({ text, color: selectedNoteColor });
       md.calendarNotes[day] = list;
       input.value = "";
@@ -2260,7 +2276,7 @@
       const { monthIdx, day } = editingCalTarget;
       const md = ensureMonthData(ymKey(DEFAULT_YEAR, monthIdx));
       const raw = md.calendarNotes[day];
-      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].accent }] : []);
+      const list = Array.isArray(raw) ? raw : (raw ? [{ text: String(raw), color: MONTHS[monthIdx].pillBg }] : []);
       list.splice(Number(el.dataset.noteIdx), 1);
       if (list.length) md.calendarNotes[day] = list; else delete md.calendarNotes[day];
       saveState(); renderCalModal(); renderAnnualCalendar();
