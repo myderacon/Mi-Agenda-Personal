@@ -91,9 +91,9 @@
 
   .month-strip {
     display: flex;
-    gap: 6px;
+    gap: 7px;
     overflow-x: auto;
-    padding: 9px 0 2px;
+    padding: 5px 3px 6px;
     scrollbar-width: none;
   }
   .month-strip::-webkit-scrollbar { display: none; }
@@ -108,11 +108,11 @@
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .month-pill.active {
-    box-shadow: 0 0 0 2px var(--accent-border);
+    box-shadow: inset 0 0 0 1px currentColor;
   }
 
   .main-container {
@@ -221,10 +221,10 @@
   .mood-grid {
     display: flex;
     flex-wrap: nowrap;
-    gap: 7px;
+    gap: 8px;
     justify-content: flex-start;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding: 4px 3px 6px;
     scrollbar-width: none;
   }
   .mood-grid::-webkit-scrollbar { display: none; }
@@ -243,7 +243,7 @@
   }
 
   .mood-btn.active {
-    box-shadow: 0 0 0 2px var(--accent);
+    box-shadow: inset 0 0 0 1px currentColor;
   }
 
   .steps-box {
@@ -284,10 +284,10 @@
 
   .filter-strip {
     display: flex;
-    gap: 6px;
+    gap: 7px;
     overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 8px;
+    padding: 4px 3px 7px;
+    margin-bottom: 6px;
     scrollbar-width: none;
   }
   .filter-strip::-webkit-scrollbar { display: none; }
@@ -306,7 +306,8 @@
 
   .filter-chip.active {
     background: var(--accent-soft);
-    box-shadow: 0 0 0 1.5px var(--accent);
+    border-color: var(--accent-text);
+    box-shadow: inset 0 0 0 1px var(--accent-text);
   }
 
   .tracker-wrap {
@@ -422,10 +423,10 @@
 
   .subtabs {
     display: flex;
-    gap: 6px;
+    gap: 7px;
     overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
+    padding: 4px 3px 9px;
+    margin-bottom: 6px;
     scrollbar-width: none;
   }
   .subtabs::-webkit-scrollbar { display: none; }
@@ -444,7 +445,8 @@
 
   .subtab-btn.active {
     background: var(--accent-soft);
-    box-shadow: 0 0 0 1.5px var(--accent);
+    border-color: var(--accent-text);
+    box-shadow: inset 0 0 0 1px var(--accent-text);
   }
 
   .summary-month-card {
@@ -877,8 +879,8 @@
   .bottom-nav .nav-btn.active {
     background: var(--accent-soft);
     color: var(--accent-text);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent);
+    border-color: var(--accent-text);
+    box-shadow: inset 0 0 0 1px var(--accent-text);
   }
 
   .annual-cal-grid {
@@ -893,11 +895,11 @@
     padding: 12px;
     background: #FFFFFF;
     box-shadow: 0 6px 18px rgba(140, 78, 110, 0.08);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    scroll-margin-top: 118px;
+    transition: box-shadow 0.15s ease;
   }
   .annual-month-card.selected-month {
-    box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(140, 78, 110, 0.12);
-    transform: translateY(-1px);
+    box-shadow: 0 0 0 1.5px var(--accent-text), 0 8px 20px rgba(140, 78, 110, 0.12);
   }
   .annual-month-title {
     margin: 0 0 8px;
@@ -962,6 +964,7 @@
     .annual-month-card {
       padding: 10px 7px;
       border-radius: 20px;
+      scroll-margin-top: 126px;
     }
     .annual-month-card .cal-grid {
       gap: 3px;
@@ -1800,6 +1803,12 @@
         : "background:" + m.soft + ";border-color:" + m.border + ";color:" + m.text + ";";
       return '<button type="button" class="month-pill ' + (isActive ? "active" : "") + '" style="' + style + '" data-action="select-month" data-month="' + idx + '">' + m.name + "</button>";
     }).join("");
+    const activePill = strip.querySelector('.month-pill[data-month="' + state.activeMonth + '"]');
+    if (activePill) {
+      requestAnimationFrame(() => {
+        activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+    }
   }
 
   function renderTabs() {
@@ -2056,7 +2065,7 @@
       const cardStyle = "background:" + m.soft + ";border-color:" + (isSelected ? m.text : m.border) + ";";
       const titleStyle = "color:" + m.text + ";";
 
-      html += '<div class="annual-month-card ' + (isSelected ? "selected-month" : "") + '" style="' + cardStyle + '"><h3 class="annual-month-title" style="' + titleStyle + '">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow" style="color:' + m.text + ';">' + d + "</div>").join("");
+      html += '<div id="annual-month-' + mIdx + '" class="annual-month-card ' + (isSelected ? "selected-month" : "") + '" style="' + cardStyle + '"><h3 class="annual-month-title" style="' + titleStyle + '">' + escapeHtml(m.name) + '</h3><div class="cal-grid">' + dows.map(d => '<div class="cal-dow" style="color:' + m.text + ';">' + d + "</div>").join("");
       for (let i = 0; i < offset; i++) html += '<div class="cal-day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
         const raw = notesMap[d];
@@ -2413,6 +2422,14 @@
       state.activeMonth = Number(el.dataset.month);
       state.activeDate = ymKey(DEFAULT_YEAR, state.activeMonth) + "-01";
       saveState(); renderAll();
+      if (state.activeTab === "anual" && state.activeSubtab === "calendario") {
+        const targetCard = document.getElementById("annual-month-" + state.activeMonth);
+        if (targetCard) {
+          requestAnimationFrame(() => {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
     } else if (action === "set-summary-month") {
       state.summaryMonthFilter = el.dataset.smonth;
       saveState(); renderMonthlySummary();
@@ -2740,3 +2757,4 @@
 </script>
 </body>
 </html>
+
